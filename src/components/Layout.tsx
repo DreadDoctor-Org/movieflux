@@ -307,11 +307,13 @@ function Footer() {
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <Link to="/" className="flex items-center gap-2">
-            <span className="grid h-8 w-8 place-items-center rounded-lg gradient-accent">
-              <Film className="h-5 w-5 text-background" />
-            </span>
+            <img
+              src={logo.url}
+              alt="MovieBox logo"
+              className="h-8 w-8 rounded-lg object-cover"
+            />
             <span className="text-lg font-bold">
-              Movie<span className="text-gradient">box</span>
+              Movie<span className="text-gradient">Box</span>
             </span>
           </Link>
           <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
