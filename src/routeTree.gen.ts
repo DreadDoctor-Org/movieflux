@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TvRouteImport } from './routes/tv'
+import { Route as RankingsRouteImport } from './routes/rankings'
 import { Route as MoviesRouteImport } from './routes/movies'
+import { Route as MostWatchedRouteImport } from './routes/most-watched'
 import { Route as AnimationRouteImport } from './routes/animation'
 import { Route as IndexRouteImport } from './routes/index'
 
@@ -19,9 +21,19 @@ const TvRoute = TvRouteImport.update({
   path: '/tv',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RankingsRoute = RankingsRouteImport.update({
+  id: '/rankings',
+  path: '/rankings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MoviesRoute = MoviesRouteImport.update({
   id: '/movies',
   path: '/movies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MostWatchedRoute = MostWatchedRouteImport.update({
+  id: '/most-watched',
+  path: '/most-watched',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AnimationRoute = AnimationRouteImport.update({
@@ -38,34 +50,55 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/animation': typeof AnimationRoute
+  '/most-watched': typeof MostWatchedRoute
   '/movies': typeof MoviesRoute
+  '/rankings': typeof RankingsRoute
   '/tv': typeof TvRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/animation': typeof AnimationRoute
+  '/most-watched': typeof MostWatchedRoute
   '/movies': typeof MoviesRoute
+  '/rankings': typeof RankingsRoute
   '/tv': typeof TvRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/animation': typeof AnimationRoute
+  '/most-watched': typeof MostWatchedRoute
   '/movies': typeof MoviesRoute
+  '/rankings': typeof RankingsRoute
   '/tv': typeof TvRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/animation' | '/movies' | '/tv'
+  fullPaths:
+    | '/'
+    | '/animation'
+    | '/most-watched'
+    | '/movies'
+    | '/rankings'
+    | '/tv'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/animation' | '/movies' | '/tv'
-  id: '__root__' | '/' | '/animation' | '/movies' | '/tv'
+  to: '/' | '/animation' | '/most-watched' | '/movies' | '/rankings' | '/tv'
+  id:
+    | '__root__'
+    | '/'
+    | '/animation'
+    | '/most-watched'
+    | '/movies'
+    | '/rankings'
+    | '/tv'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AnimationRoute: typeof AnimationRoute
+  MostWatchedRoute: typeof MostWatchedRoute
   MoviesRoute: typeof MoviesRoute
+  RankingsRoute: typeof RankingsRoute
   TvRoute: typeof TvRoute
 }
 
@@ -78,11 +111,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TvRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/rankings': {
+      id: '/rankings'
+      path: '/rankings'
+      fullPath: '/rankings'
+      preLoaderRoute: typeof RankingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/movies': {
       id: '/movies'
       path: '/movies'
       fullPath: '/movies'
       preLoaderRoute: typeof MoviesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/most-watched': {
+      id: '/most-watched'
+      path: '/most-watched'
+      fullPath: '/most-watched'
+      preLoaderRoute: typeof MostWatchedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/animation': {
@@ -105,9 +152,21 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AnimationRoute: AnimationRoute,
+  MostWatchedRoute: MostWatchedRoute,
   MoviesRoute: MoviesRoute,
+  RankingsRoute: RankingsRoute,
   TvRoute: TvRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
