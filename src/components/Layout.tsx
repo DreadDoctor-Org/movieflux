@@ -14,8 +14,68 @@ import {
   Sparkles,
   Flame,
   Trophy,
+  Smartphone,
+  QrCode,
 } from "lucide-react";
-import { NAV_LINKS, LANGUAGES } from "@/lib/nav";
+import { NAV_LINKS, LANGUAGES, DOWNLOAD_URL } from "@/lib/nav";
+import logo from "@/assets/moviebox-logo.png.asset.json";
+
+const QR_SRC = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&data=${encodeURIComponent(
+  DOWNLOAD_URL,
+)}`;
+
+function GetMovieboxCard() {
+  return (
+    <div className="group relative rounded-2xl border border-border bg-surface/60 p-3">
+      <p className="mb-2 text-xs font-semibold text-muted-foreground">
+        Get MovieBox
+      </p>
+      <a
+        href={DOWNLOAD_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex items-center gap-3 rounded-xl gradient-accent p-3 text-background transition-transform hover:scale-[1.02]"
+      >
+        <Smartphone className="h-6 w-6 shrink-0" />
+        <span className="min-w-0">
+          <span className="block text-sm font-bold leading-tight">
+            MovieBox App
+          </span>
+          <span className="block text-xs opacity-80">For mobile &amp; devices</span>
+        </span>
+        <QrCode className="ml-auto h-5 w-5 shrink-0" />
+      </a>
+      <a
+        href={DOWNLOAD_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-2 flex items-center gap-3 rounded-xl border border-border bg-background/60 p-3 transition-colors hover:bg-surface"
+      >
+        <Tv className="h-5 w-5 shrink-0 text-cyan-accent" />
+        <span className="min-w-0">
+          <span className="block text-sm font-semibold leading-tight">TV APK</span>
+          <span className="block text-xs text-muted-foreground">Android TV</span>
+        </span>
+      </a>
+
+      {/* QR popover on hover */}
+      <div className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-3 -translate-x-1/2 translate-y-2 opacity-0 transition-all duration-200 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100">
+        <div className="rounded-2xl border border-border bg-card p-3 shadow-2xl">
+          <img
+            src={QR_SRC}
+            alt="Scan to download MovieBox"
+            width={150}
+            height={150}
+            className="rounded-lg"
+          />
+          <p className="mt-2 text-center text-xs text-muted-foreground">
+            Scan to download
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 const ICONS: Record<string, typeof Home> = {
   Home,
