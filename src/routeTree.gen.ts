@@ -14,8 +14,10 @@ import { Route as SearchRouteImport } from './routes/search'
 import { Route as RankingsRouteImport } from './routes/rankings'
 import { Route as MoviesRouteImport } from './routes/movies'
 import { Route as MostWatchedRouteImport } from './routes/most-watched'
+import { Route as DownloadRouteImport } from './routes/download'
 import { Route as AnimationRouteImport } from './routes/animation'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as TvIdRouteImport } from './routes/tv.$id'
 import { Route as MovieIdRouteImport } from './routes/movie.$id'
 
 const TvRoute = TvRouteImport.update({
@@ -43,6 +45,11 @@ const MostWatchedRoute = MostWatchedRouteImport.update({
   path: '/most-watched',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DownloadRoute = DownloadRouteImport.update({
+  id: '/download',
+  path: '/download',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AnimationRoute = AnimationRouteImport.update({
   id: '/animation',
   path: '/animation',
@@ -53,6 +60,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TvIdRoute = TvIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => TvRoute,
+} as any)
 const MovieIdRoute = MovieIdRouteImport.update({
   id: '/movie/$id',
   path: '/movie/$id',
@@ -62,75 +74,88 @@ const MovieIdRoute = MovieIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/animation': typeof AnimationRoute
+  '/download': typeof DownloadRoute
   '/most-watched': typeof MostWatchedRoute
   '/movies': typeof MoviesRoute
   '/rankings': typeof RankingsRoute
   '/search': typeof SearchRoute
-  '/tv': typeof TvRoute
+  '/tv': typeof TvRouteWithChildren
   '/movie/$id': typeof MovieIdRoute
+  '/tv/$id': typeof TvIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/animation': typeof AnimationRoute
+  '/download': typeof DownloadRoute
   '/most-watched': typeof MostWatchedRoute
   '/movies': typeof MoviesRoute
   '/rankings': typeof RankingsRoute
   '/search': typeof SearchRoute
-  '/tv': typeof TvRoute
+  '/tv': typeof TvRouteWithChildren
   '/movie/$id': typeof MovieIdRoute
+  '/tv/$id': typeof TvIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/animation': typeof AnimationRoute
+  '/download': typeof DownloadRoute
   '/most-watched': typeof MostWatchedRoute
   '/movies': typeof MoviesRoute
   '/rankings': typeof RankingsRoute
   '/search': typeof SearchRoute
-  '/tv': typeof TvRoute
+  '/tv': typeof TvRouteWithChildren
   '/movie/$id': typeof MovieIdRoute
+  '/tv/$id': typeof TvIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/animation'
+    | '/download'
     | '/most-watched'
     | '/movies'
     | '/rankings'
     | '/search'
     | '/tv'
     | '/movie/$id'
+    | '/tv/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/animation'
+    | '/download'
     | '/most-watched'
     | '/movies'
     | '/rankings'
     | '/search'
     | '/tv'
     | '/movie/$id'
+    | '/tv/$id'
   id:
     | '__root__'
     | '/'
     | '/animation'
+    | '/download'
     | '/most-watched'
     | '/movies'
     | '/rankings'
     | '/search'
     | '/tv'
     | '/movie/$id'
+    | '/tv/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AnimationRoute: typeof AnimationRoute
+  DownloadRoute: typeof DownloadRoute
   MostWatchedRoute: typeof MostWatchedRoute
   MoviesRoute: typeof MoviesRoute
   RankingsRoute: typeof RankingsRoute
   SearchRoute: typeof SearchRoute
-  TvRoute: typeof TvRoute
+  TvRoute: typeof TvRouteWithChildren
   MovieIdRoute: typeof MovieIdRoute
 }
 
@@ -171,6 +196,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MostWatchedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/download': {
+      id: '/download'
+      path: '/download'
+      fullPath: '/download'
+      preLoaderRoute: typeof DownloadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/animation': {
       id: '/animation'
       path: '/animation'
@@ -185,6 +217,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tv/$id': {
+      id: '/tv/$id'
+      path: '/$id'
+      fullPath: '/tv/$id'
+      preLoaderRoute: typeof TvIdRouteImport
+      parentRoute: typeof TvRoute
+    }
     '/movie/$id': {
       id: '/movie/$id'
       path: '/movie/$id'
@@ -195,16 +234,37 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface TvRouteChildren {
+  TvIdRoute: typeof TvIdRoute
+}
+
+const TvRouteChildren: TvRouteChildren = {
+  TvIdRoute: TvIdRoute,
+}
+
+const TvRouteWithChildren = TvRoute._addFileChildren(TvRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AnimationRoute: AnimationRoute,
+  DownloadRoute: DownloadRoute,
   MostWatchedRoute: MostWatchedRoute,
   MoviesRoute: MoviesRoute,
   RankingsRoute: RankingsRoute,
   SearchRoute: SearchRoute,
-  TvRoute: TvRoute,
+  TvRoute: TvRouteWithChildren,
   MovieIdRoute: MovieIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
