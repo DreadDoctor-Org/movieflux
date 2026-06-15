@@ -1,0 +1,259 @@
+import { useState } from "react";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { motion } from "framer-motion";
+import { Play, Star, Clock, Calendar, ExternalLink } from "lucide-react";
+import { ContentRow } from "./ContentRow";
+import { VideoModal } from "./VideoModal";
+import {
+  detailQuery,
+  backdrop,
+  poster,
+  profile,
+  type TmdbItem,
+} from "@/lib/tmdb";
+import { WATCH_FALLBACK } from "@/lib/nav";
+
+export function MovieDetail({
+  type,
+  id,
+}: {
+  type: "movie" | "tv";
+  id: string;
+}) {
+  const { data } = useSuspenseQuery(detailQuery(type, id));
+  const [trailer, setTrailer] = useState<string | null>(null);
+  const [tab, setTab] = useState<"about" | "episodes">("about");
+
+  const title = data.title || data.name;
+  const year = (data.release_date || data.first_air_date || "").slice(0, 4);
+  const runtime =
+    data.runtime || (data.episode_run_time?.[0] ?? null);
+  const genres: { id: number; name: string }[] = data.genres ?? [];
+  const cast = (data.credits?.cast ?? []).slice(0, 15);
+  const similar = (
+    (data.similar?.results ?? data.recommendations?.results ?? []) as TmdbItem[]
+  ).filter((i) => i.poster_path);
+  const trailerVid = (data.videos?.results ?? []).find(
+    (v: { site: string; type: string; key: string }) =>
+      v.site === "YouTube" && v.type === "Trailer",
+  );
+
+  const openTrailer = () => {
+    if (trailerVid) setTrailer(trailerVid.key);
+    else window.open(WATCH_FALLBACK, "_blank");
+  };
+  const watchNow = () => window.open(WATCH_FALLBACK, "_blank");
+
+  return (
+    <div className="pb-10">
+      {/* Backdrop banner */}
+      <div className="relative h-[40vh] min-h-[260px] w-full overflow-hidden sm:h-[52vh]">
+        <img
+          src={backdrop(data.backdrop_path, "original") ?? ""}
+          alt={title}
+          className="h-full w-full object-cover object-top"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-background/10" />
+      </div>
+
+      <div className="relative -mt-28 px-4 sm:px-6">
+        <div className="flex flex-col gap-6 sm:flex-row">
+          <motion.img
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            src={poster(data.poster_path, "w500") ?? ""}
+            alt={title}
+            className="mx-auto w-40 shrink-0 rounded-xl object-cover shadow-2xl ring-1 ring-border sm:mx-0 sm:w-52"
+          />
+
+          <div className="flex flex-1 flex-col gap-3">
+            <h1 className="text-2xl font-extrabold sm:text-4xl">{title}</h1>
+
+            <div className="flex flex-wrap items-center gap-3 text-sm text-foreground/80">
+              {data.vote_average ? (
+                <span className="flex items-center gap-1 font-semibold text-foreground">
+                  <Star className="h-4 w-4 fill-green-accent text-green-accent" />
+                  {data.vote_average.toFixed(1)}
+                  <span className="text-muted-foreground">/10</span>
+                </span>
+              ) : null}
+              {year && (
+                <span className="flex items-center gap-1">
+                  <Calendar className="h-4 w-4" /> {year}
+                </span>
+              )}
+              {runtime ? (
+                <span className="flex items-center gap-1">
+                  <Clock className="h-4 w-4" /> {runtime}m
+                </span>
+              ) : null}
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {genres.map((g) => (
+                <span
+                  key={g.id}
+                  className="rounded-full border border-border bg-surface px-3 py-1 text-xs"
+                >
+                  {g.name}
+                </span>
+              ))}
+            </div>
+
+            <p className="max-w-3xl text-sm leading-relaxed text-foreground/80">
+              {data.overview}
+            </p>
+
+            <div className="mt-2 flex flex-wrap gap-3">
+              <button
+                onClick={watchNow}
+                className="flex items-center gap-2 rounded-full gradient-accent px-6 py-3 text-sm font-bold text-background transition-transform hover:scale-105"
+              >
+                <Play className="h-4 w-4 fill-background" />
+                Watch Now
+              </button>
+              <button
+                onClick={openTrailer}
+                className="flex items-center gap-2 rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold transition-colors hover:bg-accent"
+              >
+                <Play className="h-4 w-4" />
+                Trailer
+              </button>
+              <button
+                onClick={watchNow}
+                className="flex items-center gap-2 rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold transition-colors hover:bg-accent"
+              >
+                <ExternalLink className="h-4 w-4" />
+                Watch in App
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Tabs */}
+        <div className="mt-8 flex gap-6 border-b border-border">
+          <TabButton active={tab === "about"} onClick={() => setTab("about")}>
+            {type === "tv" ? "Top Cast" : "Cast"}
+          </TabButton>
+          {type === "tv" && (
+            <TabButton
+              active={tab === "episodes"}
+              onClick={() => setTab("episodes")}
+            >
+              Episodes
+            </TabButton>
+          )}
+        </div>
+
+        {tab === "about" ? (
+          <div className="mt-5">
+            <h2 className="mb-3 text-lg font-bold">Top Cast</h2>
+            <div className="row-scroll flex gap-4 overflow-x-auto pb-2">
+              {cast.map(
+                (c: {
+                  id: number;
+                  name: string;
+                  character: string;
+                  profile_path: string | null;
+                }) => (
+                  <div key={c.id} className="w-24 shrink-0 text-center">
+                    <img
+                      src={
+                        profile(c.profile_path) ??
+                        "https://image.tmdb.org/t/p/w185"
+                      }
+                      alt={c.name}
+                      className="mx-auto h-24 w-24 rounded-full object-cover ring-1 ring-border"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).style.visibility =
+                          "hidden";
+                      }}
+                    />
+                    <p className="mt-2 truncate text-xs font-semibold">
+                      {c.name}
+                    </p>
+                    <p className="truncate text-[11px] text-muted-foreground">
+                      {c.character}
+                    </p>
+                  </div>
+                ),
+              )}
+            </div>
+          </div>
+        ) : (
+          <div className="mt-5">
+            <h2 className="mb-3 text-lg font-bold">Seasons</h2>
+            <div className="flex flex-col gap-3">
+              {(data.seasons ?? []).map(
+                (s: {
+                  id: number;
+                  name: string;
+                  episode_count: number;
+                  air_date: string | null;
+                  poster_path: string | null;
+                }) => (
+                  <div
+                    key={s.id}
+                    className="flex items-center gap-4 rounded-xl bg-card p-3 ring-1 ring-border"
+                  >
+                    <img
+                      src={poster(s.poster_path, "w185") ?? ""}
+                      alt={s.name}
+                      className="h-20 w-14 shrink-0 rounded-lg object-cover"
+                    />
+                    <div className="min-w-0">
+                      <h3 className="font-semibold">{s.name}</h3>
+                      <p className="text-sm text-muted-foreground">
+                        {s.episode_count} episodes
+                        {s.air_date ? ` · ${s.air_date.slice(0, 4)}` : ""}
+                      </p>
+                    </div>
+                  </div>
+                ),
+              )}
+            </div>
+          </div>
+        )}
+
+        {similar.length > 0 && (
+          <div className="mt-10 -mx-4 sm:-mx-6">
+            <ContentRow title="More Like This" items={similar} />
+          </div>
+        )}
+      </div>
+
+      <VideoModal
+        videoKey={trailer}
+        title={title}
+        onClose={() => setTrailer(null)}
+      />
+    </div>
+  );
+}
+
+function TabButton({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      onClick={onClick}
+      className={`relative pb-3 text-sm font-semibold transition-colors ${
+        active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+      }`}
+    >
+      {children}
+      {active && (
+        <motion.span
+          layoutId="tab-underline"
+          className="absolute -bottom-px left-0 h-0.5 w-full gradient-accent"
+        />
+      )}
+    </button>
+  );
+}

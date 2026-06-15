@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TvRouteImport } from './routes/tv'
+import { Route as SearchRouteImport } from './routes/search'
 import { Route as RankingsRouteImport } from './routes/rankings'
 import { Route as MoviesRouteImport } from './routes/movies'
 import { Route as MostWatchedRouteImport } from './routes/most-watched'
@@ -19,6 +20,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const TvRoute = TvRouteImport.update({
   id: '/tv',
   path: '/tv',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RankingsRoute = RankingsRouteImport.update({
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/most-watched': typeof MostWatchedRoute
   '/movies': typeof MoviesRoute
   '/rankings': typeof RankingsRoute
+  '/search': typeof SearchRoute
   '/tv': typeof TvRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/most-watched': typeof MostWatchedRoute
   '/movies': typeof MoviesRoute
   '/rankings': typeof RankingsRoute
+  '/search': typeof SearchRoute
   '/tv': typeof TvRoute
 }
 export interface FileRoutesById {
@@ -70,6 +78,7 @@ export interface FileRoutesById {
   '/most-watched': typeof MostWatchedRoute
   '/movies': typeof MoviesRoute
   '/rankings': typeof RankingsRoute
+  '/search': typeof SearchRoute
   '/tv': typeof TvRoute
 }
 export interface FileRouteTypes {
@@ -80,9 +89,17 @@ export interface FileRouteTypes {
     | '/most-watched'
     | '/movies'
     | '/rankings'
+    | '/search'
     | '/tv'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/animation' | '/most-watched' | '/movies' | '/rankings' | '/tv'
+  to:
+    | '/'
+    | '/animation'
+    | '/most-watched'
+    | '/movies'
+    | '/rankings'
+    | '/search'
+    | '/tv'
   id:
     | '__root__'
     | '/'
@@ -90,6 +107,7 @@ export interface FileRouteTypes {
     | '/most-watched'
     | '/movies'
     | '/rankings'
+    | '/search'
     | '/tv'
   fileRoutesById: FileRoutesById
 }
@@ -99,6 +117,7 @@ export interface RootRouteChildren {
   MostWatchedRoute: typeof MostWatchedRoute
   MoviesRoute: typeof MoviesRoute
   RankingsRoute: typeof RankingsRoute
+  SearchRoute: typeof SearchRoute
   TvRoute: typeof TvRoute
 }
 
@@ -109,6 +128,13 @@ declare module '@tanstack/react-router' {
       path: '/tv'
       fullPath: '/tv'
       preLoaderRoute: typeof TvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rankings': {
@@ -155,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   MostWatchedRoute: MostWatchedRoute,
   MoviesRoute: MoviesRoute,
   RankingsRoute: RankingsRoute,
+  SearchRoute: SearchRoute,
   TvRoute: TvRoute,
 }
 export const routeTree = rootRouteImport
