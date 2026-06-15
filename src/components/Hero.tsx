@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
-import { Play, Plus, Star } from "lucide-react";
+import { Play, Plus, Star, ChevronLeft, ChevronRight } from "lucide-react";
 import {
   type TmdbItem,
   backdrop,
@@ -24,6 +24,8 @@ export function Hero({ items }: { items: TmdbItem[] }) {
   if (!slides.length) return null;
   const item = slides[index];
   const type = itemType(item);
+  const prev = () => setIndex((i) => (i - 1 + slides.length) % slides.length);
+  const next = () => setIndex((i) => (i + 1) % slides.length);
 
   return (
     <section className="relative h-[58vh] min-h-[380px] w-full overflow-hidden sm:h-[66vh]">
@@ -42,6 +44,25 @@ export function Hero({ items }: { items: TmdbItem[] }) {
 
       <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-background/10" />
       <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/30 to-transparent" />
+
+      {slides.length > 1 && (
+        <>
+          <button
+            onClick={prev}
+            aria-label="Previous slide"
+            className="absolute left-3 top-1/2 z-20 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-foreground/20 bg-background/40 text-foreground backdrop-blur transition-colors hover:bg-background/70 sm:left-5"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <button
+            onClick={next}
+            aria-label="Next slide"
+            className="absolute right-3 top-1/2 z-20 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-foreground/20 bg-background/40 text-foreground backdrop-blur transition-colors hover:bg-background/70 sm:right-5"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </>
+      )}
 
       <div className="relative z-10 flex h-full max-w-2xl flex-col justify-end gap-3 p-5 sm:p-8 lg:p-10">
         <motion.div
