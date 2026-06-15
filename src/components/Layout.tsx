@@ -142,11 +142,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </button>
 
         <Link to="/" className="flex items-center gap-2">
-          <span className="grid h-8 w-8 place-items-center rounded-lg gradient-accent">
-            <Film className="h-5 w-5 text-background" />
-          </span>
+          <img
+            src={logo.url}
+            alt="MovieBox logo"
+            className="h-8 w-8 rounded-lg object-cover"
+          />
           <span className="text-lg font-bold tracking-tight">
-            Movie<span className="text-gradient">box</span>
+            Movie<span className="text-gradient">Box</span>
           </span>
         </Link>
 
@@ -207,13 +209,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </AnimatePresence>
         </div>
 
-        <Link
-          to="/download"
+        <a
+          href={DOWNLOAD_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="flex items-center gap-2 rounded-full gradient-accent px-3 py-2 text-sm font-semibold text-background transition-opacity hover:opacity-90 sm:px-4"
         >
           <Download className="h-4 w-4" />
           <span className="hidden sm:inline">Download App</span>
-        </Link>
+        </a>
       </header>
 
       {/* Mobile search bar */}
