@@ -269,17 +269,25 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 animate={{ x: 0 }}
                 exit={{ x: "-100%" }}
                 transition={{ type: "tween", duration: 0.25 }}
-                className="fixed inset-y-0 left-0 z-50 w-72 border-r border-border bg-card p-4 lg:hidden"
+                className="fixed inset-y-0 left-0 z-50 flex w-72 flex-col overflow-y-auto border-r border-border bg-card p-4 lg:hidden"
               >
                 <div className="mb-6 flex items-center justify-between">
-                  <span className="text-lg font-bold">
-                    Movie<span className="text-gradient">box</span>
+                  <span className="flex items-center gap-2 text-lg font-bold">
+                    <img
+                      src={logo.url}
+                      alt="MovieBox logo"
+                      className="h-7 w-7 rounded-lg object-cover"
+                    />
+                    Movie<span className="text-gradient">Box</span>
                   </span>
                   <button onClick={() => setMobileOpen(false)} aria-label="Close">
                     <X className="h-6 w-6" />
                   </button>
                 </div>
                 <NavItems onNavigate={() => setMobileOpen(false)} />
+                <div className="mt-auto pt-6">
+                  <GetMovieboxCard />
+                </div>
               </motion.aside>
             </>
           )}
