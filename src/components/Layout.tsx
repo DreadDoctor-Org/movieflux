@@ -246,8 +246,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
       <div className="flex">
         {/* Desktop sidebar */}
-        <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] w-60 shrink-0 overflow-y-auto border-r border-border p-4 lg:block">
+        <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] w-60 shrink-0 flex-col overflow-y-auto border-r border-border p-4 lg:flex">
           <NavItems />
+          <div className="mt-auto pt-4">
+            <GetMovieboxCard />
+          </div>
         </aside>
 
         {/* Mobile drawer */}
