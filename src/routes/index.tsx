@@ -1,29 +1,61 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { Hero } from "@/components/Hero";
+import { ContentRow } from "@/components/ContentRow";
+import {
+  trendingQuery,
+  listQuery,
+  type TmdbItem,
+} from "@/lib/tmdb";
+
+const popularMovies = () =>
+  listQuery("popular-movies", "/movie/popular", { page: "1" });
+const popularTv = () => listQuery("popular-tv", "/tv/popular", { page: "1" });
+const latestMovies = () =>
+  listQuery("latest-movies", "/movie/now_playing", { page: "1" });
+const animation = () =>
+  listQuery("animation", "/discover/movie", {
+    with_genres: "16",
+    sort_by: "popularity.desc",
+  });
+const topRated = () =>
+  listQuery("top-rated", "/movie/top_rated", { page: "1" });
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
-    ],
-  }),
+  loader: ({ context }) =>
+    Promise.all([
+      context.queryClient.ensureQueryData(trendingQuery()),
+      context.queryClient.ensureQueryData(popularMovies()),
+      context.queryClient.ensureQueryData(popularTv()),
+      context.queryClient.ensureQueryData(latestMovies()),
+      context.queryClient.ensureQueryData(animation()),
+      context.queryClient.ensureQueryData(topRated()),
+    ]),
   component: Index,
+  errorComponent: ({ error }) => (
+    <div className="p-10 text-center text-muted-foreground" role="alert">
+      Couldn't load content: {error.message}
+    </div>
+  ),
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const trending = useSuspenseQuery(trendingQuery()).data.results as TmdbItem[];
+  const movies = useSuspenseQuery(popularMovies()).data.results as TmdbItem[];
+  const tv = useSuspenseQuery(popularTv()).data.results as TmdbItem[];
+  const latest = useSuspenseQuery(latestMovies()).data.results as TmdbItem[];
+  const anim = useSuspenseQuery(animation()).data.results as TmdbItem[];
+  const top = useSuspenseQuery(topRated()).data.results as TmdbItem[];
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="flex flex-col gap-8 pb-8">
+      <Hero items={trending} />
+      <ContentRow title="Trending Now" items={trending} moreTo="/movies" />
+      <ContentRow title="Latest Movies" items={latest} moreTo="/movies" />
+      <ContentRow title="Popular Movies" items={movies} moreTo="/movies" />
+      <ContentRow title="TV Series" items={tv} moreTo="/tv" />
+      <ContentRow title="Animation" items={anim} moreTo="/animation" />
+      <ContentRow title="Most Watched" items={top} moreTo="/most-watched" />
     </div>
   );
 }

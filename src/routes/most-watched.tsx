@@ -1,0 +1,22 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { GridPage } from "@/components/GridPage";
+import { listQuery } from "@/lib/tmdb";
+
+const params = { sort_by: "popularity.desc", "vote_count.gte": "500" };
+const q = () => listQuery("page-most-watched", "/discover/movie", params);
+
+export const Route = createFileRoute("/most-watched")({
+  head: () => ({ meta: [{ title: "Most Watched — Moviebox" }] }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(q()),
+  component: () => (
+    <GridPage
+      title="Most Watched"
+      cacheKey="page-most-watched"
+      path="/discover/movie"
+      params={params}
+    />
+  ),
+  errorComponent: ({ error }) => (
+    <div className="p-10 text-muted-foreground">{error.message}</div>
+  ),
+});
