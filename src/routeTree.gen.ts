@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TvRouteImport } from './routes/tv'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as RankingsRouteImport } from './routes/rankings'
 import { Route as MoviesRouteImport } from './routes/movies'
@@ -23,6 +24,11 @@ import { Route as MovieIdRouteImport } from './routes/movie.$id'
 const TvRoute = TvRouteImport.update({
   id: '/tv',
   path: '/tv',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SearchRoute = SearchRouteImport.update({
@@ -79,6 +85,7 @@ export interface FileRoutesByFullPath {
   '/movies': typeof MoviesRoute
   '/rankings': typeof RankingsRoute
   '/search': typeof SearchRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tv': typeof TvRouteWithChildren
   '/movie/$id': typeof MovieIdRoute
   '/tv/$id': typeof TvIdRoute
@@ -91,6 +98,7 @@ export interface FileRoutesByTo {
   '/movies': typeof MoviesRoute
   '/rankings': typeof RankingsRoute
   '/search': typeof SearchRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tv': typeof TvRouteWithChildren
   '/movie/$id': typeof MovieIdRoute
   '/tv/$id': typeof TvIdRoute
@@ -104,6 +112,7 @@ export interface FileRoutesById {
   '/movies': typeof MoviesRoute
   '/rankings': typeof RankingsRoute
   '/search': typeof SearchRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/tv': typeof TvRouteWithChildren
   '/movie/$id': typeof MovieIdRoute
   '/tv/$id': typeof TvIdRoute
@@ -118,6 +127,7 @@ export interface FileRouteTypes {
     | '/movies'
     | '/rankings'
     | '/search'
+    | '/sitemap.xml'
     | '/tv'
     | '/movie/$id'
     | '/tv/$id'
@@ -130,6 +140,7 @@ export interface FileRouteTypes {
     | '/movies'
     | '/rankings'
     | '/search'
+    | '/sitemap.xml'
     | '/tv'
     | '/movie/$id'
     | '/tv/$id'
@@ -142,6 +153,7 @@ export interface FileRouteTypes {
     | '/movies'
     | '/rankings'
     | '/search'
+    | '/sitemap.xml'
     | '/tv'
     | '/movie/$id'
     | '/tv/$id'
@@ -155,6 +167,7 @@ export interface RootRouteChildren {
   MoviesRoute: typeof MoviesRoute
   RankingsRoute: typeof RankingsRoute
   SearchRoute: typeof SearchRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TvRoute: typeof TvRouteWithChildren
   MovieIdRoute: typeof MovieIdRoute
 }
@@ -166,6 +179,13 @@ declare module '@tanstack/react-router' {
       path: '/tv'
       fullPath: '/tv'
       preLoaderRoute: typeof TvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/search': {
@@ -252,6 +272,7 @@ const rootRouteChildren: RootRouteChildren = {
   MoviesRoute: MoviesRoute,
   RankingsRoute: RankingsRoute,
   SearchRoute: SearchRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TvRoute: TvRouteWithChildren,
   MovieIdRoute: MovieIdRoute,
 }
