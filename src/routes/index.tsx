@@ -50,7 +50,7 @@ function Index() {
   return (
     <div className="flex flex-col gap-8 pb-8">
       <Hero items={trending} />
-      <ContentRow title="Trending Now" items={trending} moreTo="/movies" />
+      <ContentRow title="Trending Now" items={trending} moreTo="/movies" autoScroll />
       <ContentRow title="Latest Movies" items={latest} moreTo="/movies" />
       <ContentRow title="Popular Movies" items={movies} moreTo="/movies" />
       <ContentRow title="TV Series" items={tv} moreTo="/tv" />
