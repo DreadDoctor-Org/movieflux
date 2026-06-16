@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Hero } from "@/components/Hero";
 import { ContentRow } from "@/components/ContentRow";
+import { AdBanner, NativeBannerAd } from "@/components/AdBanner";
 import {
   trendingQuery,
   listQuery,
