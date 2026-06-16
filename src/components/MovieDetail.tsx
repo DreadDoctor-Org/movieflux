@@ -107,11 +107,11 @@ export function MovieDetail({
 
             <div className="mt-2 flex flex-wrap gap-3">
               <button
-                onClick={watchNow}
+                onClick={watchOnline}
                 className="flex items-center gap-2 rounded-full gradient-accent px-6 py-3 text-sm font-bold text-background transition-transform hover:scale-105"
               >
                 <Play className="h-4 w-4 fill-background" />
-                Watch Now
+                Watch Online
               </button>
               <button
                 onClick={openTrailer}
@@ -120,14 +120,37 @@ export function MovieDetail({
                 <Play className="h-4 w-4" />
                 Trailer
               </button>
-              <button
-                onClick={watchNow}
-                className="flex items-center gap-2 rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold transition-colors hover:bg-accent"
-              >
-                <ExternalLink className="h-4 w-4" />
-                Watch in App
-              </button>
             </div>
+
+            {/* Inline trailer player (fixed in page, no popup overlay) */}
+            <AnimatePresence>
+              {trailer && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  className="mt-4 overflow-hidden"
+                >
+                  <div className="relative aspect-video w-full max-w-3xl overflow-hidden rounded-xl ring-1 ring-border">
+                    <button
+                      onClick={() => setTrailer(null)}
+                      aria-label="Close trailer"
+                      className="absolute right-2 top-2 z-10 grid h-8 w-8 place-items-center rounded-full bg-background/80 ring-1 ring-border transition-colors hover:bg-surface"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                    <iframe
+                      className="h-full w-full"
+                      src={`https://www.youtube.com/embed/${trailer}?autoplay=1`}
+                      title={`${title} trailer`}
+                      allow="autoplay; encrypted-media; fullscreen"
+                      allowFullScreen
+                    />
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
           </div>
         </div>
 
