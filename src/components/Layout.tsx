@@ -102,6 +102,7 @@ const ICONS: Record<string, typeof Home> = {
   Animation: Sparkles,
   "Most Watched": Flame,
   Rankings: Trophy,
+  "My Watchlist": Bookmark,
 };
 
 function NavItems({ onNavigate }: { onNavigate?: () => void }) {
