@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { NAV_LINKS, LANGUAGES, DOWNLOAD_URL } from "@/lib/nav";
 import logo from "@/assets/moviebox-logo.png.asset.json";
+import { AdBanner } from "@/components/AdBanner";
 
 const QR_SRC = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&data=${encodeURIComponent(
   DOWNLOAD_URL,
