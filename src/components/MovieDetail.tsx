@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { motion } from "framer-motion";
-import { Play, Star, Clock, Calendar, ExternalLink } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Play, Star, Clock, Calendar, X } from "lucide-react";
 import { ContentRow } from "./ContentRow";
-import { VideoModal } from "./VideoModal";
 import {
   detailQuery,
   backdrop,
@@ -12,6 +11,7 @@ import {
   type TmdbItem,
 } from "@/lib/tmdb";
 import { WATCH_FALLBACK } from "@/lib/nav";
+
 
 export function MovieDetail({
   type,
