@@ -245,13 +245,8 @@ export function MovieDetail({
           </div>
         )}
       </div>
-
-      <VideoModal
-        videoKey={trailer}
-        title={title}
-        onClose={() => setTrailer(null)}
-      />
     </div>
+
   );
 }
 
