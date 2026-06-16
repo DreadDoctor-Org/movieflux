@@ -25,8 +25,13 @@ const QR_SRC = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=
 )}`;
 
 function GetMovieboxCard() {
+  const [open, setOpen] = useState(false);
   return (
-    <div className="group relative rounded-2xl border border-border bg-surface/60 p-3">
+    <div
+      className="relative rounded-2xl border border-border bg-surface/60 p-3"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+    >
       <p className="mb-2 text-xs font-semibold text-muted-foreground">
         Get MovieBox
       </p>
@@ -34,6 +39,7 @@ function GetMovieboxCard() {
         href={DOWNLOAD_URL}
         target="_blank"
         rel="noopener noreferrer"
+        onFocus={() => setOpen(true)}
         className="flex items-center gap-3 rounded-xl gradient-accent p-3 text-background transition-transform hover:scale-[1.02]"
       >
         <Smartphone className="h-6 w-6 shrink-0" />
@@ -58,24 +64,36 @@ function GetMovieboxCard() {
         </span>
       </a>
 
-      {/* QR popover on hover */}
-      <div className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-3 -translate-x-1/2 translate-y-2 opacity-0 transition-all duration-200 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100">
-        <div className="rounded-2xl border border-border bg-card p-3 shadow-2xl">
-          <img
-            src={QR_SRC}
-            alt="Scan to download MovieBox"
-            width={150}
-            height={150}
-            className="rounded-lg"
-          />
-          <p className="mt-2 text-center text-xs text-muted-foreground">
-            Scan to download
-          </p>
-        </div>
-      </div>
+      {/* QR popover on hover with fade/scale animation */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.9, y: 12 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="absolute bottom-full left-1/2 z-50 mb-3 -translate-x-1/2 origin-bottom"
+          >
+            <div className="rounded-2xl border border-border bg-card p-3 shadow-2xl">
+              <img
+                src={QR_SRC}
+                alt="Scan to download MovieBox"
+                width={150}
+                height={150}
+                className="rounded-lg"
+              />
+              <p className="mt-2 text-center text-xs text-muted-foreground">
+                Scan to download
+              </p>
+            </div>
+            <span className="absolute left-1/2 top-full h-3 w-3 -translate-x-1/2 -translate-y-1/2 rotate-45 border-b border-r border-border bg-card" />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
+
 
 const ICONS: Record<string, typeof Home> = {
   Home,

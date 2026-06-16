@@ -24,6 +24,7 @@ export function MovieCard({ item }: { item: TmdbItem }) {
     >
       <motion.div
         whileHover={{ y: -6 }}
+        whileTap={{ scale: 0.97 }}
         className="relative aspect-[2/3] overflow-hidden rounded-xl bg-surface ring-1 ring-border"
       >
         {img ? (
@@ -54,7 +55,7 @@ export function MovieCard({ item }: { item: TmdbItem }) {
           </span>
         )}
 
-        <div className="absolute inset-0 flex items-center justify-center bg-background/40 opacity-0 backdrop-blur-[1px] transition-opacity duration-300 group-hover:opacity-100">
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-background/40 opacity-0 backdrop-blur-[1px] transition-opacity duration-300 group-hover:opacity-100">
           <span className="grid h-12 w-12 place-items-center rounded-full gradient-accent shadow-lg">
             <Play className="h-5 w-5 fill-background text-background" />
           </span>
