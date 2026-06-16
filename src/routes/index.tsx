@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Hero } from "@/components/Hero";
 import { ContentRow } from "@/components/ContentRow";
+import { AdBanner, NativeBannerAd } from "@/components/AdBanner";
 import {
   trendingQuery,
   listQuery,
@@ -52,8 +53,20 @@ function Index() {
       <Hero items={trending} />
       <ContentRow title="Trending Now" items={trending} moreTo="/movies" />
       <ContentRow title="Latest Movies" items={latest} moreTo="/movies" />
+
+      <AdBanner format="728x90" className="hidden px-6 md:flex" />
+      <AdBanner format="320x50" className="px-4 md:hidden" />
+
       <ContentRow title="Popular Movies" items={movies} moreTo="/movies" />
       <ContentRow title="TV Series" items={tv} moreTo="/tv" />
+
+      <div className="px-4 sm:px-6">
+        <p className="mb-2 text-xs uppercase tracking-wide text-muted-foreground">
+          Sponsored
+        </p>
+        <NativeBannerAd />
+      </div>
+
       <ContentRow title="Animation" items={anim} moreTo="/animation" />
       <ContentRow title="Most Watched" items={top} moreTo="/most-watched" />
     </div>

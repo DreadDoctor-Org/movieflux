@@ -16,9 +16,11 @@ import {
   Trophy,
   Smartphone,
   QrCode,
+  Bookmark,
 } from "lucide-react";
 import { NAV_LINKS, LANGUAGES, DOWNLOAD_URL } from "@/lib/nav";
 import logo from "@/assets/moviebox-logo.png.asset.json";
+import { AdBanner } from "@/components/AdBanner";
 
 const QR_SRC = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&data=${encodeURIComponent(
   DOWNLOAD_URL,
@@ -102,6 +104,7 @@ const ICONS: Record<string, typeof Home> = {
   Animation: Sparkles,
   "Most Watched": Flame,
   Rankings: Trophy,
+  "My Watchlist": Bookmark,
 };
 
 function NavItems({ onNavigate }: { onNavigate?: () => void }) {
@@ -266,6 +269,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {/* Desktop sidebar */}
         <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] w-60 shrink-0 flex-col overflow-y-auto border-r border-border p-4 lg:flex">
           <NavItems />
+          <div className="mt-6">
+            <AdBanner format="300x250" />
+          </div>
           <div className="mt-auto pt-4">
             <GetMovieboxCard />
           </div>
