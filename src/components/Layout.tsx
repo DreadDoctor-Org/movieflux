@@ -16,6 +16,7 @@ import {
   Trophy,
   Smartphone,
   QrCode,
+  Bookmark,
 } from "lucide-react";
 import { NAV_LINKS, LANGUAGES, DOWNLOAD_URL } from "@/lib/nav";
 import logo from "@/assets/moviebox-logo.png.asset.json";
