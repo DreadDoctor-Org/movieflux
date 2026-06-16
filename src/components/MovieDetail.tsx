@@ -42,7 +42,8 @@ export function MovieDetail({
     if (trailerVid) setTrailer(trailerVid.key);
     else window.open(WATCH_FALLBACK, "_blank");
   };
-  const watchNow = () => window.open(WATCH_FALLBACK, "_blank");
+  const watchOnline = () => window.open(WATCH_FALLBACK, "_blank");
+
 
   return (
     <div className="pb-10">
