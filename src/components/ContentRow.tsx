@@ -75,7 +75,7 @@ export function ContentRow({
       onTouchStart={() => (pausedRef.current = true)}
     >
       <div className="mb-3 flex items-center justify-between px-4 sm:px-6">
-        <h2 className="text-lg font-bold sm:text-xl">{title}</h2>
+        <h2 className="text-lg font-bold sm:text-xl">{t(title)}</h2>
         {moreTo && (
           <Link
             to={moreTo}
