@@ -18,7 +18,8 @@ import {
   QrCode,
   Bookmark,
 } from "lucide-react";
-import { NAV_LINKS, LANGUAGES, DOWNLOAD_URL } from "@/lib/nav";
+import { NAV_LINKS, DOWNLOAD_URL } from "@/lib/nav";
+import { useI18n, LANGUAGE_OPTIONS } from "@/lib/i18n";
 import logo from "@/assets/moviebox-logo.png.asset.json";
 import { AdBanner } from "@/components/AdBanner";
 
