@@ -11,6 +11,7 @@ import {
   GENRES,
 } from "@/lib/tmdb";
 import { useWatchlist } from "@/lib/watchlist";
+import { useI18n } from "@/lib/i18n";
 
 export function Hero({ items }: { items: TmdbItem[] }) {
   const slides = items.filter((i) => i.backdrop_path).slice(0, 6);
