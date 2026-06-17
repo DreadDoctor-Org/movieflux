@@ -187,7 +187,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search movies / TV shows"
+            placeholder={t("Search movies / TV shows")}
             className="w-full rounded-full border border-border bg-surface py-2.5 pl-11 pr-4 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-cyan-accent"
           />
         </form>
@@ -265,7 +265,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search movies / TV shows"
+                placeholder={t("Search movies / TV shows")}
                 className="w-full rounded-full border border-border bg-surface py-2.5 pl-11 pr-4 text-sm outline-none focus:border-cyan-accent"
               />
             </div>
