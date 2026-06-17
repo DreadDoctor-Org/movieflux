@@ -164,21 +164,21 @@ export function MovieDetail({
         {/* Tabs */}
         <div className="mt-8 flex gap-6 border-b border-border">
           <TabButton active={tab === "about"} onClick={() => setTab("about")}>
-            {type === "tv" ? "Top Cast" : "Cast"}
+            {type === "tv" ? t("Top Cast") : t("Cast")}
           </TabButton>
           {type === "tv" && (
             <TabButton
               active={tab === "episodes"}
               onClick={() => setTab("episodes")}
             >
-              Episodes
+              {t("Episodes")}
             </TabButton>
           )}
         </div>
 
         {tab === "about" ? (
           <div className="mt-5">
-            <h2 className="mb-3 text-lg font-bold">Top Cast</h2>
+            <h2 className="mb-3 text-lg font-bold">{t("Top Cast")}</h2>
             <div className="row-scroll flex gap-4 overflow-x-auto pb-2">
               {cast.map(
                 (c: {
