@@ -17,6 +17,7 @@ export function Hero({ items }: { items: TmdbItem[] }) {
   const slides = items.filter((i) => i.backdrop_path).slice(0, 6);
   const [index, setIndex] = useState(0);
   const { has, toggle } = useWatchlist();
+  const { t } = useI18n();
 
   useEffect(() => {
     if (slides.length < 2) return;
