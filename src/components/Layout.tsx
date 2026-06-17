@@ -334,6 +334,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 function Footer() {
+  const { t } = useI18n();
   return (
     <footer className="mt-12 border-t border-border px-4 py-10 sm:px-6 lg:pl-64">
       <div className="mx-auto max-w-6xl">
@@ -351,15 +352,13 @@ function Footer() {
           <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
             {["About", "Privacy Policy", "Terms", "Contact", "DMCA"].map((l) => (
               <a key={l} href="#" className="transition-colors hover:text-foreground">
-                {l}
+                {t(l)}
               </a>
             ))}
           </nav>
         </div>
         <p className="mt-6 text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Moviebox. Movie data and images provided by
-          TMDB. This product uses the TMDB API but is not endorsed or certified by
-          TMDB.
+          © {new Date().getFullYear()} Moviebox. All rights reserved.
         </p>
       </div>
     </footer>
