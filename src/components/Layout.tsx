@@ -18,7 +18,8 @@ import {
   QrCode,
   Bookmark,
 } from "lucide-react";
-import { NAV_LINKS, LANGUAGES, DOWNLOAD_URL } from "@/lib/nav";
+import { NAV_LINKS, DOWNLOAD_URL } from "@/lib/nav";
+import { useI18n, LANGUAGE_OPTIONS } from "@/lib/i18n";
 import logo from "@/assets/moviebox-logo.png.asset.json";
 import { AdBanner } from "@/components/AdBanner";
 
@@ -28,6 +29,7 @@ const QR_SRC = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=
 
 function GetMovieboxCard() {
   const [open, setOpen] = useState(false);
+  const { t } = useI18n();
   return (
     <div
       className="relative rounded-2xl border border-border bg-surface/60 p-3"
@@ -35,7 +37,7 @@ function GetMovieboxCard() {
       onMouseLeave={() => setOpen(false)}
     >
       <p className="mb-2 text-xs font-semibold text-muted-foreground">
-        Get MovieBox
+        {t("Get MovieBox")}
       </p>
       <a
         href={DOWNLOAD_URL}
@@ -47,9 +49,9 @@ function GetMovieboxCard() {
         <Smartphone className="h-6 w-6 shrink-0" />
         <span className="min-w-0">
           <span className="block text-sm font-bold leading-tight">
-            MovieBox App
+            {t("MovieBox App")}
           </span>
-          <span className="block text-xs opacity-80">For mobile &amp; devices</span>
+          <span className="block text-xs opacity-80">{t("For mobile & devices")}</span>
         </span>
         <QrCode className="ml-auto h-5 w-5 shrink-0" />
       </a>
@@ -61,8 +63,8 @@ function GetMovieboxCard() {
       >
         <Tv className="h-5 w-5 shrink-0 text-cyan-accent" />
         <span className="min-w-0">
-          <span className="block text-sm font-semibold leading-tight">TV APK</span>
-          <span className="block text-xs text-muted-foreground">Android TV</span>
+          <span className="block text-sm font-semibold leading-tight">{t("TV APK")}</span>
+          <span className="block text-xs text-muted-foreground">{t("Android TV")}</span>
         </span>
       </a>
 
@@ -85,7 +87,7 @@ function GetMovieboxCard() {
                 className="rounded-lg"
               />
               <p className="mt-2 text-center text-xs text-muted-foreground">
-                Scan to download
+                {t("Scan to download")}
               </p>
             </div>
             <span className="absolute left-1/2 top-full h-3 w-3 -translate-x-1/2 -translate-y-1/2 rotate-45 border-b border-r border-border bg-card" />
@@ -108,6 +110,7 @@ const ICONS: Record<string, typeof Home> = {
 };
 
 function NavItems({ onNavigate }: { onNavigate?: () => void }) {
+  const { t } = useI18n();
   return (
     <nav className="flex flex-col gap-1">
       {NAV_LINKS.map((link) => {
@@ -126,7 +129,7 @@ function NavItems({ onNavigate }: { onNavigate?: () => void }) {
             className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-surface hover:text-foreground"
           >
             <Icon className="h-5 w-5 shrink-0" />
-            {link.label}
+            {t(link.label)}
           </Link>
         );
       })}
@@ -138,9 +141,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
-  const [lang, setLang] = useState("English");
+  const { lang, setLang, t } = useI18n();
   const [query, setQuery] = useState("");
   const navigate = useNavigate();
+  const currentLangLabel =
+    LANGUAGE_OPTIONS.find((l) => l.code === lang)?.label ?? "English";
+
 
   const submitSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -181,7 +187,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search movies / TV shows"
+            placeholder={t("Search movies / TV shows")}
             className="w-full rounded-full border border-border bg-surface py-2.5 pl-11 pr-4 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-cyan-accent"
           />
         </form>
@@ -201,7 +207,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             className="flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm text-muted-foreground hover:bg-surface hover:text-foreground"
           >
             <Globe className="h-4 w-4" />
-            <span className="hidden lg:inline">{lang}</span>
+            <span className="hidden lg:inline">{currentLangLabel}</span>
             <ChevronDown className="h-3.5 w-3.5" />
           </button>
           <AnimatePresence>
@@ -212,16 +218,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 exit={{ opacity: 0, y: -6 }}
                 className="absolute right-0 mt-2 w-40 overflow-hidden rounded-xl border border-border bg-card py-1 shadow-xl"
               >
-                {LANGUAGES.map((l) => (
-                  <li key={l}>
+                {LANGUAGE_OPTIONS.map((l) => (
+                  <li key={l.code}>
                     <button
                       onClick={() => {
-                        setLang(l);
+                        setLang(l.code);
                         setLangOpen(false);
                       }}
-                      className="w-full px-4 py-2 text-left text-sm hover:bg-surface"
+                      className={`w-full px-4 py-2 text-left text-sm hover:bg-surface ${
+                        l.code === lang ? "text-cyan-accent font-semibold" : ""
+                      }`}
                     >
-                      {l}
+                      {l.label}
                     </button>
                   </li>
                 ))}
@@ -237,7 +245,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           className="flex items-center gap-2 rounded-full gradient-accent px-3 py-2 text-sm font-semibold text-background transition-opacity hover:opacity-90 sm:px-4"
         >
           <Download className="h-4 w-4" />
-          <span className="hidden sm:inline">Download App</span>
+          <span className="hidden sm:inline">{t("Download App")}</span>
         </a>
       </header>
 
@@ -257,7 +265,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search movies / TV shows"
+                placeholder={t("Search movies / TV shows")}
                 className="w-full rounded-full border border-border bg-surface py-2.5 pl-11 pr-4 text-sm outline-none focus:border-cyan-accent"
               />
             </div>
@@ -326,6 +334,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 function Footer() {
+  const { t } = useI18n();
   return (
     <footer className="mt-12 border-t border-border px-4 py-10 sm:px-6 lg:pl-64">
       <div className="mx-auto max-w-6xl">
@@ -343,15 +352,13 @@ function Footer() {
           <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
             {["About", "Privacy Policy", "Terms", "Contact", "DMCA"].map((l) => (
               <a key={l} href="#" className="transition-colors hover:text-foreground">
-                {l}
+                {t(l)}
               </a>
             ))}
           </nav>
         </div>
         <p className="mt-6 text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Moviebox. Movie data and images provided by
-          TMDB. This product uses the TMDB API but is not endorsed or certified by
-          TMDB.
+          © {new Date().getFullYear()} Moviebox. All rights reserved.
         </p>
       </div>
     </footer>

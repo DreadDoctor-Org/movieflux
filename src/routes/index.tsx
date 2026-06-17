@@ -51,8 +51,10 @@ function Index() {
   return (
     <div className="flex flex-col gap-8 pb-8">
       <Hero items={trending} />
+      <AdBanner format="468x60" className="px-4" />
       <ContentRow title="Trending Now" items={trending} moreTo="/movies" />
       <ContentRow title="Latest Movies" items={latest} moreTo="/movies" />
+
 
       <AdBanner format="728x90" className="hidden px-6 md:flex" />
       <AdBanner format="320x50" className="px-4 md:hidden" />

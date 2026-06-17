@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { MovieCard } from "./MovieCard";
 import type { TmdbItem } from "@/lib/tmdb";
+import { useI18n } from "@/lib/i18n";
 
 export function ContentRow({
   title,
@@ -17,6 +18,7 @@ export function ContentRow({
   autoScroll?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const { t } = useI18n();
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
   const pausedRef = useRef(false);
@@ -73,7 +75,7 @@ export function ContentRow({
       onTouchStart={() => (pausedRef.current = true)}
     >
       <div className="mb-3 flex items-center justify-between px-4 sm:px-6">
-        <h2 className="text-lg font-bold sm:text-xl">{title}</h2>
+        <h2 className="text-lg font-bold sm:text-xl">{t(title)}</h2>
         {moreTo && (
           <Link
             to={moreTo}

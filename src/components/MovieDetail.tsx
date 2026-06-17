@@ -3,6 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
 import { Play, Star, Clock, Calendar, X } from "lucide-react";
 import { ContentRow } from "./ContentRow";
+import { AdBanner } from "./AdBanner";
 import {
   detailQuery,
   backdrop,
@@ -11,6 +12,7 @@ import {
   type TmdbItem,
 } from "@/lib/tmdb";
 import { WATCH_FALLBACK } from "@/lib/nav";
+import { useI18n } from "@/lib/i18n";
 
 
 export function MovieDetail({
@@ -21,6 +23,7 @@ export function MovieDetail({
   id: string;
 }) {
   const { data } = useSuspenseQuery(detailQuery(type, id));
+  const { t } = useI18n();
   const [trailer, setTrailer] = useState<string | null>(null);
   const [tab, setTab] = useState<"about" | "episodes">("about");
 
@@ -111,14 +114,14 @@ export function MovieDetail({
                 className="flex items-center gap-2 rounded-full gradient-accent px-6 py-3 text-sm font-bold text-background transition-transform hover:scale-105"
               >
                 <Play className="h-4 w-4 fill-background" />
-                Watch Online
+                {t("Watch Online")}
               </button>
               <button
                 onClick={openTrailer}
                 className="flex items-center gap-2 rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold transition-colors hover:bg-accent"
               >
                 <Play className="h-4 w-4" />
-                Trailer
+                {t("Trailer")}
               </button>
             </div>
 
@@ -151,27 +154,31 @@ export function MovieDetail({
               )}
             </AnimatePresence>
 
+            {/* Banner ad: sits directly below the movie info, and directly
+                below the trailer player whenever a trailer is playing */}
+            <AdBanner format="728x90" className="mt-5 max-w-3xl" />
           </div>
         </div>
+
 
         {/* Tabs */}
         <div className="mt-8 flex gap-6 border-b border-border">
           <TabButton active={tab === "about"} onClick={() => setTab("about")}>
-            {type === "tv" ? "Top Cast" : "Cast"}
+            {type === "tv" ? t("Top Cast") : t("Cast")}
           </TabButton>
           {type === "tv" && (
             <TabButton
               active={tab === "episodes"}
               onClick={() => setTab("episodes")}
             >
-              Episodes
+              {t("Episodes")}
             </TabButton>
           )}
         </div>
 
         {tab === "about" ? (
           <div className="mt-5">
-            <h2 className="mb-3 text-lg font-bold">Top Cast</h2>
+            <h2 className="mb-3 text-lg font-bold">{t("Top Cast")}</h2>
             <div className="row-scroll flex gap-4 overflow-x-auto pb-2">
               {cast.map(
                 (c: {
@@ -206,7 +213,7 @@ export function MovieDetail({
           </div>
         ) : (
           <div className="mt-5">
-            <h2 className="mb-3 text-lg font-bold">Seasons</h2>
+            <h2 className="mb-3 text-lg font-bold">{t("Seasons")}</h2>
             <div className="flex flex-col gap-3">
               {(data.seasons ?? []).map(
                 (s: {

@@ -11,11 +11,13 @@ import {
   GENRES,
 } from "@/lib/tmdb";
 import { useWatchlist } from "@/lib/watchlist";
+import { useI18n } from "@/lib/i18n";
 
 export function Hero({ items }: { items: TmdbItem[] }) {
   const slides = items.filter((i) => i.backdrop_path).slice(0, 6);
   const [index, setIndex] = useState(0);
   const { has, toggle } = useWatchlist();
+  const { t } = useI18n();
 
   useEffect(() => {
     if (slides.length < 2) return;
@@ -112,7 +114,7 @@ export function Hero({ items }: { items: TmdbItem[] }) {
                 className="flex items-center gap-2 rounded-full gradient-accent px-6 py-3 text-sm font-bold text-background transition-transform hover:scale-105"
               >
                 <Play className="h-4 w-4 fill-background" />
-                Watch Now
+                {t("Watch Now")}
               </Link>
               <button
                 onClick={() =>
@@ -136,7 +138,7 @@ export function Hero({ items }: { items: TmdbItem[] }) {
                 ) : (
                   <Plus className="h-4 w-4" />
                 )}
-                {inList ? "In Watchlist" : "Add to Watchlist"}
+                {inList ? t("In Watchlist") : t("Add to Watchlist")}
               </button>
             </div>
           </motion.div>
