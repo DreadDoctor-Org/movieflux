@@ -138,7 +138,7 @@ export function Hero({ items }: { items: TmdbItem[] }) {
                 ) : (
                   <Plus className="h-4 w-4" />
                 )}
-                {inList ? "In Watchlist" : "Add to Watchlist"}
+                {inList ? t("In Watchlist") : t("Add to Watchlist")}
               </button>
             </div>
           </motion.div>
