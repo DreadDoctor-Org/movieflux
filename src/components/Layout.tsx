@@ -49,9 +49,9 @@ function GetMovieboxCard() {
         <Smartphone className="h-6 w-6 shrink-0" />
         <span className="min-w-0">
           <span className="block text-sm font-bold leading-tight">
-            MovieBox App
+            {t("MovieBox App")}
           </span>
-          <span className="block text-xs opacity-80">For mobile &amp; devices</span>
+          <span className="block text-xs opacity-80">{t("For mobile & devices")}</span>
         </span>
         <QrCode className="ml-auto h-5 w-5 shrink-0" />
       </a>
@@ -63,8 +63,8 @@ function GetMovieboxCard() {
       >
         <Tv className="h-5 w-5 shrink-0 text-cyan-accent" />
         <span className="min-w-0">
-          <span className="block text-sm font-semibold leading-tight">TV APK</span>
-          <span className="block text-xs text-muted-foreground">Android TV</span>
+          <span className="block text-sm font-semibold leading-tight">{t("TV APK")}</span>
+          <span className="block text-xs text-muted-foreground">{t("Android TV")}</span>
         </span>
       </a>
 
