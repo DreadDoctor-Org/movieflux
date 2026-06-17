@@ -23,6 +23,7 @@ export function MovieDetail({
   id: string;
 }) {
   const { data } = useSuspenseQuery(detailQuery(type, id));
+  const { t } = useI18n();
   const [trailer, setTrailer] = useState<string | null>(null);
   const [tab, setTab] = useState<"about" | "episodes">("about");
 
