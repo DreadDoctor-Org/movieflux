@@ -154,8 +154,12 @@ export function MovieDetail({
               )}
             </AnimatePresence>
 
+            {/* Banner ad: sits directly below the movie info, and directly
+                below the trailer player whenever a trailer is playing */}
+            <AdBanner format="728x90" className="mt-5 max-w-3xl" />
           </div>
         </div>
+
 
         {/* Tabs */}
         <div className="mt-8 flex gap-6 border-b border-border">
