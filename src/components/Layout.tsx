@@ -29,6 +29,7 @@ const QR_SRC = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=
 
 function GetMovieboxCard() {
   const [open, setOpen] = useState(false);
+  const { t } = useI18n();
   return (
     <div
       className="relative rounded-2xl border border-border bg-surface/60 p-3"
@@ -36,7 +37,7 @@ function GetMovieboxCard() {
       onMouseLeave={() => setOpen(false)}
     >
       <p className="mb-2 text-xs font-semibold text-muted-foreground">
-        Get MovieBox
+        {t("Get MovieBox")}
       </p>
       <a
         href={DOWNLOAD_URL}
