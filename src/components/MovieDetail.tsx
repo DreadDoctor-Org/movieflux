@@ -114,14 +114,14 @@ export function MovieDetail({
                 className="flex items-center gap-2 rounded-full gradient-accent px-6 py-3 text-sm font-bold text-background transition-transform hover:scale-105"
               >
                 <Play className="h-4 w-4 fill-background" />
-                Watch Online
+                {t("Watch Online")}
               </button>
               <button
                 onClick={openTrailer}
                 className="flex items-center gap-2 rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold transition-colors hover:bg-accent"
               >
                 <Play className="h-4 w-4" />
-                Trailer
+                {t("Trailer")}
               </button>
             </div>
 
