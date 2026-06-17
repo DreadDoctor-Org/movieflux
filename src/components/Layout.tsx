@@ -87,7 +87,7 @@ function GetMovieboxCard() {
                 className="rounded-lg"
               />
               <p className="mt-2 text-center text-xs text-muted-foreground">
-                Scan to download
+                {t("Scan to download")}
               </p>
             </div>
             <span className="absolute left-1/2 top-full h-3 w-3 -translate-x-1/2 -translate-y-1/2 rotate-45 border-b border-r border-border bg-card" />
