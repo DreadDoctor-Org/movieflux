@@ -18,6 +18,7 @@ export function ContentRow({
   autoScroll?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const { t } = useI18n();
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
   const pausedRef = useRef(false);
