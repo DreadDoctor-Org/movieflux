@@ -3,6 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
 import { Play, Star, Clock, Calendar, X } from "lucide-react";
 import { ContentRow } from "./ContentRow";
+import { AdBanner } from "./AdBanner";
 import {
   detailQuery,
   backdrop,
@@ -11,6 +12,7 @@ import {
   type TmdbItem,
 } from "@/lib/tmdb";
 import { WATCH_FALLBACK } from "@/lib/nav";
+import { useI18n } from "@/lib/i18n";
 
 
 export function MovieDetail({
