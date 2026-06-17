@@ -207,7 +207,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             className="flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm text-muted-foreground hover:bg-surface hover:text-foreground"
           >
             <Globe className="h-4 w-4" />
-            <span className="hidden lg:inline">{lang}</span>
+            <span className="hidden lg:inline">{currentLangLabel}</span>
             <ChevronDown className="h-3.5 w-3.5" />
           </button>
           <AnimatePresence>
@@ -218,16 +218,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 exit={{ opacity: 0, y: -6 }}
                 className="absolute right-0 mt-2 w-40 overflow-hidden rounded-xl border border-border bg-card py-1 shadow-xl"
               >
-                {LANGUAGES.map((l) => (
-                  <li key={l}>
+                {LANGUAGE_OPTIONS.map((l) => (
+                  <li key={l.code}>
                     <button
                       onClick={() => {
-                        setLang(l);
+                        setLang(l.code);
                         setLangOpen(false);
                       }}
-                      className="w-full px-4 py-2 text-left text-sm hover:bg-surface"
+                      className={`w-full px-4 py-2 text-left text-sm hover:bg-surface ${
+                        l.code === lang ? "text-cyan-accent font-semibold" : ""
+                      }`}
                     >
-                      {l}
+                      {l.label}
                     </button>
                   </li>
                 ))}
@@ -243,7 +245,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           className="flex items-center gap-2 rounded-full gradient-accent px-3 py-2 text-sm font-semibold text-background transition-opacity hover:opacity-90 sm:px-4"
         >
           <Download className="h-4 w-4" />
-          <span className="hidden sm:inline">Download App</span>
+          <span className="hidden sm:inline">{t("Download App")}</span>
         </a>
       </header>
 
