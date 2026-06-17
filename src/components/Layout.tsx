@@ -110,6 +110,7 @@ const ICONS: Record<string, typeof Home> = {
 };
 
 function NavItems({ onNavigate }: { onNavigate?: () => void }) {
+  const { t } = useI18n();
   return (
     <nav className="flex flex-col gap-1">
       {NAV_LINKS.map((link) => {
@@ -128,7 +129,7 @@ function NavItems({ onNavigate }: { onNavigate?: () => void }) {
             className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-surface hover:text-foreground"
           >
             <Icon className="h-5 w-5 shrink-0" />
-            {link.label}
+            {t(link.label)}
           </Link>
         );
       })}
@@ -140,9 +141,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
-  const [lang, setLang] = useState("English");
+  const { lang, setLang, t } = useI18n();
   const [query, setQuery] = useState("");
   const navigate = useNavigate();
+  const currentLangLabel =
+    LANGUAGE_OPTIONS.find((l) => l.code === lang)?.label ?? "English";
+
 
   const submitSearch = (e: React.FormEvent) => {
     e.preventDefault();
