@@ -213,7 +213,7 @@ export function MovieDetail({
           </div>
         ) : (
           <div className="mt-5">
-            <h2 className="mb-3 text-lg font-bold">Seasons</h2>
+            <h2 className="mb-3 text-lg font-bold">{t("Seasons")}</h2>
             <div className="flex flex-col gap-3">
               {(data.seasons ?? []).map(
                 (s: {
