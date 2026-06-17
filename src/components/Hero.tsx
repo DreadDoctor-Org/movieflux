@@ -114,7 +114,7 @@ export function Hero({ items }: { items: TmdbItem[] }) {
                 className="flex items-center gap-2 rounded-full gradient-accent px-6 py-3 text-sm font-bold text-background transition-transform hover:scale-105"
               >
                 <Play className="h-4 w-4 fill-background" />
-                Watch Now
+                {t("Watch Now")}
               </Link>
               <button
                 onClick={() =>
