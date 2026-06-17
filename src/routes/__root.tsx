@@ -118,6 +118,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
     ],
+    scripts: [
+      {
+        src: "https://analytics.ahrefs.com/analytics.js",
+        async: true,
+        "data-key": "wJNWI03D0YZgLiVqUTvQCg",
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
