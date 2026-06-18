@@ -17,6 +17,7 @@ import {
   Smartphone,
   QrCode,
   Bookmark,
+  Rss,
 } from "lucide-react";
 import { NAV_LINKS, DOWNLOAD_URL } from "@/lib/nav";
 import { useI18n, LANGUAGE_OPTIONS } from "@/lib/i18n";
