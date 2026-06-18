@@ -17,6 +17,7 @@ import { Route as RankingsRouteImport } from './routes/rankings'
 import { Route as MoviesRouteImport } from './routes/movies'
 import { Route as MostWatchedRouteImport } from './routes/most-watched'
 import { Route as FeedDotxmlRouteImport } from './routes/feed[.]xml'
+import { Route as FeedRouteImport } from './routes/feed'
 import { Route as DownloadRouteImport } from './routes/download'
 import { Route as AnimationRouteImport } from './routes/animation'
 import { Route as IndexRouteImport } from './routes/index'
@@ -63,6 +64,11 @@ const FeedDotxmlRoute = FeedDotxmlRouteImport.update({
   path: '/feed.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FeedRoute = FeedRouteImport.update({
+  id: '/feed',
+  path: '/feed',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DownloadRoute = DownloadRouteImport.update({
   id: '/download',
   path: '/download',
@@ -93,6 +99,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/animation': typeof AnimationRoute
   '/download': typeof DownloadRoute
+  '/feed': typeof FeedRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/most-watched': typeof MostWatchedRoute
   '/movies': typeof MoviesRoute
@@ -108,6 +115,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/animation': typeof AnimationRoute
   '/download': typeof DownloadRoute
+  '/feed': typeof FeedRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/most-watched': typeof MostWatchedRoute
   '/movies': typeof MoviesRoute
@@ -124,6 +132,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/animation': typeof AnimationRoute
   '/download': typeof DownloadRoute
+  '/feed': typeof FeedRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/most-watched': typeof MostWatchedRoute
   '/movies': typeof MoviesRoute
@@ -141,6 +150,7 @@ export interface FileRouteTypes {
     | '/'
     | '/animation'
     | '/download'
+    | '/feed'
     | '/feed.xml'
     | '/most-watched'
     | '/movies'
@@ -156,6 +166,7 @@ export interface FileRouteTypes {
     | '/'
     | '/animation'
     | '/download'
+    | '/feed'
     | '/feed.xml'
     | '/most-watched'
     | '/movies'
@@ -171,6 +182,7 @@ export interface FileRouteTypes {
     | '/'
     | '/animation'
     | '/download'
+    | '/feed'
     | '/feed.xml'
     | '/most-watched'
     | '/movies'
@@ -187,6 +199,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AnimationRoute: typeof AnimationRoute
   DownloadRoute: typeof DownloadRoute
+  FeedRoute: typeof FeedRoute
   FeedDotxmlRoute: typeof FeedDotxmlRoute
   MostWatchedRoute: typeof MostWatchedRoute
   MoviesRoute: typeof MoviesRoute
@@ -256,6 +269,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FeedDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/feed': {
+      id: '/feed'
+      path: '/feed'
+      fullPath: '/feed'
+      preLoaderRoute: typeof FeedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/download': {
       id: '/download'
       path: '/download'
@@ -308,6 +328,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AnimationRoute: AnimationRoute,
   DownloadRoute: DownloadRoute,
+  FeedRoute: FeedRoute,
   FeedDotxmlRoute: FeedDotxmlRoute,
   MostWatchedRoute: MostWatchedRoute,
   MoviesRoute: MoviesRoute,
