@@ -1,27 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
-import { Rss, Film, Tv as TvIcon } from "lucide-react";
-import {
-  trendingQuery,
-  listQuery,
-  poster,
-  itemTitle,
-  itemYear,
-  itemType,
-  type TmdbItem,
-} from "@/lib/tmdb";
-
-const popularMovies = () =>
-  listQuery("popular-movies", "/movie/popular", { page: "1" });
-const popularTv = () => listQuery("popular-tv", "/tv/popular", { page: "1" });
+import { Rss, Film, Tv as TvIcon, Play } from "lucide-react";
+import { getFeed, type FeedItem } from "@/lib/feed.functions";
+import { AdBanner, NativeBannerAd } from "@/components/AdBanner";
 
 export const Route = createFileRoute("/feed")({
-  loader: ({ context }) =>
-    Promise.all([
-      context.queryClient.ensureQueryData(trendingQuery()),
-      context.queryClient.ensureQueryData(popularMovies()),
-      context.queryClient.ensureQueryData(popularTv()),
-    ]),
+  loader: () => getFeed(),
   head: () => ({
     meta: [
       { title: "Content Feed — MovieBox" },
@@ -57,18 +40,7 @@ export const Route = createFileRoute("/feed")({
 });
 
 function Feed() {
-  const trending = useSuspenseQuery(trendingQuery()).data.results as TmdbItem[];
-  const movies = useSuspenseQuery(popularMovies()).data.results as TmdbItem[];
-  const tv = useSuspenseQuery(popularTv()).data.results as TmdbItem[];
-
-  const seen = new Set<string>();
-  const items = [...trending, ...movies, ...tv].filter((i) => {
-    if (!i.poster_path && !i.backdrop_path) return false;
-    const k = `${itemType(i)}-${i.id}`;
-    if (seen.has(k)) return false;
-    seen.add(k);
-    return true;
-  });
+  const items = Route.useLoaderData() as FeedItem[];
 
   return (
     <div className="px-4 py-6 sm:px-6">
@@ -91,45 +63,84 @@ function Feed() {
         </a>
       </header>
 
-      <ul className="flex flex-col divide-y divide-border rounded-2xl border border-border bg-surface/40">
-        {items.map((i) => {
-          const type = itemType(i);
-          return (
-            <li key={`${type}-${i.id}`}>
-              <Link
-                to={type === "tv" ? "/tv/$id" : "/movie/$id"}
-                params={{ id: String(i.id) }}
-                className="flex items-start gap-4 p-3 transition-colors hover:bg-surface sm:p-4"
-              >
-                <img
-                  src={poster(i.poster_path, "w185") ?? ""}
-                  alt={itemTitle(i)}
-                  loading="lazy"
-                  className="h-24 w-16 shrink-0 rounded-lg object-cover ring-1 ring-border"
-                />
+      <AdBanner format="728x90" className="mb-6 hidden md:flex" />
+      <AdBanner format="320x50" className="mb-6 md:hidden" />
+
+      <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
+        <ul className="flex flex-col divide-y divide-border rounded-2xl border border-border bg-surface/40">
+          {items.map((i) => (
+            <li key={`${i.type}-${i.id}`}>
+              <div className="flex items-start gap-4 p-3 sm:p-4">
+                <Link
+                  to={i.type === "tv" ? "/tv/$id" : "/movie/$id"}
+                  params={{ id: String(i.id) }}
+                  className="shrink-0"
+                >
+                  <img
+                    src={i.poster}
+                    alt={i.title}
+                    loading="lazy"
+                    className="h-24 w-16 rounded-lg object-cover ring-1 ring-border"
+                  />
+                </Link>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    {type === "tv" ? (
+                    {i.type === "tv" ? (
                       <TvIcon className="h-3.5 w-3.5 text-cyan-accent" />
                     ) : (
                       <Film className="h-3.5 w-3.5 text-cyan-accent" />
                     )}
                     <span className="text-[11px] uppercase tracking-wide text-muted-foreground">
-                      {type} {itemYear(i) && `· ${itemYear(i)}`}
+                      {i.type} {i.year && `· ${i.year}`}
                     </span>
                   </div>
-                  <h2 className="mt-1 truncate text-base font-bold">
-                    {itemTitle(i)}
-                  </h2>
+                  <Link
+                    to={i.type === "tv" ? "/tv/$id" : "/movie/$id"}
+                    params={{ id: String(i.id) }}
+                  >
+                    <h2 className="mt-1 truncate text-base font-bold hover:underline">
+                      {i.title}
+                    </h2>
+                  </Link>
                   <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
                     {i.overview || "No description available."}
                   </p>
+                  {i.trailerUrl && (
+                    <a
+                      href={i.trailerUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-xs font-semibold text-foreground ring-1 ring-border transition-colors hover:bg-accent"
+                    >
+                      <Play className="h-3 w-3 fill-current" />
+                      Watch Trailer
+                    </a>
+                  )}
                 </div>
-              </Link>
+              </div>
             </li>
-          );
-        })}
-      </ul>
+          ))}
+        </ul>
+
+        {/* Sidebar ads — visible on desktop, maximises inventory */}
+        <aside className="hidden flex-col gap-6 lg:flex">
+          <div className="sticky top-20 flex flex-col gap-6">
+            <AdBanner format="300x250" />
+            <div>
+              <p className="mb-2 text-xs uppercase tracking-wide text-muted-foreground">
+                Sponsored
+              </p>
+              <NativeBannerAd />
+            </div>
+            <AdBanner format="300x250" />
+          </div>
+        </aside>
+      </div>
+
+      {/* Mobile/tablet 300x250 below the list */}
+      <div className="mt-6 lg:hidden">
+        <AdBanner format="300x250" />
+      </div>
     </div>
   );
 }
