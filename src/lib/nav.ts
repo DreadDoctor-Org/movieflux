@@ -11,6 +11,7 @@ export const NAV_LINKS = [
   { label: "Animation", to: "/animation" },
   { label: "Most Watched", to: "/most-watched" },
   { label: "Rankings", to: "/rankings" },
+  { label: "Feed", to: "/feed" },
   { label: "My Watchlist", to: "/watchlist" },
 ] as const;
 
