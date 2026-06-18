@@ -107,7 +107,6 @@ const ICONS: Record<string, typeof Home> = {
   Animation: Sparkles,
   "Most Watched": Flame,
   Rankings: Trophy,
-  Rankings: Trophy,
   Feed: Rss,
   "My Watchlist": Bookmark,
 };
