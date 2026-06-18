@@ -62,11 +62,14 @@ function Index() {
       <ContentRow title="Popular Movies" items={movies} moreTo="/movies" />
       <ContentRow title="TV Series" items={tv} moreTo="/tv" />
 
-      <div className="px-4 sm:px-6">
-        <p className="mb-2 text-xs uppercase tracking-wide text-muted-foreground">
-          Sponsored
-        </p>
-        <NativeBannerAd />
+      <div className="flex flex-col items-center gap-6 px-4 sm:px-6 md:flex-row md:items-start md:justify-center">
+        <AdBanner format="300x250" />
+        <div className="w-full max-w-sm">
+          <p className="mb-2 text-xs uppercase tracking-wide text-muted-foreground">
+            Sponsored
+          </p>
+          <NativeBannerAd />
+        </div>
       </div>
 
       <ContentRow title="Animation" items={anim} moreTo="/animation" />
