@@ -5,7 +5,7 @@ const BASE_URL = "https://movieboxlite.lovable.app";
 
 interface SitemapEntry {
   path: string;
-  changefreq?: "weekly" | "daily" | "monthly";
+  changefreq?: "hourly" | "daily" | "weekly" | "monthly";
   priority?: string;
 }
 
