@@ -112,17 +112,19 @@ function Feed() {
                   <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
                     {i.overview || "No description available."}
                   </p>
-                  {i.trailerUrl && (
-                    <a
-                      href={i.trailerUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                  {i.trailerEmbed && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setEmbed({ url: i.trailerEmbed!, title: i.title })
+                      }
                       className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-xs font-semibold text-foreground ring-1 ring-border transition-colors hover:bg-accent"
                     >
                       <Play className="h-3 w-3 fill-current" />
                       Watch Trailer
-                    </a>
+                    </button>
                   )}
+
                 </div>
               </div>
             </li>
