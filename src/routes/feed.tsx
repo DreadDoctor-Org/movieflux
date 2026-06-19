@@ -43,6 +43,11 @@ export const Route = createFileRoute("/feed")({
 
 function Feed() {
   const items = Route.useLoaderData() as FeedItem[];
+  const [embed, setEmbed] = useState<{ url: string; title: string } | null>(
+    null,
+  );
+
+
 
   return (
     <div className="px-4 py-6 sm:px-6">
