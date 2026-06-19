@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Menu,
@@ -18,11 +18,14 @@ import {
   QrCode,
   Bookmark,
   Rss,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from "lucide-react";
 import { NAV_LINKS, DOWNLOAD_URL } from "@/lib/nav";
 import { useI18n, LANGUAGE_OPTIONS } from "@/lib/i18n";
 import logo from "@/assets/moviebox-logo.png.asset.json";
 import { AdBanner } from "@/components/AdBanner";
+import { SearchBox } from "@/components/SearchBox";
 
 const QR_SRC = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&data=${encodeURIComponent(
   DOWNLOAD_URL,
@@ -143,31 +146,36 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
   const { lang, setLang, t } = useI18n();
-  const [query, setQuery] = useState("");
-  const navigate = useNavigate();
   const currentLangLabel =
     LANGUAGE_OPTIONS.find((l) => l.code === lang)?.label ?? "English";
-
-
-  const submitSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (query.trim()) {
-      navigate({ to: "/search", search: { q: query.trim() } });
-      setSearchOpen(false);
-    }
-  };
 
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
       <header className="sticky top-0 z-50 flex h-16 items-center gap-3 border-b border-border bg-background/85 px-4 backdrop-blur-md sm:px-6">
+        {/* Mobile: open drawer */}
         <button
           className="grid place-items-center rounded-lg p-1.5 hover:bg-surface lg:hidden"
           onClick={() => setMobileOpen(true)}
           aria-label="Open menu"
         >
           <Menu className="h-6 w-6" />
+        </button>
+
+        {/* Desktop: collapse / expand sidebar for fullscreen mode */}
+        <button
+          className="hidden place-items-center rounded-lg p-1.5 hover:bg-surface lg:grid"
+          onClick={() => setSidebarOpen((v) => !v)}
+          aria-label={sidebarOpen ? "Collapse menu" : "Expand menu"}
+          title={sidebarOpen ? "Collapse menu" : "Expand menu"}
+        >
+          {sidebarOpen ? (
+            <PanelLeftClose className="h-6 w-6" />
+          ) : (
+            <PanelLeftOpen className="h-6 w-6" />
+          )}
         </button>
 
         <Link to="/" className="flex items-center gap-2">
@@ -181,18 +189,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </span>
         </Link>
 
-        <form
-          onSubmit={submitSearch}
-          className="relative ml-2 hidden flex-1 items-center md:flex"
-        >
-          <Search className="absolute left-4 h-4 w-4 text-muted-foreground" />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={t("Search movies / TV shows")}
-            className="w-full rounded-full border border-border bg-surface py-2.5 pl-11 pr-4 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-cyan-accent"
-          />
-        </form>
+        <SearchBox className="ml-2 hidden flex-1 md:block" />
 
         <button
           className="ml-auto grid place-items-center rounded-lg p-2 hover:bg-surface md:hidden"
@@ -201,6 +198,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         >
           <Search className="h-5 w-5" />
         </button>
+
 
         {/* Language */}
         <div className="relative hidden sm:block">
@@ -254,30 +252,27 @@ export function Layout({ children }: { children: React.ReactNode }) {
       {/* Mobile search bar */}
       <AnimatePresence>
         {searchOpen && (
-          <motion.form
+          <motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            onSubmit={submitSearch}
             className="overflow-hidden border-b border-border bg-background px-4 md:hidden"
           >
-            <div className="relative flex items-center py-3">
-              <Search className="absolute left-4 h-4 w-4 text-muted-foreground" />
-              <input
-                autoFocus
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={t("Search movies / TV shows")}
-                className="w-full rounded-full border border-border bg-surface py-2.5 pl-11 pr-4 text-sm outline-none focus:border-cyan-accent"
-              />
+            <div className="py-3">
+              <SearchBox autoFocus onDone={() => setSearchOpen(false)} />
             </div>
-          </motion.form>
+          </motion.div>
         )}
       </AnimatePresence>
 
       <div className="flex">
-        {/* Desktop sidebar */}
-        <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] w-60 shrink-0 flex-col overflow-y-auto border-r border-border p-4 lg:flex">
+        {/* Desktop sidebar (collapsible for fullscreen mode) */}
+        <aside
+          className={`sticky top-16 hidden h-[calc(100vh-4rem)] w-60 shrink-0 flex-col overflow-y-auto border-r border-border p-4 ${
+            sidebarOpen ? "lg:flex" : "lg:hidden"
+          }`}
+        >
+
           <NavItems />
           <div className="mt-6">
             <AdBanner format="300x250" />

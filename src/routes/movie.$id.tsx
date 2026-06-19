@@ -16,6 +16,13 @@ export const Route = createFileRoute("/movie/$id")({
       poster((d?.poster_path as string) ?? null, "w780") ??
       "";
     const url = `https://movieboxlite.lovable.app/movie/${params.id}`;
+    const videos =
+      (d?.videos as { results?: { site: string; type: string; key: string }[] })
+        ?.results ?? [];
+    const vid =
+      videos.find((v) => v.site === "YouTube" && v.type === "Trailer") ??
+      videos.find((v) => v.site === "YouTube");
+    const embed = vid ? `https://www.youtube.com/embed/${vid.key}` : "";
     return {
       meta: [
         { title: `${title} — MovieBox` },
@@ -25,10 +32,26 @@ export const Route = createFileRoute("/movie/$id")({
         { property: "og:type", content: "video.movie" },
         { property: "og:url", content: url },
         ...(img ? [{ property: "og:image", content: img }] : []),
-        { name: "twitter:card", content: "summary_large_image" },
+        {
+          name: "twitter:card",
+          content: embed ? "player" : "summary_large_image",
+        },
         { name: "twitter:title", content: `${title} — MovieBox` },
         { name: "twitter:description", content: overview },
         ...(img ? [{ name: "twitter:image", content: img }] : []),
+        ...(embed
+          ? [
+              { property: "og:video", content: embed },
+              { property: "og:video:url", content: embed },
+              { property: "og:video:secure_url", content: embed },
+              { property: "og:video:type", content: "text/html" },
+              { property: "og:video:width", content: "1280" },
+              { property: "og:video:height", content: "720" },
+              { name: "twitter:player", content: embed },
+              { name: "twitter:player:width", content: "1280" },
+              { name: "twitter:player:height", content: "720" },
+            ]
+          : []),
       ],
       links: [{ rel: "canonical", href: url }],
     };

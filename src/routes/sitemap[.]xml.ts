@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
+import { buildFeed } from "@/lib/feed.functions";
 
 const BASE_URL = "https://movieboxlite.lovable.app";
 
 interface SitemapEntry {
-  path: string;
+  loc: string;
   changefreq?: "hourly" | "daily" | "weekly" | "monthly";
   priority?: string;
 }
@@ -13,22 +14,38 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const entries: SitemapEntry[] = [
-          { path: "/", changefreq: "daily", priority: "1.0" },
-          { path: "/movies", changefreq: "daily", priority: "0.9" },
-          { path: "/tv", changefreq: "daily", priority: "0.9" },
-          { path: "/animation", changefreq: "weekly", priority: "0.8" },
-          { path: "/most-watched", changefreq: "weekly", priority: "0.8" },
-          { path: "/rankings", changefreq: "weekly", priority: "0.8" },
-          { path: "/download", changefreq: "monthly", priority: "0.6" },
-          { path: "/feed", changefreq: "hourly", priority: "0.9" },
-          { path: "/watchlist", changefreq: "monthly", priority: "0.4" },
+        const staticEntries: SitemapEntry[] = [
+          { loc: `${BASE_URL}/`, changefreq: "daily", priority: "1.0" },
+          { loc: `${BASE_URL}/movies`, changefreq: "daily", priority: "0.9" },
+          { loc: `${BASE_URL}/tv`, changefreq: "daily", priority: "0.9" },
+          { loc: `${BASE_URL}/animation`, changefreq: "weekly", priority: "0.8" },
+          { loc: `${BASE_URL}/most-watched`, changefreq: "weekly", priority: "0.8" },
+          { loc: `${BASE_URL}/rankings`, changefreq: "weekly", priority: "0.8" },
+          { loc: `${BASE_URL}/search`, changefreq: "weekly", priority: "0.5" },
+          { loc: `${BASE_URL}/download`, changefreq: "monthly", priority: "0.6" },
+          { loc: `${BASE_URL}/feed`, changefreq: "hourly", priority: "0.9" },
+          { loc: `${BASE_URL}/watchlist`, changefreq: "monthly", priority: "0.4" },
         ];
+
+        // Dynamic detail pages so every movie/TV title is crawlable.
+        let dynamicEntries: SitemapEntry[] = [];
+        try {
+          const feed = await buildFeed(0);
+          dynamicEntries = feed.map((i) => ({
+            loc: i.link,
+            changefreq: "weekly" as const,
+            priority: "0.7",
+          }));
+        } catch {
+          dynamicEntries = [];
+        }
+
+        const entries = [...staticEntries, ...dynamicEntries];
 
         const urls = entries.map((e) =>
           [
             `  <url>`,
-            `    <loc>${BASE_URL}${e.path}</loc>`,
+            `    <loc>${e.loc}</loc>`,
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,
             `  </url>`,

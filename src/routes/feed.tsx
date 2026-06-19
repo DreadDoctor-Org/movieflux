@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Rss, Film, Tv as TvIcon, Play } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Rss, Film, Tv as TvIcon, Play, X } from "lucide-react";
 import { getFeed, type FeedItem } from "@/lib/feed.functions";
 import { AdBanner, NativeBannerAd } from "@/components/AdBanner";
 
@@ -41,6 +43,11 @@ export const Route = createFileRoute("/feed")({
 
 function Feed() {
   const items = Route.useLoaderData() as FeedItem[];
+  const [embed, setEmbed] = useState<{ url: string; title: string } | null>(
+    null,
+  );
+
+
 
   return (
     <div className="px-4 py-6 sm:px-6">
@@ -105,17 +112,19 @@ function Feed() {
                   <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
                     {i.overview || "No description available."}
                   </p>
-                  {i.trailerUrl && (
-                    <a
-                      href={i.trailerUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                  {i.trailerEmbed && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setEmbed({ url: i.trailerEmbed!, title: i.title })
+                      }
                       className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-xs font-semibold text-foreground ring-1 ring-border transition-colors hover:bg-accent"
                     >
                       <Play className="h-3 w-3 fill-current" />
                       Watch Trailer
-                    </a>
+                    </button>
                   )}
+
                 </div>
               </div>
             </li>
@@ -141,6 +150,43 @@ function Feed() {
       <div className="mt-6 lg:hidden">
         <AdBanner format="300x250" />
       </div>
+
+      {/* Inline embedded trailer player (never leaves the site) */}
+      <AnimatePresence>
+        {embed && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setEmbed(null)}
+            className="fixed inset-0 z-[60] grid place-items-center bg-background/80 p-4 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative aspect-video w-full max-w-3xl overflow-hidden rounded-xl ring-1 ring-border"
+            >
+              <button
+                onClick={() => setEmbed(null)}
+                aria-label="Close trailer"
+                className="absolute right-2 top-2 z-10 grid h-8 w-8 place-items-center rounded-full bg-background/80 ring-1 ring-border transition-colors hover:bg-surface"
+              >
+                <X className="h-4 w-4" />
+              </button>
+              <iframe
+                className="h-full w-full"
+                src={`${embed.url}?autoplay=1`}
+                title={`${embed.title} trailer`}
+                allow="autoplay; encrypted-media; fullscreen"
+                allowFullScreen
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
+
   );
 }
