@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Rss, Film, Tv as TvIcon, Play } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Rss, Film, Tv as TvIcon, Play, X } from "lucide-react";
 import { getFeed, type FeedItem } from "@/lib/feed.functions";
 import { AdBanner, NativeBannerAd } from "@/components/AdBanner";
 
