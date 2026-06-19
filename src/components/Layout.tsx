@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Menu,
@@ -18,11 +18,14 @@ import {
   QrCode,
   Bookmark,
   Rss,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from "lucide-react";
 import { NAV_LINKS, DOWNLOAD_URL } from "@/lib/nav";
 import { useI18n, LANGUAGE_OPTIONS } from "@/lib/i18n";
 import logo from "@/assets/moviebox-logo.png.asset.json";
 import { AdBanner } from "@/components/AdBanner";
+import { SearchBox } from "@/components/SearchBox";
 
 const QR_SRC = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&data=${encodeURIComponent(
   DOWNLOAD_URL,
