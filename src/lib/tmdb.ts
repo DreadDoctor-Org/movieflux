@@ -1,5 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 import { tmdbRequest } from "./tmdb.functions";
+import { cachedSearch } from "./search.functions";
 
 export const IMG = "https://image.tmdb.org/t/p";
 export const poster = (p?: string | null, size = "w500") =>
@@ -72,8 +73,8 @@ export const detailQuery = (type: "movie" | "tv", id: string) =>
 
 export const searchQuery = (query: string) =>
   queryOptions({
-    queryKey: ["tmdb", "search", query],
-    queryFn: () => req("/search/multi", { query, include_adult: "false" }),
+    queryKey: ["search-cache", query.trim().toLowerCase()],
+    queryFn: () => cachedSearch({ data: { query: query.trim() } }),
     enabled: query.trim().length > 1,
     staleTime: 1000 * 60 * 5,
   });
