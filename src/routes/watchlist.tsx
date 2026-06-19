@@ -8,16 +8,16 @@ import { AdBanner, NativeBannerAd } from "@/components/AdBanner";
 export const Route = createFileRoute("/watchlist")({
   head: () => ({
     meta: [
-      { title: "My Watchlist — MovieFlux" },
+      { title: "My Watchlist — Moviebox" },
       {
         name: "description",
         content:
-          "Your saved movies and TV series on MovieFlux. Manage your watchlist and pick up where you left off.",
+          "Your saved movies and TV series on Moviebox. Manage your watchlist and pick up where you left off.",
       },
-      { property: "og:title", content: "My Watchlist — MovieFlux" },
+      { property: "og:title", content: "My Watchlist — Moviebox" },
       {
         property: "og:description",
-        content: "Your saved movies and TV series on MovieFlux.",
+        content: "Your saved movies and TV series on Moviebox.",
       },
     ],
   }),

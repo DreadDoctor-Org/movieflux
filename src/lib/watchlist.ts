@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { TmdbItem } from "@/lib/tmdb";
 
-const KEY = "movieflux-watchlist";
+const KEY = "moviebox-watchlist";
 
 export type WatchlistEntry = {
   id: number;

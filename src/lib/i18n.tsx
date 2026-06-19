@@ -37,8 +37,8 @@ const DICT: Record<Exclude<LangCode, "en">, Record<string, string>> = {
     "Latest Movies": "أحدث الأفلام",
     "Popular Movies": "أفلام شائعة",
     "More Like This": "المزيد مثل هذا",
-    "Get MovieFlux": "احصل على موفي فلكس",
-    "MovieFlux App": "تطبيق موفي فلكس",
+    "Get MovieBox": "احصل على موفي بوكس",
+    "MovieBox App": "تطبيق موفي بوكس",
     "For mobile & devices": "للهاتف والأجهزة",
     "TV APK": "تطبيق التلفاز",
     "Android TV": "أندرويد تي في",
@@ -74,8 +74,8 @@ const DICT: Record<Exclude<LangCode, "en">, Record<string, string>> = {
     "Latest Movies": "Derniers films",
     "Popular Movies": "Films populaires",
     "More Like This": "Plus comme ça",
-    "Get MovieFlux": "Obtenir MovieFlux",
-    "MovieFlux App": "Application MovieFlux",
+    "Get MovieBox": "Obtenir MovieBox",
+    "MovieBox App": "Application MovieBox",
     "For mobile & devices": "Pour mobile et appareils",
     "TV APK": "APK TV",
     "Android TV": "Android TV",
@@ -111,8 +111,8 @@ const DICT: Record<Exclude<LangCode, "en">, Record<string, string>> = {
     "Latest Movies": "Últimas películas",
     "Popular Movies": "Películas populares",
     "More Like This": "Más como esto",
-    "Get MovieFlux": "Obtén MovieFlux",
-    "MovieFlux App": "Aplicación MovieFlux",
+    "Get MovieBox": "Obtén MovieBox",
+    "MovieBox App": "Aplicación MovieBox",
     "For mobile & devices": "Para móvil y dispositivos",
     "TV APK": "APK de TV",
     "Android TV": "Android TV",
@@ -148,8 +148,8 @@ const DICT: Record<Exclude<LangCode, "en">, Record<string, string>> = {
     "Latest Movies": "Neueste Filme",
     "Popular Movies": "Beliebte Filme",
     "More Like This": "Mehr davon",
-    "Get MovieFlux": "MovieFlux holen",
-    "MovieFlux App": "MovieFlux App",
+    "Get MovieBox": "MovieBox holen",
+    "MovieBox App": "MovieBox App",
     "For mobile & devices": "Für Handy & Geräte",
     "TV APK": "TV APK",
     "Android TV": "Android TV",
@@ -175,7 +175,7 @@ type Ctx = {
 };
 
 const LanguageContext = createContext<Ctx | null>(null);
-const STORAGE_KEY = "movieflux-lang";
+const STORAGE_KEY = "moviebox-lang";
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<LangCode>("en");

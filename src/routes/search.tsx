@@ -12,7 +12,7 @@ import {
 } from "@/lib/tmdb";
 
 export const Route = createFileRoute("/search")({
-  head: () => ({ meta: [{ title: "Search — MovieFlux" }] }),
+  head: () => ({ meta: [{ title: "Search — Moviebox" }] }),
   validateSearch: (s: Record<string, unknown>) => ({
     q: typeof s.q === "string" ? s.q : "",
   }),

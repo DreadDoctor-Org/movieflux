@@ -31,7 +31,7 @@ const QR_SRC = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=
   DOWNLOAD_URL,
 )}`;
 
-function GetMoviefluxCard() {
+function GetMovieboxCard() {
   const [open, setOpen] = useState(false);
   const { t } = useI18n();
   return (
@@ -41,7 +41,7 @@ function GetMoviefluxCard() {
       onMouseLeave={() => setOpen(false)}
     >
       <p className="mb-2 text-xs font-semibold text-muted-foreground">
-        {t("Get MovieFlux")}
+        {t("Get MovieBox")}
       </p>
       <a
         href={DOWNLOAD_URL}
@@ -53,7 +53,7 @@ function GetMoviefluxCard() {
         <Smartphone className="h-6 w-6 shrink-0" />
         <span className="min-w-0">
           <span className="block text-sm font-bold leading-tight">
-            {t("MovieFlux App")}
+            {t("MovieBox App")}
           </span>
           <span className="block text-xs opacity-80">{t("For mobile & devices")}</span>
         </span>
@@ -85,7 +85,7 @@ function GetMoviefluxCard() {
             <div className="rounded-2xl border border-border bg-card p-3 shadow-2xl">
               <img
                 src={QR_SRC}
-                alt="Scan to download MovieFlux"
+                alt="Scan to download MovieBox"
                 width={150}
                 height={150}
                 className="rounded-lg"
@@ -181,11 +181,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Link to="/" className="flex items-center gap-2">
           <img
             src={logo.url}
-            alt="MovieFlux logo"
+            alt="MovieBox logo"
             className="h-8 w-8 rounded-lg object-cover"
           />
           <span className="text-lg font-bold tracking-tight">
-            Movie<span className="text-gradient">Flux</span>
+            Movie<span className="text-gradient">Box</span>
           </span>
         </Link>
 
@@ -278,7 +278,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <AdBanner format="300x250" />
           </div>
           <div className="mt-auto pt-4">
-            <GetMoviefluxCard />
+            <GetMovieboxCard />
           </div>
         </aside>
 
@@ -304,10 +304,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   <span className="flex items-center gap-2 text-lg font-bold">
                     <img
                       src={logo.url}
-                      alt="MovieFlux logo"
+                      alt="MovieBox logo"
                       className="h-7 w-7 rounded-lg object-cover"
                     />
-                    Movie<span className="text-gradient">Flux</span>
+                    Movie<span className="text-gradient">Box</span>
                   </span>
                   <button onClick={() => setMobileOpen(false)} aria-label="Close">
                     <X className="h-6 w-6" />
@@ -315,7 +315,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 </div>
                 <NavItems onNavigate={() => setMobileOpen(false)} />
                 <div className="mt-auto pt-6">
-                  <GetMoviefluxCard />
+                  <GetMovieboxCard />
                 </div>
               </motion.aside>
             </>
@@ -339,11 +339,11 @@ function Footer() {
           <Link to="/" className="flex items-center gap-2">
             <img
               src={logo.url}
-              alt="MovieFlux logo"
+              alt="MovieBox logo"
               className="h-8 w-8 rounded-lg object-cover"
             />
             <span className="text-lg font-bold">
-              Movie<span className="text-gradient">Flux</span>
+              Movie<span className="text-gradient">Box</span>
             </span>
           </Link>
           <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
@@ -355,7 +355,7 @@ function Footer() {
           </nav>
         </div>
         <p className="mt-6 text-xs text-muted-foreground">
-          © {new Date().getFullYear()} MovieFlux. All rights reserved.
+          © {new Date().getFullYear()} Moviebox. All rights reserved.
         </p>
       </div>
     </footer>

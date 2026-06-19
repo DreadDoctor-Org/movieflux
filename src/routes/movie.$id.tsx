@@ -10,7 +10,7 @@ export const Route = createFileRoute("/movie/$id")({
     const title = (d?.title as string) || "Movie";
     const overview =
       (d?.overview as string)?.slice(0, 200) ||
-      "Watch trending movies and trailers on MovieFlux.";
+      "Watch trending movies and trailers on MovieBox.";
     const img =
       backdrop((d?.backdrop_path as string) ?? null, "w1280") ??
       poster((d?.poster_path as string) ?? null, "w780") ??
@@ -25,9 +25,9 @@ export const Route = createFileRoute("/movie/$id")({
     const embed = vid ? `https://www.youtube.com/embed/${vid.key}` : "";
     return {
       meta: [
-        { title: `${title} — MovieFlux` },
+        { title: `${title} — MovieBox` },
         { name: "description", content: overview },
-        { property: "og:title", content: `${title} — MovieFlux` },
+        { property: "og:title", content: `${title} — MovieBox` },
         { property: "og:description", content: overview },
         { property: "og:type", content: "video.movie" },
         { property: "og:url", content: url },
@@ -36,7 +36,7 @@ export const Route = createFileRoute("/movie/$id")({
           name: "twitter:card",
           content: embed ? "player" : "summary_large_image",
         },
-        { name: "twitter:title", content: `${title} — MovieFlux` },
+        { name: "twitter:title", content: `${title} — MovieBox` },
         { name: "twitter:description", content: overview },
         ...(img ? [{ name: "twitter:image", content: img }] : []),
         ...(embed
