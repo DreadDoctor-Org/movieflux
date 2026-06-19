@@ -9,13 +9,13 @@ export const Route = createFileRoute("/feed")({
   loader: () => getFeed(),
   head: () => ({
     meta: [
-      { title: "Content Feed — MovieBox" },
+      { title: "Content Feed — MovieFlux" },
       {
         name: "description",
         content:
           "A continuously updated feed of trending movies, TV series and trailers — discoverable by automation bots and ready for social publishing.",
       },
-      { property: "og:title", content: "Content Feed — MovieBox" },
+      { property: "og:title", content: "Content Feed — MovieFlux" },
       {
         property: "og:description",
         content: "All trending movies, TV series and trailers in one feed.",
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/feed")({
       {
         rel: "alternate",
         type: "application/rss+xml",
-        title: "MovieBox RSS Feed",
+        title: "MovieFlux RSS Feed",
         href: "https://movieboxlite.lovable.app/feed.xml",
       },
     ],

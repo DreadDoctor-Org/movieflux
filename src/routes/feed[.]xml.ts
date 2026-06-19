@@ -54,7 +54,7 @@ export const Route = createFileRoute("/feed.xml")({
           `<?xml version="1.0" encoding="UTF-8"?>`,
           `<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">`,
           `<channel>`,
-          `  <title>MovieBox — Latest Movies, TV &amp; Trailers</title>`,
+          `  <title>MovieFlux — Latest Movies, TV &amp; Trailers</title>`,
           `  <link>${BASE_URL}/feed</link>`,
           `  <description>Auto-updated feed of trending movies, TV series and trailers for social publishing.</description>`,
           `  <language>en</language>`,
