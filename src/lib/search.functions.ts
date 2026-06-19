@@ -46,7 +46,7 @@ export const cachedSearch = createServerFn({ method: "GET" })
       cached &&
       Date.now() - new Date(cached.fetched_at as string).getTime() < DAY_MS
     ) {
-      return { results: (cached.results as TmdbItem[]) ?? [] };
+      return { results: (cached.results as unknown as TmdbItem[]) ?? [] };
     }
 
     const json = await tmdbFetch("/search/multi", {
@@ -57,7 +57,7 @@ export const cachedSearch = createServerFn({ method: "GET" })
 
     await supabaseAdmin.from("search_cache").upsert({
       query: q,
-      results: results as unknown as Record<string, unknown>[],
+      results: results as unknown as never,
       fetched_at: new Date().toISOString(),
     });
 
