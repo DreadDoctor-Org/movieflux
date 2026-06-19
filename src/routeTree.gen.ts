@@ -21,6 +21,7 @@ import { Route as FeedRouteImport } from './routes/feed'
 import { Route as DownloadRouteImport } from './routes/download'
 import { Route as AnimationRouteImport } from './routes/animation'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as TvIndexRouteImport } from './routes/tv.index'
 import { Route as TvIdRouteImport } from './routes/tv.$id'
 import { Route as MovieIdRouteImport } from './routes/movie.$id'
 
@@ -84,6 +85,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TvIndexRoute = TvIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => TvRoute,
+} as any)
 const TvIdRoute = TvIdRouteImport.update({
   id: '/$id',
   path: '/$id',
@@ -110,6 +116,7 @@ export interface FileRoutesByFullPath {
   '/watchlist': typeof WatchlistRoute
   '/movie/$id': typeof MovieIdRoute
   '/tv/$id': typeof TvIdRoute
+  '/tv/': typeof TvIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -122,10 +129,10 @@ export interface FileRoutesByTo {
   '/rankings': typeof RankingsRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/tv': typeof TvRouteWithChildren
   '/watchlist': typeof WatchlistRoute
   '/movie/$id': typeof MovieIdRoute
   '/tv/$id': typeof TvIdRoute
+  '/tv': typeof TvIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -143,6 +150,7 @@ export interface FileRoutesById {
   '/watchlist': typeof WatchlistRoute
   '/movie/$id': typeof MovieIdRoute
   '/tv/$id': typeof TvIdRoute
+  '/tv/': typeof TvIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -161,6 +169,7 @@ export interface FileRouteTypes {
     | '/watchlist'
     | '/movie/$id'
     | '/tv/$id'
+    | '/tv/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -173,10 +182,10 @@ export interface FileRouteTypes {
     | '/rankings'
     | '/search'
     | '/sitemap.xml'
-    | '/tv'
     | '/watchlist'
     | '/movie/$id'
     | '/tv/$id'
+    | '/tv'
   id:
     | '__root__'
     | '/'
@@ -193,6 +202,7 @@ export interface FileRouteTypes {
     | '/watchlist'
     | '/movie/$id'
     | '/tv/$id'
+    | '/tv/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -297,6 +307,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tv/': {
+      id: '/tv/'
+      path: '/'
+      fullPath: '/tv/'
+      preLoaderRoute: typeof TvIndexRouteImport
+      parentRoute: typeof TvRoute
+    }
     '/tv/$id': {
       id: '/tv/$id'
       path: '/$id'
@@ -316,10 +333,12 @@ declare module '@tanstack/react-router' {
 
 interface TvRouteChildren {
   TvIdRoute: typeof TvIdRoute
+  TvIndexRoute: typeof TvIndexRoute
 }
 
 const TvRouteChildren: TvRouteChildren = {
   TvIdRoute: TvIdRoute,
+  TvIndexRoute: TvIndexRoute,
 }
 
 const TvRouteWithChildren = TvRoute._addFileChildren(TvRouteChildren)
@@ -342,13 +361,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
