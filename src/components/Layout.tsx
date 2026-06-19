@@ -252,30 +252,27 @@ export function Layout({ children }: { children: React.ReactNode }) {
       {/* Mobile search bar */}
       <AnimatePresence>
         {searchOpen && (
-          <motion.form
+          <motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            onSubmit={submitSearch}
             className="overflow-hidden border-b border-border bg-background px-4 md:hidden"
           >
-            <div className="relative flex items-center py-3">
-              <Search className="absolute left-4 h-4 w-4 text-muted-foreground" />
-              <input
-                autoFocus
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={t("Search movies / TV shows")}
-                className="w-full rounded-full border border-border bg-surface py-2.5 pl-11 pr-4 text-sm outline-none focus:border-cyan-accent"
-              />
+            <div className="py-3">
+              <SearchBox autoFocus onDone={() => setSearchOpen(false)} />
             </div>
-          </motion.form>
+          </motion.div>
         )}
       </AnimatePresence>
 
       <div className="flex">
-        {/* Desktop sidebar */}
-        <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] w-60 shrink-0 flex-col overflow-y-auto border-r border-border p-4 lg:flex">
+        {/* Desktop sidebar (collapsible for fullscreen mode) */}
+        <aside
+          className={`sticky top-16 hidden h-[calc(100vh-4rem)] w-60 shrink-0 flex-col overflow-y-auto border-r border-border p-4 ${
+            sidebarOpen ? "lg:flex" : "lg:hidden"
+          }`}
+        >
+
           <NavItems />
           <div className="mt-6">
             <AdBanner format="300x250" />
