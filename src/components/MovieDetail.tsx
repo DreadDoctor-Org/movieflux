@@ -50,15 +50,28 @@ export function MovieDetail({
 
   return (
     <div className="pb-10">
-      {/* Backdrop banner */}
-      <div className="relative h-[40vh] min-h-[260px] w-full overflow-hidden sm:h-[52vh]">
+      {/* Backdrop banner — autoplays the muted trailer in the background
+          when one is available, otherwise shows the backdrop image */}
+      <div className="relative h-[40vh] min-h-[260px] w-full overflow-hidden bg-surface sm:h-[52vh]">
         <img
           src={backdrop(data.backdrop_path, "original") ?? ""}
           alt={title}
           className="h-full w-full object-cover object-top"
         />
+        {trailerVid && (
+          <div className="pointer-events-none absolute inset-0 overflow-hidden">
+            <iframe
+              className="absolute left-1/2 top-1/2 h-[max(56.25vw,100%)] w-[max(177.78vh,100%)] -translate-x-1/2 -translate-y-1/2"
+              src={`https://www.youtube.com/embed/${trailerVid.key}?autoplay=1&mute=1&controls=0&loop=1&playlist=${trailerVid.key}&playsinline=1&modestbranding=1&rel=0&showinfo=0`}
+              title={`${title} background trailer`}
+              allow="autoplay; encrypted-media"
+              tabIndex={-1}
+            />
+          </div>
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-background/10" />
       </div>
+
 
       <div className="relative -mt-28 px-4 sm:px-6">
         <div className="flex flex-col gap-6 sm:flex-row">
