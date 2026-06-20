@@ -171,11 +171,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           aria-label={sidebarOpen ? "Collapse menu" : "Expand menu"}
           title={sidebarOpen ? "Collapse menu" : "Expand menu"}
         >
-          {sidebarOpen ? (
-            <PanelLeftClose className="h-6 w-6" />
-          ) : (
-            <PanelLeftOpen className="h-6 w-6" />
-          )}
+          <Menu className="h-6 w-6" />
         </button>
 
         <Link to="/" className="flex items-center gap-2">
