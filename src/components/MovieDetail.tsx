@@ -1,14 +1,27 @@
 import { useState } from "react";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useSuspenseQuery, useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
-import { Play, Star, Clock, Calendar, X } from "lucide-react";
+import {
+  Play,
+  Star,
+  Clock,
+  Calendar,
+  X,
+  Share2,
+  Check,
+  ChevronDown,
+} from "lucide-react";
 import { ContentRow } from "./ContentRow";
 import { AdBanner } from "./AdBanner";
 import {
   detailQuery,
+  seasonQuery,
+  omdbQuery,
   backdrop,
   poster,
   profile,
+  formatRuntime,
+  idFromSlug,
   type TmdbItem,
 } from "@/lib/tmdb";
 import { WATCH_FALLBACK } from "@/lib/nav";
@@ -17,22 +30,28 @@ import { useI18n } from "@/lib/i18n";
 
 export function MovieDetail({
   type,
-  id,
+  id: slug,
 }: {
   type: "movie" | "tv";
   id: string;
 }) {
+  const id = idFromSlug(slug);
   const { data } = useSuspenseQuery(detailQuery(type, id));
   const { t } = useI18n();
   const [trailer, setTrailer] = useState<string | null>(null);
   const [tab, setTab] = useState<"about" | "episodes">("about");
+  const [copied, setCopied] = useState(false);
 
   const title = data.title || data.name;
   const year = (data.release_date || data.first_air_date || "").slice(0, 4);
   const runtime =
     data.runtime || (data.episode_run_time?.[0] ?? null);
+  const runtimeLabel = formatRuntime(runtime);
   const genres: { id: number; name: string }[] = data.genres ?? [];
   const cast = (data.credits?.cast ?? []).slice(0, 15);
+  const imdbId: string | undefined =
+    data.imdb_id || data.external_ids?.imdb_id || undefined;
+  const { data: omdb } = useQuery(omdbQuery(imdbId));
   const similar = (
     (data.similar?.results ?? data.recommendations?.results ?? []) as TmdbItem[]
   ).filter((i) => i.poster_path);
@@ -46,6 +65,28 @@ export function MovieDetail({
     else window.open(WATCH_FALLBACK, "_blank");
   };
   const watchOnline = () => window.open(WATCH_FALLBACK, "_blank");
+
+  const share = async () => {
+    const url = typeof window !== "undefined" ? window.location.href : "";
+    const shareData = { title: `${title} — MovieFlux`, url };
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+        return;
+      }
+    } catch {
+      /* user cancelled — fall through to copy */
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* ignore */
+    }
+  };
+
+
 
 
   return (
