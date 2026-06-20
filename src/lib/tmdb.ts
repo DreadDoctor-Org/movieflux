@@ -39,6 +39,31 @@ export const itemYear = (i: TmdbItem) =>
 export const itemType = (i: TmdbItem): "movie" | "tv" =>
   i.media_type === "tv" || (!i.title && !!i.name) ? "tv" : "movie";
 
+// SEO-friendly slugs: "the-matrix-603". The trailing number is the TMDB id,
+// which we extract for lookups while keeping the title readable in the URL.
+export const slugify = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "")
+    .slice(0, 80) || "title";
+export const makeSlug = (id: number | string, name?: string | null) =>
+  name ? `${slugify(name)}-${id}` : String(id);
+export const itemSlug = (i: TmdbItem) => makeSlug(i.id, itemTitle(i));
+export const idFromSlug = (slug: string) => {
+  const m = String(slug).match(/(\d+)$/);
+  return m ? m[1] : String(slug);
+};
+
+// Format runtime (minutes) into "2h 14m" / "47m"
+export const formatRuntime = (min?: number | null) => {
+  if (!min || min <= 0) return null;
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  return h > 0 ? `${h}h${m ? ` ${m}m` : ""}` : `${m}m`;
+};
+
 function req(path: string, params?: Record<string, string>) {
   return tmdbRequest({ data: { path, params } });
 }
