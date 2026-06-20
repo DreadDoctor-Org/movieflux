@@ -46,6 +46,14 @@ interface RawItem {
 
 const BASE_URL = "https://movieboxlite.lovable.app";
 
+const slugify = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "")
+    .slice(0, 80) || "title";
+
 function typeOf(i: RawItem): "movie" | "tv" {
   return i.media_type === "tv" || (!i.title && !!i.name) ? "tv" : "movie";
 }
@@ -101,7 +109,7 @@ export async function buildFeed(limitTrailers = 24): Promise<FeedItem[]> {
         title: i.title || i.name || "Untitled",
         overview: i.overview ?? "",
         year: (i.release_date || i.first_air_date || "").slice(0, 4),
-        link: `${BASE_URL}/${type}/${i.id}`,
+        link: `${BASE_URL}/${type}/${slugify(i.title || i.name || "title")}-${i.id}`,
         poster: i.poster_path ? `${IMG}/w342${i.poster_path}` : image,
         image,
         trailerUrl: key ? `https://www.youtube.com/watch?v=${key}` : null,

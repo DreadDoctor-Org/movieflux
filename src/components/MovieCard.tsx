@@ -7,6 +7,7 @@ import {
   itemTitle,
   itemYear,
   itemType,
+  itemSlug,
   GENRES,
 } from "@/lib/tmdb";
 
@@ -19,7 +20,7 @@ export function MovieCard({ item }: { item: TmdbItem }) {
   return (
     <Link
       to={type === "tv" ? "/tv/$id" : "/movie/$id"}
-      params={{ id: String(item.id) }}
+      params={{ id: itemSlug(item) }}
       className="group block w-[150px] shrink-0 sm:w-[170px]"
     >
       <motion.div

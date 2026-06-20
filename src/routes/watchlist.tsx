@@ -2,22 +2,22 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { Bookmark, Play, Trash2, Star, Tv, Film } from "lucide-react";
 import { useWatchlist, type WatchlistEntry } from "@/lib/watchlist";
-import { poster } from "@/lib/tmdb";
+import { poster, makeSlug } from "@/lib/tmdb";
 import { AdBanner, NativeBannerAd } from "@/components/AdBanner";
 
 export const Route = createFileRoute("/watchlist")({
   head: () => ({
     meta: [
-      { title: "My Watchlist — Moviebox" },
+      { title: "My Watchlist — MovieFlux" },
       {
         name: "description",
         content:
-          "Your saved movies and TV series on Moviebox. Manage your watchlist and pick up where you left off.",
+          "Your saved movies and TV series on MovieFlux. Manage your watchlist and pick up where you left off.",
       },
-      { property: "og:title", content: "My Watchlist — Moviebox" },
+      { property: "og:title", content: "My Watchlist — MovieFlux" },
       {
         property: "og:description",
-        content: "Your saved movies and TV series on Moviebox.",
+        content: "Your saved movies and TV series on MovieFlux.",
       },
     ],
   }),
@@ -103,7 +103,7 @@ function WatchlistCard({
       <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-surface ring-1 ring-border">
         <Link
           to={type === "tv" ? "/tv/$id" : "/movie/$id"}
-          params={{ id: String(entry.id) }}
+          params={{ id: makeSlug(entry.id, entry.title) }}
           className="block h-full w-full"
         >
           {img ? (

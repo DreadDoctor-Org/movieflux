@@ -1,6 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import { tmdbRequest } from "./tmdb.functions";
 import { cachedSearch } from "./search.functions";
+import { getOmdbRatings } from "./omdb.functions";
 
 export const IMG = "https://image.tmdb.org/t/p";
 export const poster = (p?: string | null, size = "w500") =>
@@ -39,6 +40,31 @@ export const itemYear = (i: TmdbItem) =>
 export const itemType = (i: TmdbItem): "movie" | "tv" =>
   i.media_type === "tv" || (!i.title && !!i.name) ? "tv" : "movie";
 
+// SEO-friendly slugs: "the-matrix-603". The trailing number is the TMDB id,
+// which we extract for lookups while keeping the title readable in the URL.
+export const slugify = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "")
+    .slice(0, 80) || "title";
+export const makeSlug = (id: number | string, name?: string | null) =>
+  name ? `${slugify(name)}-${id}` : String(id);
+export const itemSlug = (i: TmdbItem) => makeSlug(i.id, itemTitle(i));
+export const idFromSlug = (slug: string) => {
+  const m = String(slug).match(/(\d+)$/);
+  return m ? m[1] : String(slug);
+};
+
+// Format runtime (minutes) into "2h 14m" / "47m"
+export const formatRuntime = (min?: number | null) => {
+  if (!min || min <= 0) return null;
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  return h > 0 ? `${h}h${m ? ` ${m}m` : ""}` : `${m}m`;
+};
+
 function req(path: string, params?: Record<string, string>) {
   return tmdbRequest({ data: { path, params } });
 }
@@ -66,8 +92,16 @@ export const detailQuery = (type: "movie" | "tv", id: string) =>
     queryKey: ["tmdb", "detail", type, id],
     queryFn: () =>
       req(`/${type}/${id}`, {
-        append_to_response: "credits,videos,similar,recommendations",
+        append_to_response: "credits,videos,similar,recommendations,external_ids",
       }),
+    staleTime: 1000 * 60 * 30,
+  });
+
+// Episodes for a single TV season (loaded on demand when expanded)
+export const seasonQuery = (tvId: string, seasonNumber: number) =>
+  queryOptions({
+    queryKey: ["tmdb", "season", tvId, seasonNumber],
+    queryFn: () => req(`/tv/${tvId}/season/${seasonNumber}`),
     staleTime: 1000 * 60 * 30,
   });
 
@@ -77,4 +111,12 @@ export const searchQuery = (query: string) =>
     queryFn: () => cachedSearch({ data: { query: query.trim() } }),
     enabled: query.trim().length > 1,
     staleTime: 1000 * 60 * 5,
+  });
+
+export const omdbQuery = (imdbId?: string | null) =>
+  queryOptions({
+    queryKey: ["omdb", imdbId],
+    queryFn: () => getOmdbRatings({ data: { imdbId: imdbId ?? "" } }),
+    enabled: !!imdbId,
+    staleTime: 1000 * 60 * 60,
   });

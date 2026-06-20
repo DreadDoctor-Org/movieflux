@@ -5,7 +5,7 @@ import { listQuery } from "@/lib/tmdb";
 const q = () => listQuery("page-movies", "/movie/popular", { page: "1" });
 
 export const Route = createFileRoute("/movies")({
-  head: () => ({ meta: [{ title: "Movies — Moviebox" }] }),
+  head: () => ({ meta: [{ title: "Movies — MovieFlux" }] }),
   loader: ({ context }) => context.queryClient.ensureQueryData(q()),
   component: () => (
     <GridPage

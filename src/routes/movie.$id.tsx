@@ -1,16 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MovieDetail } from "@/components/MovieDetail";
-import { detailQuery, backdrop, poster } from "@/lib/tmdb";
+import { detailQuery, backdrop, poster, idFromSlug } from "@/lib/tmdb";
 
 export const Route = createFileRoute("/movie/$id")({
   loader: ({ context, params }) =>
-    context.queryClient.ensureQueryData(detailQuery("movie", params.id)),
+    context.queryClient.ensureQueryData(detailQuery("movie", idFromSlug(params.id))),
   head: ({ loaderData, params }) => {
     const d = loaderData as Record<string, unknown> | undefined;
     const title = (d?.title as string) || "Movie";
     const overview =
       (d?.overview as string)?.slice(0, 200) ||
-      "Watch trending movies and trailers on MovieBox.";
+      "Watch trending movies and trailers on MovieFlux.";
     const img =
       backdrop((d?.backdrop_path as string) ?? null, "w1280") ??
       poster((d?.poster_path as string) ?? null, "w780") ??
@@ -25,9 +25,9 @@ export const Route = createFileRoute("/movie/$id")({
     const embed = vid ? `https://www.youtube.com/embed/${vid.key}` : "";
     return {
       meta: [
-        { title: `${title} — MovieBox` },
+        { title: `${title} — MovieFlux` },
         { name: "description", content: overview },
-        { property: "og:title", content: `${title} — MovieBox` },
+        { property: "og:title", content: `${title} — MovieFlux` },
         { property: "og:description", content: overview },
         { property: "og:type", content: "video.movie" },
         { property: "og:url", content: url },
@@ -36,7 +36,7 @@ export const Route = createFileRoute("/movie/$id")({
           name: "twitter:card",
           content: embed ? "player" : "summary_large_image",
         },
-        { name: "twitter:title", content: `${title} — MovieBox` },
+        { name: "twitter:title", content: `${title} — MovieFlux` },
         { name: "twitter:description", content: overview },
         ...(img ? [{ name: "twitter:image", content: img }] : []),
         ...(embed

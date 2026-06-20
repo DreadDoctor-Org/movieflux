@@ -5,11 +5,11 @@ import { Smartphone, Tv, Download, Check } from "lucide-react";
 export const Route = createFileRoute("/download")({
   head: () => ({
     meta: [
-      { title: "Download App — Moviebox" },
+      { title: "Download App — MovieFlux" },
       {
         name: "description",
         content:
-          "Download the Moviebox app for phones, tablets, and Android TV. Stream anywhere.",
+          "Download the MovieFlux app for phones, tablets, and Android TV. Stream anywhere.",
       },
     ],
   }),
@@ -29,7 +29,7 @@ function DownloadPage() {
           className="overflow-hidden rounded-3xl bg-card p-6 ring-1 ring-border sm:p-10"
         >
           <h1 className="text-3xl font-extrabold sm:text-4xl">
-            Get the <span className="text-gradient">Moviebox</span> App
+            Get the <span className="text-gradient">MovieFlux</span> App
           </h1>
           <p className="mt-2 max-w-lg text-muted-foreground">
             Stream movies and TV series on the go. Download free, sign in, and
@@ -40,7 +40,7 @@ function DownloadPage() {
             <div className="mx-auto rounded-2xl bg-surface p-4 ring-1 ring-border">
               <img
                 src={QR}
-                alt="Scan to download Moviebox"
+                alt="Scan to download MovieFlux"
                 width={200}
                 height={200}
                 className="rounded-lg"

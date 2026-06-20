@@ -6,13 +6,14 @@ import {
   poster,
   itemTitle,
   itemYear,
+  itemSlug,
   type TmdbItem,
 } from "@/lib/tmdb";
 
 const q = () => listQuery("rankings", "/movie/top_rated", { page: "1" });
 
 export const Route = createFileRoute("/rankings")({
-  head: () => ({ meta: [{ title: "Rankings — Moviebox" }] }),
+  head: () => ({ meta: [{ title: "Rankings — MovieFlux" }] }),
   loader: ({ context }) => context.queryClient.ensureQueryData(q()),
   component: Rankings,
   errorComponent: ({ error }) => (
@@ -32,7 +33,7 @@ function Rankings() {
           <Link
             key={item.id}
             to="/movie/$id"
-            params={{ id: String(item.id) }}
+            params={{ id: itemSlug(item) }}
             className="group flex items-center gap-4 rounded-xl bg-card p-3 ring-1 ring-border transition-colors hover:bg-surface"
           >
             <span className="w-8 shrink-0 text-center text-2xl font-extrabold text-gradient">

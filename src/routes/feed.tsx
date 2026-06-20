@@ -3,19 +3,20 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { Rss, Film, Tv as TvIcon, Play, X } from "lucide-react";
 import { getFeed, type FeedItem } from "@/lib/feed.functions";
+import { makeSlug } from "@/lib/tmdb";
 import { AdBanner, NativeBannerAd } from "@/components/AdBanner";
 
 export const Route = createFileRoute("/feed")({
   loader: () => getFeed(),
   head: () => ({
     meta: [
-      { title: "Content Feed — MovieBox" },
+      { title: "Content Feed — MovieFlux" },
       {
         name: "description",
         content:
           "A continuously updated feed of trending movies, TV series and trailers — discoverable by automation bots and ready for social publishing.",
       },
-      { property: "og:title", content: "Content Feed — MovieBox" },
+      { property: "og:title", content: "Content Feed — MovieFlux" },
       {
         property: "og:description",
         content: "All trending movies, TV series and trailers in one feed.",
@@ -28,7 +29,7 @@ export const Route = createFileRoute("/feed")({
       {
         rel: "alternate",
         type: "application/rss+xml",
-        title: "MovieBox RSS Feed",
+        title: "MovieFlux RSS Feed",
         href: "https://movieboxlite.lovable.app/feed.xml",
       },
     ],
@@ -80,7 +81,7 @@ function Feed() {
               <div className="flex items-start gap-4 p-3 sm:p-4">
                 <Link
                   to={i.type === "tv" ? "/tv/$id" : "/movie/$id"}
-                  params={{ id: String(i.id) }}
+                  params={{ id: makeSlug(i.id, i.title) }}
                   className="shrink-0"
                 >
                   <img
@@ -103,7 +104,7 @@ function Feed() {
                   </div>
                   <Link
                     to={i.type === "tv" ? "/tv/$id" : "/movie/$id"}
-                    params={{ id: String(i.id) }}
+                    params={{ id: makeSlug(i.id, i.title) }}
                   >
                     <h2 className="mt-1 truncate text-base font-bold hover:underline">
                       {i.title}

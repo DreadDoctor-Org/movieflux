@@ -1,14 +1,27 @@
 import { useState } from "react";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useSuspenseQuery, useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
-import { Play, Star, Clock, Calendar, X } from "lucide-react";
+import {
+  Play,
+  Star,
+  Clock,
+  Calendar,
+  X,
+  Share2,
+  Check,
+  ChevronDown,
+} from "lucide-react";
 import { ContentRow } from "./ContentRow";
 import { AdBanner } from "./AdBanner";
 import {
   detailQuery,
+  seasonQuery,
+  omdbQuery,
   backdrop,
   poster,
   profile,
+  formatRuntime,
+  idFromSlug,
   type TmdbItem,
 } from "@/lib/tmdb";
 import { WATCH_FALLBACK } from "@/lib/nav";
@@ -17,22 +30,28 @@ import { useI18n } from "@/lib/i18n";
 
 export function MovieDetail({
   type,
-  id,
+  id: slug,
 }: {
   type: "movie" | "tv";
   id: string;
 }) {
+  const id = idFromSlug(slug);
   const { data } = useSuspenseQuery(detailQuery(type, id));
   const { t } = useI18n();
   const [trailer, setTrailer] = useState<string | null>(null);
   const [tab, setTab] = useState<"about" | "episodes">("about");
+  const [copied, setCopied] = useState(false);
 
   const title = data.title || data.name;
   const year = (data.release_date || data.first_air_date || "").slice(0, 4);
   const runtime =
     data.runtime || (data.episode_run_time?.[0] ?? null);
+  const runtimeLabel = formatRuntime(runtime);
   const genres: { id: number; name: string }[] = data.genres ?? [];
   const cast = (data.credits?.cast ?? []).slice(0, 15);
+  const imdbId: string | undefined =
+    data.imdb_id || data.external_ids?.imdb_id || undefined;
+  const { data: omdb } = useQuery(omdbQuery(imdbId));
   const similar = (
     (data.similar?.results ?? data.recommendations?.results ?? []) as TmdbItem[]
   ).filter((i) => i.poster_path);
@@ -46,6 +65,28 @@ export function MovieDetail({
     else window.open(WATCH_FALLBACK, "_blank");
   };
   const watchOnline = () => window.open(WATCH_FALLBACK, "_blank");
+
+  const share = async () => {
+    const url = typeof window !== "undefined" ? window.location.href : "";
+    const shareData = { title: `${title} — MovieFlux`, url };
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+        return;
+      }
+    } catch {
+      /* user cancelled — fall through to copy */
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* ignore */
+    }
+  };
+
+
 
 
   return (
@@ -99,9 +140,24 @@ export function MovieDetail({
                   <Calendar className="h-4 w-4" /> {year}
                 </span>
               )}
-              {runtime ? (
+              {runtimeLabel ? (
                 <span className="flex items-center gap-1">
-                  <Clock className="h-4 w-4" /> {runtime}m
+                  <Clock className="h-4 w-4" /> {runtimeLabel}
+                </span>
+              ) : null}
+              {omdb?.rottenTomatoes ? (
+                <span className="flex items-center gap-1 font-semibold text-foreground">
+                  🍅 {omdb.rottenTomatoes}
+                </span>
+              ) : null}
+              {omdb?.imdb ? (
+                <span className="rounded bg-[#f5c518] px-1.5 py-0.5 text-xs font-bold text-black">
+                  IMDb {omdb.imdb}
+                </span>
+              ) : null}
+              {omdb?.metacritic ? (
+                <span className="flex items-center gap-1 text-muted-foreground">
+                  Metacritic {omdb.metacritic}
                 </span>
               ) : null}
             </div>
@@ -135,6 +191,22 @@ export function MovieDetail({
               >
                 <Play className="h-4 w-4" />
                 {t("Trailer")}
+              </button>
+              <button
+                onClick={share}
+                className="flex items-center gap-2 rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold transition-colors hover:bg-accent"
+              >
+                {copied ? (
+                  <>
+                    <Check className="h-4 w-4 text-green-accent" />
+                    {t("Link copied")}
+                  </>
+                ) : (
+                  <>
+                    <Share2 className="h-4 w-4" />
+                    {t("Share")}
+                  </>
+                )}
               </button>
             </div>
 
@@ -232,27 +304,12 @@ export function MovieDetail({
                 (s: {
                   id: number;
                   name: string;
+                  season_number: number;
                   episode_count: number;
                   air_date: string | null;
                   poster_path: string | null;
                 }) => (
-                  <div
-                    key={s.id}
-                    className="flex items-center gap-4 rounded-xl bg-card p-3 ring-1 ring-border"
-                  >
-                    <img
-                      src={poster(s.poster_path, "w185") ?? ""}
-                      alt={s.name}
-                      className="h-20 w-14 shrink-0 rounded-lg object-cover"
-                    />
-                    <div className="min-w-0">
-                      <h3 className="font-semibold">{s.name}</h3>
-                      <p className="text-sm text-muted-foreground">
-                        {s.episode_count} episodes
-                        {s.air_date ? ` · ${s.air_date.slice(0, 4)}` : ""}
-                      </p>
-                    </div>
-                  </div>
+                  <SeasonRow key={s.id} tvId={id} season={s} />
                 ),
               )}
             </div>
@@ -296,3 +353,129 @@ function TabButton({
     </button>
   );
 }
+
+interface SeasonInfo {
+  id: number;
+  name: string;
+  season_number: number;
+  episode_count: number;
+  air_date: string | null;
+  poster_path: string | null;
+}
+
+interface EpisodeInfo {
+  id: number;
+  episode_number: number;
+  name: string;
+  overview: string;
+  still_path: string | null;
+  air_date: string | null;
+  runtime?: number | null;
+}
+
+function SeasonRow({
+  tvId,
+  season,
+}: {
+  tvId: string;
+  season: SeasonInfo;
+}) {
+  const [open, setOpen] = useState(false);
+  const { data, isLoading } = useQuery({
+    ...seasonQuery(tvId, season.season_number),
+    enabled: open,
+  });
+  const episodes: EpisodeInfo[] = data?.episodes ?? [];
+
+  return (
+    <div className="overflow-hidden rounded-xl bg-card ring-1 ring-border">
+      <button
+        onClick={() => setOpen((v) => !v)}
+        className="flex w-full items-center gap-4 p-3 text-left transition-colors hover:bg-surface"
+      >
+        <img
+          src={poster(season.poster_path, "w185") ?? ""}
+          alt={season.name}
+          className="h-20 w-14 shrink-0 rounded-lg object-cover"
+        />
+        <div className="min-w-0 flex-1">
+          <h3 className="font-semibold">{season.name}</h3>
+          <p className="text-sm text-muted-foreground">
+            {season.episode_count} episodes
+            {season.air_date ? ` · ${season.air_date.slice(0, 4)}` : ""}
+          </p>
+        </div>
+        <ChevronDown
+          className={`h-5 w-5 shrink-0 text-muted-foreground transition-transform ${
+            open ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            className="overflow-hidden border-t border-border"
+          >
+            <div className="flex flex-col divide-y divide-border">
+              {isLoading && (
+                <p className="p-4 text-sm text-muted-foreground">Loading episodes…</p>
+              )}
+              {episodes.map((ep) => {
+                const search = encodeURIComponent(
+                  `${season.name} ${ep.name} trailer`,
+                );
+                return (
+                  <div
+                    key={ep.id}
+                    className="flex items-start gap-3 p-3 sm:p-4"
+                  >
+                    <div className="relative shrink-0">
+                      <img
+                        src={
+                          ep.still_path
+                            ? `https://image.tmdb.org/t/p/w300${ep.still_path}`
+                            : poster(season.poster_path, "w185") ?? ""
+                        }
+                        alt={ep.name}
+                        loading="lazy"
+                        className="h-16 w-28 rounded-lg object-cover ring-1 ring-border"
+                      />
+                      <span className="absolute left-1 top-1 rounded bg-background/80 px-1.5 py-0.5 text-[11px] font-bold">
+                        S{season.season_number}E{ep.episode_number}
+                      </span>
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <h4 className="truncate text-sm font-semibold">
+                        {ep.episode_number}. {ep.name}
+                      </h4>
+                      <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">
+                        {ep.overview || "No description available."}
+                      </p>
+                      <div className="mt-1 flex items-center gap-3 text-[11px] text-muted-foreground">
+                        {ep.air_date && <span>{ep.air_date}</span>}
+                        {ep.runtime ? <span>{formatRuntime(ep.runtime)}</span> : null}
+                        <a
+                          href={`https://www.youtube.com/results?search_query=${search}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-semibold text-cyan-accent hover:underline"
+                        >
+                          <Play className="h-3 w-3" /> Trailer
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
