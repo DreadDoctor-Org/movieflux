@@ -103,7 +103,7 @@ function WatchlistCard({
       <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-surface ring-1 ring-border">
         <Link
           to={type === "tv" ? "/tv/$id" : "/movie/$id"}
-          params={{ id: String(entry.id) }}
+          params={{ id: makeSlug(entry.id, entry.title) }}
           className="block h-full w-full"
         >
           {img ? (
