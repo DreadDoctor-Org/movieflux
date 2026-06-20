@@ -1,6 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import { tmdbRequest } from "./tmdb.functions";
 import { cachedSearch } from "./search.functions";
+import { getOmdbRatings } from "./omdb.functions";
 
 export const IMG = "https://image.tmdb.org/t/p";
 export const poster = (p?: string | null, size = "w500") =>
