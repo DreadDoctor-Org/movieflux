@@ -300,25 +300,23 @@ export function MovieDetail({
           <div className="mt-5">
             <h2 className="mb-3 text-lg font-bold">{t("Seasons")}</h2>
             <div className="flex flex-col gap-3">
-              {(data.seasons ?? [])
-                .filter((s: { season_number: number }) => true)
-                .map(
-                  (s: {
-                    id: number;
-                    name: string;
-                    season_number: number;
-                    episode_count: number;
-                    air_date: string | null;
-                    poster_path: string | null;
-                  }) => (
-                    <SeasonRow
-                      key={s.id}
-                      tvId={id}
-                      season={s}
-                      onPlayTrailer={(key) => setTrailer(key)}
-                    />
-                  ),
-                )}
+              {(data.seasons ?? []).map(
+                (s: {
+                  id: number;
+                  name: string;
+                  season_number: number;
+                  episode_count: number;
+                  air_date: string | null;
+                  poster_path: string | null;
+                }) => (
+                  <SeasonRow
+                    key={s.id}
+                    tvId={id}
+                    season={s}
+                    onPlayTrailer={(key: string) => setTrailer(key)}
+                  />
+                ),
+              )}
             </div>
           </div>
         )}
