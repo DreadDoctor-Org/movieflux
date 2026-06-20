@@ -358,3 +358,131 @@ function TabButton({
     </button>
   );
 }
+
+interface SeasonInfo {
+  id: number;
+  name: string;
+  season_number: number;
+  episode_count: number;
+  air_date: string | null;
+  poster_path: string | null;
+}
+
+interface EpisodeInfo {
+  id: number;
+  episode_number: number;
+  name: string;
+  overview: string;
+  still_path: string | null;
+  air_date: string | null;
+  runtime?: number | null;
+}
+
+function SeasonRow({
+  tvId,
+  season,
+  onPlayTrailer,
+}: {
+  tvId: string;
+  season: SeasonInfo;
+  onPlayTrailer: (key: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const { data, isLoading } = useQuery({
+    ...seasonQuery(tvId, season.season_number),
+    enabled: open,
+  });
+  const episodes: EpisodeInfo[] = data?.episodes ?? [];
+
+  return (
+    <div className="overflow-hidden rounded-xl bg-card ring-1 ring-border">
+      <button
+        onClick={() => setOpen((v) => !v)}
+        className="flex w-full items-center gap-4 p-3 text-left transition-colors hover:bg-surface"
+      >
+        <img
+          src={poster(season.poster_path, "w185") ?? ""}
+          alt={season.name}
+          className="h-20 w-14 shrink-0 rounded-lg object-cover"
+        />
+        <div className="min-w-0 flex-1">
+          <h3 className="font-semibold">{season.name}</h3>
+          <p className="text-sm text-muted-foreground">
+            {season.episode_count} episodes
+            {season.air_date ? ` · ${season.air_date.slice(0, 4)}` : ""}
+          </p>
+        </div>
+        <ChevronDown
+          className={`h-5 w-5 shrink-0 text-muted-foreground transition-transform ${
+            open ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            className="overflow-hidden border-t border-border"
+          >
+            <div className="flex flex-col divide-y divide-border">
+              {isLoading && (
+                <p className="p-4 text-sm text-muted-foreground">Loading episodes…</p>
+              )}
+              {episodes.map((ep) => {
+                const search = encodeURIComponent(
+                  `${season.name} ${ep.name} trailer`,
+                );
+                return (
+                  <div
+                    key={ep.id}
+                    className="flex items-start gap-3 p-3 sm:p-4"
+                  >
+                    <div className="relative shrink-0">
+                      <img
+                        src={
+                          ep.still_path
+                            ? `https://image.tmdb.org/t/p/w300${ep.still_path}`
+                            : poster(season.poster_path, "w185") ?? ""
+                        }
+                        alt={ep.name}
+                        loading="lazy"
+                        className="h-16 w-28 rounded-lg object-cover ring-1 ring-border"
+                      />
+                      <span className="absolute left-1 top-1 rounded bg-background/80 px-1.5 py-0.5 text-[11px] font-bold">
+                        S{season.season_number}E{ep.episode_number}
+                      </span>
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <h4 className="truncate text-sm font-semibold">
+                        {ep.episode_number}. {ep.name}
+                      </h4>
+                      <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">
+                        {ep.overview || "No description available."}
+                      </p>
+                      <div className="mt-1 flex items-center gap-3 text-[11px] text-muted-foreground">
+                        {ep.air_date && <span>{ep.air_date}</span>}
+                        {ep.runtime ? <span>{formatRuntime(ep.runtime)}</span> : null}
+                        <a
+                          href={`https://www.youtube.com/results?search_query=${search}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-semibold text-cyan-accent hover:underline"
+                        >
+                          <Play className="h-3 w-3" /> Trailer
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
