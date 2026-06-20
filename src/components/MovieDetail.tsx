@@ -300,33 +300,25 @@ export function MovieDetail({
           <div className="mt-5">
             <h2 className="mb-3 text-lg font-bold">{t("Seasons")}</h2>
             <div className="flex flex-col gap-3">
-              {(data.seasons ?? []).map(
-                (s: {
-                  id: number;
-                  name: string;
-                  episode_count: number;
-                  air_date: string | null;
-                  poster_path: string | null;
-                }) => (
-                  <div
-                    key={s.id}
-                    className="flex items-center gap-4 rounded-xl bg-card p-3 ring-1 ring-border"
-                  >
-                    <img
-                      src={poster(s.poster_path, "w185") ?? ""}
-                      alt={s.name}
-                      className="h-20 w-14 shrink-0 rounded-lg object-cover"
+              {(data.seasons ?? [])
+                .filter((s: { season_number: number }) => true)
+                .map(
+                  (s: {
+                    id: number;
+                    name: string;
+                    season_number: number;
+                    episode_count: number;
+                    air_date: string | null;
+                    poster_path: string | null;
+                  }) => (
+                    <SeasonRow
+                      key={s.id}
+                      tvId={id}
+                      season={s}
+                      onPlayTrailer={(key) => setTrailer(key)}
                     />
-                    <div className="min-w-0">
-                      <h3 className="font-semibold">{s.name}</h3>
-                      <p className="text-sm text-muted-foreground">
-                        {s.episode_count} episodes
-                        {s.air_date ? ` · ${s.air_date.slice(0, 4)}` : ""}
-                      </p>
-                    </div>
-                  </div>
-                ),
-              )}
+                  ),
+                )}
             </div>
           </div>
         )}
