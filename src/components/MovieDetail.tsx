@@ -192,6 +192,22 @@ export function MovieDetail({
                 <Play className="h-4 w-4" />
                 {t("Trailer")}
               </button>
+              <button
+                onClick={share}
+                className="flex items-center gap-2 rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold transition-colors hover:bg-accent"
+              >
+                {copied ? (
+                  <>
+                    <Check className="h-4 w-4 text-green-accent" />
+                    {t("Link copied")}
+                  </>
+                ) : (
+                  <>
+                    <Share2 className="h-4 w-4" />
+                    {t("Share")}
+                  </>
+                )}
+              </button>
             </div>
 
             {/* Inline trailer player (fixed in page, no popup overlay) */}
