@@ -18,12 +18,10 @@ import {
   QrCode,
   Bookmark,
   Rss,
-  PanelLeftClose,
-  PanelLeftOpen,
 } from "lucide-react";
 import { NAV_LINKS, DOWNLOAD_URL } from "@/lib/nav";
 import { useI18n, LANGUAGE_OPTIONS } from "@/lib/i18n";
-import logo from "@/assets/moviebox-logo.png.asset.json";
+import logo from "@/assets/movieflux-logo.jpg.asset.json";
 import { AdBanner } from "@/components/AdBanner";
 import { SearchBox } from "@/components/SearchBox";
 
@@ -181,7 +179,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             className="h-8 w-8 rounded-lg object-cover"
           />
           <span className="text-lg font-bold tracking-tight">
-            Movie<span className="text-gradient">Box</span>
+            Movie<span className="text-gradient">Flux</span>
           </span>
         </Link>
 
@@ -303,7 +301,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       alt="MovieFlux logo"
                       className="h-7 w-7 rounded-lg object-cover"
                     />
-                    Movie<span className="text-gradient">Box</span>
+                    Movie<span className="text-gradient">Flux</span>
                   </span>
                   <button onClick={() => setMobileOpen(false)} aria-label="Close">
                     <X className="h-6 w-6" />
@@ -339,7 +337,7 @@ function Footer() {
               className="h-8 w-8 rounded-lg object-cover"
             />
             <span className="text-lg font-bold">
-              Movie<span className="text-gradient">Box</span>
+              Movie<span className="text-gradient">Flux</span>
             </span>
           </Link>
           <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
