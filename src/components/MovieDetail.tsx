@@ -140,9 +140,24 @@ export function MovieDetail({
                   <Calendar className="h-4 w-4" /> {year}
                 </span>
               )}
-              {runtime ? (
+              {runtimeLabel ? (
                 <span className="flex items-center gap-1">
-                  <Clock className="h-4 w-4" /> {runtime}m
+                  <Clock className="h-4 w-4" /> {runtimeLabel}
+                </span>
+              ) : null}
+              {omdb?.rottenTomatoes ? (
+                <span className="flex items-center gap-1 font-semibold text-foreground">
+                  🍅 {omdb.rottenTomatoes}
+                </span>
+              ) : null}
+              {omdb?.imdb ? (
+                <span className="rounded bg-[#f5c518] px-1.5 py-0.5 text-xs font-bold text-black">
+                  IMDb {omdb.imdb}
+                </span>
+              ) : null}
+              {omdb?.metacritic ? (
+                <span className="flex items-center gap-1 text-muted-foreground">
+                  Metacritic {omdb.metacritic}
                 </span>
               ) : null}
             </div>
