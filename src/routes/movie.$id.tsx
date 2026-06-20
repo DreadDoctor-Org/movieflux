@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MovieDetail } from "@/components/MovieDetail";
-import { detailQuery, backdrop, poster } from "@/lib/tmdb";
+import { detailQuery, backdrop, poster, idFromSlug } from "@/lib/tmdb";
 
 export const Route = createFileRoute("/movie/$id")({
   loader: ({ context, params }) =>
-    context.queryClient.ensureQueryData(detailQuery("movie", params.id)),
+    context.queryClient.ensureQueryData(detailQuery("movie", idFromSlug(params.id))),
   head: ({ loaderData, params }) => {
     const d = loaderData as Record<string, unknown> | undefined;
     const title = (d?.title as string) || "Movie";
