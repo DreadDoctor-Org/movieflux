@@ -46,6 +46,14 @@ interface RawItem {
 
 const BASE_URL = "https://movieboxlite.lovable.app";
 
+const slugify = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "")
+    .slice(0, 80) || "title";
+
 function typeOf(i: RawItem): "movie" | "tv" {
   return i.media_type === "tv" || (!i.title && !!i.name) ? "tv" : "movie";
 }
