@@ -6,7 +6,7 @@ const params = { sort_by: "popularity.desc", "vote_count.gte": "500" };
 const q = () => listQuery("page-most-watched", "/discover/movie", params);
 
 export const Route = createFileRoute("/most-watched")({
-  head: () => ({ meta: [{ title: "Most Watched — Moviebox" }] }),
+  head: () => ({ meta: [{ title: "Most Watched — MovieFlux" }] }),
   loader: ({ context }) => context.queryClient.ensureQueryData(q()),
   component: () => (
     <GridPage

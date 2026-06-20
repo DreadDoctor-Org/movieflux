@@ -6,7 +6,7 @@ const params = { with_genres: "16", sort_by: "popularity.desc" };
 const q = () => listQuery("page-animation", "/discover/movie", params);
 
 export const Route = createFileRoute("/animation")({
-  head: () => ({ meta: [{ title: "Animation — Moviebox" }] }),
+  head: () => ({ meta: [{ title: "Animation — MovieFlux" }] }),
   loader: ({ context }) => context.queryClient.ensureQueryData(q()),
   component: () => (
     <GridPage

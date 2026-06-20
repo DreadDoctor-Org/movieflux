@@ -12,7 +12,7 @@ import {
 const q = () => listQuery("rankings", "/movie/top_rated", { page: "1" });
 
 export const Route = createFileRoute("/rankings")({
-  head: () => ({ meta: [{ title: "Rankings — Moviebox" }] }),
+  head: () => ({ meta: [{ title: "Rankings — MovieFlux" }] }),
   loader: ({ context }) => context.queryClient.ensureQueryData(q()),
   component: Rankings,
   errorComponent: ({ error }) => (
