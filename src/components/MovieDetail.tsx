@@ -309,12 +309,7 @@ export function MovieDetail({
                   air_date: string | null;
                   poster_path: string | null;
                 }) => (
-                  <SeasonRow
-                    key={s.id}
-                    tvId={id}
-                    season={s}
-                    onPlayTrailer={(key: string) => setTrailer(key)}
-                  />
+                  <SeasonRow key={s.id} tvId={id} season={s} />
                 ),
               )}
             </div>
@@ -381,11 +376,9 @@ interface EpisodeInfo {
 function SeasonRow({
   tvId,
   season,
-  onPlayTrailer,
 }: {
   tvId: string;
   season: SeasonInfo;
-  onPlayTrailer: (key: string) => void;
 }) {
   const [open, setOpen] = useState(false);
   const { data, isLoading } = useQuery({
