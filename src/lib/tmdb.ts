@@ -91,8 +91,16 @@ export const detailQuery = (type: "movie" | "tv", id: string) =>
     queryKey: ["tmdb", "detail", type, id],
     queryFn: () =>
       req(`/${type}/${id}`, {
-        append_to_response: "credits,videos,similar,recommendations",
+        append_to_response: "credits,videos,similar,recommendations,external_ids",
       }),
+    staleTime: 1000 * 60 * 30,
+  });
+
+// Episodes for a single TV season (loaded on demand when expanded)
+export const seasonQuery = (tvId: string, seasonNumber: number) =>
+  queryOptions({
+    queryKey: ["tmdb", "season", tvId, seasonNumber],
+    queryFn: () => req(`/tv/${tvId}/season/${seasonNumber}`),
     staleTime: 1000 * 60 * 30,
   });
 
