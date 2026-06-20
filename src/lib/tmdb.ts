@@ -112,3 +112,11 @@ export const searchQuery = (query: string) =>
     enabled: query.trim().length > 1,
     staleTime: 1000 * 60 * 5,
   });
+
+export const omdbQuery = (imdbId?: string | null) =>
+  queryOptions({
+    queryKey: ["omdb", imdbId],
+    queryFn: () => getOmdbRatings({ data: { imdbId: imdbId ?? "" } }),
+    enabled: !!imdbId,
+    staleTime: 1000 * 60 * 60,
+  });
