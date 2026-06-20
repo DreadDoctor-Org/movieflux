@@ -8,6 +8,7 @@ import {
   itemTitle,
   itemYear,
   itemType,
+  itemSlug,
   GENRES,
 } from "@/lib/tmdb";
 import { useWatchlist } from "@/lib/watchlist";

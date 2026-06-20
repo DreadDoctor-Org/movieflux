@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { Bookmark, Play, Trash2, Star, Tv, Film } from "lucide-react";
 import { useWatchlist, type WatchlistEntry } from "@/lib/watchlist";
-import { poster } from "@/lib/tmdb";
+import { poster, makeSlug } from "@/lib/tmdb";
 import { AdBanner, NativeBannerAd } from "@/components/AdBanner";
 
 export const Route = createFileRoute("/watchlist")({

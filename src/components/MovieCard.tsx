@@ -7,6 +7,7 @@ import {
   itemTitle,
   itemYear,
   itemType,
+  itemSlug,
   GENRES,
 } from "@/lib/tmdb";
 

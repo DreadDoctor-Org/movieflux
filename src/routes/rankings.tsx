@@ -6,6 +6,7 @@ import {
   poster,
   itemTitle,
   itemYear,
+  itemSlug,
   type TmdbItem,
 } from "@/lib/tmdb";
 
