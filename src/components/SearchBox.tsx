@@ -46,6 +46,22 @@ export function SearchBox({
   const { data, isFetching } = useQuery(searchQuery(debounced));
   const suggestions = ((data?.results ?? []) as TmdbItem[])
     .filter((i) => i.media_type !== "person" && i.poster_path)
+    .sort((a, b) => {
+      // Prioritize exact title matches
+      const aTitle = itemTitle(a).toLowerCase();
+      const bTitle = itemTitle(b).toLowerCase();
+      const queryLower = debounced.toLowerCase();
+      
+      const aStarts = aTitle.startsWith(queryLower) ? 0 : 1;
+      const bStarts = bTitle.startsWith(queryLower) ? 0 : 1;
+      
+      if (aStarts !== bStarts) return aStarts - bStarts;
+      
+      // Then prioritize by popularity/rating
+      const aScore = (a.popularity ?? 0) + (a.vote_average ?? 0) / 10;
+      const bScore = (b.popularity ?? 0) + (b.vote_average ?? 0) / 10;
+      return bScore - aScore;
+    })
     .slice(0, 6);
 
   const submit = (e: React.FormEvent) => {
