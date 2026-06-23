@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { buildFeed } from "@/lib/feed.functions";
 
-const BASE_URL = "https://movieflux.lovable.app";
+const BASE_URL = "https://movieboxlite.lovable.app";
 
 interface SitemapEntry {
   loc: string;

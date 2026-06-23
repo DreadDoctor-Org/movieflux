@@ -17,4 +17,4 @@ Allow: /
 User-agent: AhrefsBot
 Allow: /
 
-Sitemap: https://movieflux.lovable.app/sitemap.xml
+Sitemap: https://movieboxlite.lovable.app/sitemap.xml

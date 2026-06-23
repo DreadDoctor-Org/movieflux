@@ -44,7 +44,7 @@ interface RawItem {
   first_air_date?: string;
 }
 
-const BASE_URL = "https://movieflux.lovable.app";
+const BASE_URL = "https://movieboxlite.lovable.app";
 
 const slugify = (s: string) =>
   s

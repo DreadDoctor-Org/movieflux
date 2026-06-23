@@ -381,23 +381,11 @@ function SeasonRow({
   season: SeasonInfo;
 }) {
   const [open, setOpen] = useState(false);
-  const [copiedEpisodeId, setCopiedEpisodeId] = useState<number | null>(null);
   const { data, isLoading } = useQuery({
     ...seasonQuery(tvId, season.season_number),
     enabled: open,
   });
   const episodes: EpisodeInfo[] = data?.episodes ?? [];
-
-  const shareEpisode = async (ep: EpisodeInfo) => {
-    const episodeUrl = `${typeof window !== "undefined" ? window.location.origin : ""}/tv/${tvId}?season=${season.season_number}&episode=${ep.episode_number}`;
-    try {
-      await navigator.clipboard.writeText(episodeUrl);
-      setCopiedEpisodeId(ep.id);
-      setTimeout(() => setCopiedEpisodeId(null), 2000);
-    } catch {
-      /* ignore */
-    }
-  };
 
   return (
     <div className="overflow-hidden rounded-xl bg-card ring-1 ring-border">
@@ -467,31 +455,17 @@ function SeasonRow({
                       <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">
                         {ep.overview || "No description available."}
                       </p>
-                      <div className="mt-1 flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground">
+                      <div className="mt-1 flex items-center gap-3 text-[11px] text-muted-foreground">
                         {ep.air_date && <span>{ep.air_date}</span>}
                         {ep.runtime ? <span>{formatRuntime(ep.runtime)}</span> : null}
                         <a
-                          href="https://elegantimpose.com/xxpmfbuy42?key=********"
+                          href={`https://www.youtube.com/results?search_query=${search}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 font-semibold text-cyan-accent hover:underline"
                         >
                           <Play className="h-3 w-3" /> Trailer
                         </a>
-                        <button
-                          onClick={() => shareEpisode(ep)}
-                          className="inline-flex items-center gap-1 font-semibold text-cyan-accent hover:underline"
-                        >
-                          {copiedEpisodeId === ep.id ? (
-                            <>
-                              <Check className="h-3 w-3" /> Copied
-                            </>
-                          ) : (
-                            <>
-                              <Share2 className="h-3 w-3" /> Share
-                            </>
-                          )}
-                        </button>
                       </div>
                     </div>
                   </div>
