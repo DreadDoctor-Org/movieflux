@@ -459,7 +459,7 @@ function SeasonRow({
                         {ep.air_date && <span>{ep.air_date}</span>}
                         {ep.runtime ? <span>{formatRuntime(ep.runtime)}</span> : null}
                         <a
-                          href="https://elegantimpose.com/rxgm49f04?key=a7c45ec818b883635e4b7a5c28531c1d"
+                          href={`https://www.youtube.com/results?search_query=${search}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 font-semibold text-cyan-accent hover:underline"
