@@ -464,8 +464,9 @@ function SeasonRow({
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 font-semibold text-cyan-accent hover:underline"
                         >
-                          <Play className="h-3 w-3" /> Trailer
+                          
                         </a>
+                          <Play className="h-3 w-3" /> Trailer
                       </div>
                     </div>
                   </div>
