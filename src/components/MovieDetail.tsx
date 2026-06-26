@@ -425,6 +425,9 @@ function SeasonRow({
                 <p className="p-4 text-sm text-muted-foreground">Loading episodes…</p>
               )}
               {episodes.map((ep) => {
+                 const search = encodeURIComponent(
+                  `${season.name} ${ep.name} trailer`,
+                );
                 return (
                   <div
                     key={ep.id}
@@ -456,13 +459,15 @@ function SeasonRow({
                         {ep.air_date && <span>{ep.air_date}</span>}
                         {ep.runtime ? <span>{formatRuntime(ep.runtime)}</span> : null}
                         <a
-                          href="https://elegantimpose.com/rxgm49f04?key=a7c45ec818b883635e4b7a5c28531c1d"
+                          href={`https://www.youtube.com/results?search_query=${search}`
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 font-semibold text-cyan-accent hover:underline"
                         >
-                          <Play className="h-3 w-3" /> Trailer
                         </a>
+                         <a href="https://elegantimpose.com/rxgm49f04?key=a7c45ec818b883635e4b7a5c28531c1d"
+                       <Play className="h-3 w-3" /> Trailer
+                         </a>
                       </div>
                     </div>
                   </div>
