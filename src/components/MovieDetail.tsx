@@ -24,7 +24,7 @@ import {
   idFromSlug,
   type TmdbItem,
 } from "@/lib/tmdb";
-import { WATCH_FALLBACK } from "@/lib/nav";
+import { WATCH_FALLBACK, MONETIZE_URL } from "@/lib/nav";
 import { useI18n } from "@/lib/i18n";
 
 
@@ -381,6 +381,7 @@ function SeasonRow({
   season: SeasonInfo;
 }) {
   const [open, setOpen] = useState(false);
+  const [copiedEp, setCopiedEp] = useState<number | null>(null);
   const { data, isLoading } = useQuery({
     ...seasonQuery(tvId, season.season_number),
     enabled: open,
@@ -425,12 +426,23 @@ function SeasonRow({
                 <p className="p-4 text-sm text-muted-foreground">Loading episodes…</p>
               )}
               {episodes.map((ep) => {
-                const search = encodeURIComponent(
-                  `${season.name} ${ep.name} trailer`,
-                );
+                const epShareUrl =
+                  typeof window !== "undefined"
+                    ? `${window.location.origin}${window.location.pathname}?s=${season.season_number}&e=${ep.episode_number}`
+                    : "";
+                const copyEp = async () => {
+                  try {
+                    await navigator.clipboard.writeText(epShareUrl);
+                    setCopiedEp(ep.id);
+                    setTimeout(() => setCopiedEp(null), 2000);
+                  } catch {
+                    /* ignore */
+                  }
+                };
                 return (
                   <div
                     key={ep.id}
+                    id={`s${season.season_number}e${ep.episode_number}`}
                     className="flex items-start gap-3 p-3 sm:p-4"
                   >
                     <div className="relative shrink-0">
@@ -459,13 +471,27 @@ function SeasonRow({
                         {ep.air_date && <span>{ep.air_date}</span>}
                         {ep.runtime ? <span>{formatRuntime(ep.runtime)}</span> : null}
                         <a
-                          href={`https://www.youtube.com/results?search_query=${search}`}
+                          href={MONETIZE_URL}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 font-semibold text-cyan-accent hover:underline"
                         >
                           <Play className="h-3 w-3" /> Trailer
                         </a>
+                        <button
+                          onClick={copyEp}
+                          className="inline-flex items-center gap-1 font-semibold hover:text-foreground"
+                        >
+                          {copiedEp === ep.id ? (
+                            <>
+                              <Check className="h-3 w-3 text-green-accent" /> Copied
+                            </>
+                          ) : (
+                            <>
+                              <Share2 className="h-3 w-3" /> Share
+                            </>
+                          )}
+                        </button>
                       </div>
                     </div>
                   </div>

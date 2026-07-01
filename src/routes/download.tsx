@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { Smartphone, Tv, Download, Check } from "lucide-react";
+import { DOWNLOAD_URL } from "@/lib/nav";
 
 export const Route = createFileRoute("/download")({
   head: () => ({
@@ -17,7 +18,8 @@ export const Route = createFileRoute("/download")({
 });
 
 const QR =
-  "https://api.qrserver.com/v1/create-qr-code/?size=200x200&bgcolor=23272f&color=ffffff&data=https://moviebox.app/download";
+  "https://api.qrserver.com/v1/create-qr-code/?size=200x200&bgcolor=23272f&color=ffffff&data=" +
+  encodeURIComponent(DOWNLOAD_URL);
 
 function DownloadPage() {
   return (
@@ -80,7 +82,9 @@ function DownloadPage() {
               </div>
 
               <a
-                href="#"
+                href={DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mt-2 flex items-center justify-center gap-2 rounded-full gradient-accent px-6 py-3.5 text-sm font-bold text-background transition-transform hover:scale-[1.02]"
               >
                 <Download className="h-5 w-5" />

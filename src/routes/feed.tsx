@@ -22,15 +22,15 @@ export const Route = createFileRoute("/feed")({
         content: "All trending movies, TV series and trailers in one feed.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://movieboxlite.lovable.app/feed" },
+      { property: "og:url", content: "https://movieflux.lovable.app/feed" },
     ],
     links: [
-      { rel: "canonical", href: "https://movieboxlite.lovable.app/feed" },
+      { rel: "canonical", href: "https://movieflux.lovable.app/feed" },
       {
         rel: "alternate",
         type: "application/rss+xml",
         title: "MovieFlux RSS Feed",
-        href: "https://movieboxlite.lovable.app/feed.xml",
+        href: "https://movieflux.lovable.app/feed.xml",
       },
     ],
   }),
