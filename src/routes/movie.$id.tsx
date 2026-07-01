@@ -62,8 +62,8 @@ export const Route = createFileRoute("/movie/$id")({
     };
   },
   component: () => {
-    const { id } = Route.useParams();
-    return <MovieDetail type="movie" id={id} />;
+    const data = Route.useLoaderData() as { id: number };
+    return <MovieDetail type="movie" id={String(data.id)} />;
   },
   errorComponent: ({ error }) => (
     <div className="p-10 text-muted-foreground">{error.message}</div>
