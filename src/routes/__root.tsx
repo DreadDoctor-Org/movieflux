@@ -102,6 +102,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/84632af3-b97f-4b38-af08-73c7f2ffb9cc/id-preview-bef3cf13--4c1582c5-0040-4049-9ecd-03dac7d0b98b.lovable.app-1781564139081.png" },
       { name: "google-site-verification", content: "aUK2PnQzimRoDPhfOULBwtKAqBYe79xCPKUV2jtPw4Y" },
       { name: "msvalidate.01", content: "0EDCBD823A6BF6FC9A40E3C272425870" },
+      { name: "monetag", content: "0a7233895380017df12d08f3c5801e6c" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
