@@ -23,6 +23,21 @@ export const getOmdbRatings = createServerFn({ method: "GET" })
     const empty: OmdbRatings = {};
     if (!data.imdbId || !/^tt\d+$/.test(data.imdbId)) return empty;
 
+    const { supabaseAdmin } = await import(
+      "@/integrations/supabase/client.server"
+    );
+
+    // Serve from cache (30 days) to reduce API calls.
+    const { data: cached } = await supabaseAdmin
+      .from("omdb_cache")
+      .select("data, fetched_at")
+      .eq("imdb_id", data.imdbId)
+      .maybeSingle();
+    if (cached?.data) {
+      const age = Date.now() - new Date(cached.fetched_at).getTime();
+      if (age < 1000 * 60 * 60 * 24 * 30) return cached.data as OmdbRatings;
+    }
+
     const key = process.env.OMDB_API_KEY || "9797f692";
     try {
       const res = await fetch(
