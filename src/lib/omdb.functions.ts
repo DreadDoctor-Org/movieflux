@@ -23,6 +23,21 @@ export const getOmdbRatings = createServerFn({ method: "GET" })
     const empty: OmdbRatings = {};
     if (!data.imdbId || !/^tt\d+$/.test(data.imdbId)) return empty;
 
+    const { supabaseAdmin } = await import(
+      "@/integrations/supabase/client.server"
+    );
+
+    // Serve from cache (30 days) to reduce API calls.
+    const { data: cached } = await supabaseAdmin
+      .from("omdb_cache")
+      .select("data, fetched_at")
+      .eq("imdb_id", data.imdbId)
+      .maybeSingle();
+    if (cached?.data) {
+      const age = Date.now() - new Date(cached.fetched_at).getTime();
+      if (age < 1000 * 60 * 60 * 24 * 30) return cached.data as OmdbRatings;
+    }
+
     const key = process.env.OMDB_API_KEY || "9797f692";
     try {
       const res = await fetch(
@@ -42,7 +57,7 @@ export const getOmdbRatings = createServerFn({ method: "GET" })
       if (json.Response === "False") return empty;
       const find = (s: string) =>
         json.Ratings?.find((r) => r.Source === s)?.Value ?? null;
-      return {
+      const result: OmdbRatings = {
         imdb:
           json.imdbRating && json.imdbRating !== "N/A"
             ? `${json.imdbRating}/10`
@@ -57,6 +72,17 @@ export const getOmdbRatings = createServerFn({ method: "GET" })
           json.Director && json.Director !== "N/A" ? json.Director : null,
         plot: json.Plot && json.Plot !== "N/A" ? json.Plot : null,
       };
+      await supabaseAdmin
+        .from("omdb_cache")
+        .upsert(
+          {
+            imdb_id: data.imdbId,
+            data: JSON.parse(JSON.stringify(result)),
+            fetched_at: new Date().toISOString(),
+          },
+          { onConflict: "imdb_id" },
+        );
+      return result;
     } catch {
       return empty;
     }

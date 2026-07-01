@@ -1,10 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MovieDetail } from "@/components/MovieDetail";
-import { detailQuery, backdrop, poster, idFromSlug } from "@/lib/tmdb";
+import { detailQuery, backdrop, poster } from "@/lib/tmdb";
+import { resolveSlug } from "@/lib/slug.functions";
 
 export const Route = createFileRoute("/tv/$id")({
-  loader: ({ context, params }) =>
-    context.queryClient.ensureQueryData(detailQuery("tv", idFromSlug(params.id))),
+  loader: async ({ context, params }) => {
+    const { id } = await resolveSlug({
+      data: { mediaType: "tv", slug: params.id },
+    });
+    return context.queryClient.ensureQueryData(detailQuery("tv", id));
+  },
   head: ({ loaderData, params }) => {
     const d = loaderData as Record<string, unknown> | undefined;
     const title = (d?.name as string) || "TV Series";
@@ -57,8 +62,8 @@ export const Route = createFileRoute("/tv/$id")({
     };
   },
   component: () => {
-    const { id } = Route.useParams();
-    return <MovieDetail type="tv" id={id} />;
+    const data = Route.useLoaderData() as { id: number };
+    return <MovieDetail type="tv" id={String(data.id)} />;
   },
   errorComponent: ({ error }) => (
     <div className="p-10 text-muted-foreground">{error.message}</div>

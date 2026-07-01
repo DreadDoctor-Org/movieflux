@@ -21,7 +21,6 @@ import {
   poster,
   profile,
   formatRuntime,
-  idFromSlug,
   type TmdbItem,
 } from "@/lib/tmdb";
 import { WATCH_FALLBACK, MONETIZE_URL } from "@/lib/nav";
@@ -30,12 +29,11 @@ import { useI18n } from "@/lib/i18n";
 
 export function MovieDetail({
   type,
-  id: slug,
+  id,
 }: {
   type: "movie" | "tv";
   id: string;
 }) {
-  const id = idFromSlug(slug);
   const { data } = useSuspenseQuery(detailQuery(type, id));
   const { t } = useI18n();
   const [trailer, setTrailer] = useState<string | null>(null);
