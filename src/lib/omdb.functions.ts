@@ -77,7 +77,7 @@ export const getOmdbRatings = createServerFn({ method: "GET" })
         .upsert(
           {
             imdb_id: data.imdbId,
-            data: result as unknown as Record<string, unknown>,
+            data: JSON.parse(JSON.stringify(result)),
             fetched_at: new Date().toISOString(),
           },
           { onConflict: "imdb_id" },
