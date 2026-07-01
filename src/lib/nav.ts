@@ -1,8 +1,9 @@
-export const WATCH_FALLBACK =
-  "https://elegantimpose.com/xxpmfbuy42?key=a2f78bee9b9f4abe2f5ae72674095ba8";
+// Single monetization/direct link used by trailer, watch, and download CTAs.
+export const MONETIZE_URL = "https://omg10.com/4/10944369";
 
-export const DOWNLOAD_URL =
-  "https://elegantimpose.com/rxgm49f04?key=a7c45ec818b883635e4b7a5c28531c1d";
+export const WATCH_FALLBACK = MONETIZE_URL;
+
+export const DOWNLOAD_URL = MONETIZE_URL;
 
 export const NAV_LINKS = [
   { label: "Home", to: "/" },
