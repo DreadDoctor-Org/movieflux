@@ -15,7 +15,7 @@ export const Route = createFileRoute("/movie/$id")({
       backdrop((d?.backdrop_path as string) ?? null, "w1280") ??
       poster((d?.poster_path as string) ?? null, "w780") ??
       "";
-    const url = `https://movieboxlite.lovable.app/movie/${params.id}`;
+    const url = `https://movieflux.lovable.app/movie/${params.id}`;
     const videos =
       (d?.videos as { results?: { site: string; type: string; key: string }[] })
         ?.results ?? [];
