@@ -75,7 +75,11 @@ export const getOmdbRatings = createServerFn({ method: "GET" })
       await supabaseAdmin
         .from("omdb_cache")
         .upsert(
-          { imdb_id: data.imdbId, data: result, fetched_at: new Date().toISOString() },
+          {
+            imdb_id: data.imdbId,
+            data: result as unknown as Record<string, unknown>,
+            fetched_at: new Date().toISOString(),
+          },
           { onConflict: "imdb_id" },
         );
       return result;
