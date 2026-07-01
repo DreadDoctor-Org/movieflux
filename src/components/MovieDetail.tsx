@@ -24,7 +24,7 @@ import {
   idFromSlug,
   type TmdbItem,
 } from "@/lib/tmdb";
-import { WATCH_FALLBACK } from "@/lib/nav";
+import { WATCH_FALLBACK, MONETIZE_URL } from "@/lib/nav";
 import { useI18n } from "@/lib/i18n";
 
 
@@ -381,6 +381,7 @@ function SeasonRow({
   season: SeasonInfo;
 }) {
   const [open, setOpen] = useState(false);
+  const [copiedEp, setCopiedEp] = useState<number | null>(null);
   const { data, isLoading } = useQuery({
     ...seasonQuery(tvId, season.season_number),
     enabled: open,
