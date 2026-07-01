@@ -40,8 +40,8 @@ export const itemYear = (i: TmdbItem) =>
 export const itemType = (i: TmdbItem): "movie" | "tv" =>
   i.media_type === "tv" || (!i.title && !!i.name) ? "tv" : "movie";
 
-// SEO-friendly slugs: "the-matrix-603". The trailing number is the TMDB id,
-// which we extract for lookups while keeping the title readable in the URL.
+// Digit-free, title-only slugs for SEO, e.g. "house-of-the-dragon".
+// The id is resolved server-side via the slug_map (see slug.functions.ts).
 export const slugify = (s: string) =>
   s
     .toLowerCase()
@@ -49,13 +49,16 @@ export const slugify = (s: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "")
     .slice(0, 80) || "title";
+// `name` is preferred; falls back to the id only when no title is available.
 export const makeSlug = (id: number | string, name?: string | null) =>
-  name ? `${slugify(name)}-${id}` : String(id);
+  name ? slugify(name) : String(id);
 export const itemSlug = (i: TmdbItem) => makeSlug(i.id, itemTitle(i));
+// Legacy helper: extract a trailing numeric id from old "title-1234" slugs.
 export const idFromSlug = (slug: string) => {
   const m = String(slug).match(/(\d+)$/);
   return m ? m[1] : String(slug);
 };
+
 
 // Format runtime (minutes) into "2h 14m" / "47m"
 export const formatRuntime = (min?: number | null) => {
