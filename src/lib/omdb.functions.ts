@@ -57,7 +57,7 @@ export const getOmdbRatings = createServerFn({ method: "GET" })
       if (json.Response === "False") return empty;
       const find = (s: string) =>
         json.Ratings?.find((r) => r.Source === s)?.Value ?? null;
-      return {
+      const result: OmdbRatings = {
         imdb:
           json.imdbRating && json.imdbRating !== "N/A"
             ? `${json.imdbRating}/10`
@@ -72,6 +72,13 @@ export const getOmdbRatings = createServerFn({ method: "GET" })
           json.Director && json.Director !== "N/A" ? json.Director : null,
         plot: json.Plot && json.Plot !== "N/A" ? json.Plot : null,
       };
+      await supabaseAdmin
+        .from("omdb_cache")
+        .upsert(
+          { imdb_id: data.imdbId, data: result, fetched_at: new Date().toISOString() },
+          { onConflict: "imdb_id" },
+        );
+      return result;
     } catch {
       return empty;
     }
