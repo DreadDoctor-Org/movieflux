@@ -30,7 +30,14 @@ export const Route = createFileRoute("/sitemap.xml")({
         // Dynamic detail pages so every movie/TV title is crawlable.
         let dynamicEntries: SitemapEntry[] = [];
         try {
-          const feed = await buildFeed(0);
+          // Guard against slow upstream calls so the sitemap always responds
+          // quickly — Search Console reports "could not be read" on timeouts.
+          const feed = await Promise.race([
+            buildFeed(0),
+            new Promise<never>((_, reject) =>
+              setTimeout(() => reject(new Error("sitemap feed timeout")), 6000),
+            ),
+          ]);
           dynamicEntries = feed.map((i) => ({
             loc: i.link,
             changefreq: "weekly" as const,
@@ -39,6 +46,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         } catch {
           dynamicEntries = [];
         }
+
 
         const entries = [...staticEntries, ...dynamicEntries];
 
