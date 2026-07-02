@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { ContentRow } from "./ContentRow";
 import { AdBanner } from "./AdBanner";
+import { RatingsComments } from "./RatingsComments";
 import {
   detailQuery,
   seasonQuery,
@@ -101,7 +102,7 @@ export function MovieDetail({
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
             <iframe
               className="absolute left-1/2 top-1/2 h-[max(56.25vw,100%)] w-[max(177.78vh,100%)] -translate-x-1/2 -translate-y-1/2"
-              src={`https://www.youtube.com/embed/${trailerVid.key}?autoplay=1&mute=1&controls=0&loop=1&playlist=${trailerVid.key}&playsinline=1&modestbranding=1&rel=0&showinfo=0`}
+              src={`https://www.youtube-nocookie.com/embed/${trailerVid.key}?autoplay=1&mute=1&controls=0&loop=1&playlist=${trailerVid.key}&playsinline=1&modestbranding=1&rel=0&showinfo=0`}
               title={`${title} background trailer`}
               allow="autoplay; encrypted-media"
               tabIndex={-1}
@@ -227,7 +228,7 @@ export function MovieDetail({
                     </button>
                     <iframe
                       className="h-full w-full"
-                      src={`https://www.youtube.com/embed/${trailer}?autoplay=1`}
+                      src={`https://www.youtube-nocookie.com/embed/${trailer}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
                       title={`${title} trailer`}
                       allow="autoplay; encrypted-media; fullscreen"
                       allowFullScreen
@@ -319,6 +320,8 @@ export function MovieDetail({
             <ContentRow title="More Like This" items={similar} />
           </div>
         )}
+
+        <RatingsComments type={type} tmdbId={data.id} />
       </div>
     </div>
 

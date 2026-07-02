@@ -11,7 +11,13 @@ import {
   GENRES,
 } from "@/lib/tmdb";
 
-export function MovieCard({ item }: { item: TmdbItem }) {
+export function MovieCard({
+  item,
+  grid = false,
+}: {
+  item: TmdbItem;
+  grid?: boolean;
+}) {
   const type = itemType(item);
   const img = poster(item.poster_path);
   const genre = item.genre_ids?.[0] ? GENRES[item.genre_ids[0]] : undefined;
@@ -21,7 +27,11 @@ export function MovieCard({ item }: { item: TmdbItem }) {
     <Link
       to={type === "tv" ? "/tv/$id" : "/movie/$id"}
       params={{ id: itemSlug(item) }}
-      className="group block w-[150px] shrink-0 sm:w-[170px]"
+      className={
+        grid
+          ? "group block w-full"
+          : "group block w-[150px] shrink-0 sm:w-[170px]"
+      }
     >
       <motion.div
         whileHover={{ y: -6 }}
