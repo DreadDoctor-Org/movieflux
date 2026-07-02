@@ -227,7 +227,7 @@ export function MovieDetail({
                     </button>
                     <iframe
                       className="h-full w-full"
-                      src={`https://www.youtube.com/embed/${trailer}?autoplay=1`}
+                      src={`https://www.youtube-nocookie.com/embed/${trailer}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
                       title={`${title} trailer`}
                       allow="autoplay; encrypted-media; fullscreen"
                       allowFullScreen
