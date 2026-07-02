@@ -281,6 +281,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </AnimatePresence>
         </div>
 
+        <AccountButton />
+
+
         <a
           href={DOWNLOAD_URL}
           target="_blank"
