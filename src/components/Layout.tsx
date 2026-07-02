@@ -18,7 +18,12 @@ import {
   QrCode,
   Bookmark,
   Rss,
+  LogIn,
+  LogOut,
+  User as UserIcon,
 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { useUser } from "@/lib/use-user";
 import { NAV_LINKS, DOWNLOAD_URL } from "@/lib/nav";
 import { useI18n, LANGUAGE_OPTIONS } from "@/lib/i18n";
 import logo from "@/assets/movieflux-logo.jpg.asset.json";
