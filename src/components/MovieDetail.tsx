@@ -319,6 +319,8 @@ export function MovieDetail({
             <ContentRow title="More Like This" items={similar} />
           </div>
         )}
+
+        <RatingsComments type={type} tmdbId={data.id} />
       </div>
     </div>
 
