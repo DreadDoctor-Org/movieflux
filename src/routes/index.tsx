@@ -75,6 +75,9 @@ function Index() {
 
       <ContentRow title="Animation" items={anim} moreTo="/animation" />
       <ContentRow title="Most Watched" items={top} moreTo="/most-watched" />
+
+      {/* Infinite scroll: auto-loads more titles with interleaved ads */}
+      <InfiniteMovies />
     </div>
   );
 }
