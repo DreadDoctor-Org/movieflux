@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { ContentRow } from "./ContentRow";
 import { AdBanner } from "./AdBanner";
+import { RatingsComments } from "./RatingsComments";
 import {
   detailQuery,
   seasonQuery,
