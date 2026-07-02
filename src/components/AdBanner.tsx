@@ -3,10 +3,10 @@ import { useMemo } from "react";
 type AdFormat = "468x60" | "300x250" | "728x90" | "320x50";
 
 const CONFIG: Record<AdFormat, { key: string; width: number; height: number }> = {
-  "468x60": { key: "da87ecd5032c88ecbbee4b8ee1e87792", width: 468, height: 60 },
-  "300x250": { key: "1321a84d37a71de9c3db130a53bc1392", width: 300, height: 250 },
-  "728x90": { key: "4366380bea1f2aff6efc1582d76f2112", width: 728, height: 90 },
-  "320x50": { key: "dc04eb00f1deab912704f3bf60a0298a", width: 320, height: 50 },
+  "468x60": { key: "66187384bb863cb8a81b3036d6202f0a", width: 468, height: 60 },
+  "300x250": { key: "947d6051cdbbad61970554f8643f0c76", width: 300, height: 250 },
+  "728x90": { key: "c96904e9b9a38918230e093fd4c92157", width: 728, height: 90 },
+  "320x50": { key: "229ae30fa10c09a5c0c3b6f2775a6b0b", width: 320, height: 50 },
 };
 
 /**
@@ -62,8 +62,8 @@ export function NativeBannerAd({ className }: { className?: string }) {
   const srcDoc = `<!doctype html><html><head><meta charset="utf-8">
 <style>html,body{margin:0;padding:0;background:transparent;color:#fff;font-family:system-ui,sans-serif}</style>
 </head><body>
-<script async data-cfasync="false" src="https://elegantimpose.com/4fda5ded32ba7b53a499c5356382e922/invoke.js"></script>
-<div id="container-4fda5ded32ba7b53a499c5356382e922"></div>
+<script async data-cfasync="false" src="https://elegantimpose.com/00383edfa1649f19e8609eb89d34c6cc/invoke.js"></script>
+<div id="container-00383edfa1649f19e8609eb89d34c6cc"></div>
 </body></html>`;
 
   return (
