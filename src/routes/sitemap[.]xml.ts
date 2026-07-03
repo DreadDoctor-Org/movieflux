@@ -32,13 +32,15 @@ export const Route = createFileRoute("/sitemap.xml")({
         try {
           // Guard against slow upstream calls so the sitemap always responds
           // quickly — Search Console reports "could not be read" on timeouts.
-          const feed = await Promise.race([
-            buildFeed(0),
+          // buildAllLinks paginates discover/movie + discover/tv (same source
+          // as the homepage infinite scroll) so every reachable title is listed.
+          const links = await Promise.race([
+            buildAllLinks(20),
             new Promise<never>((_, reject) =>
-              setTimeout(() => reject(new Error("sitemap feed timeout")), 6000),
+              setTimeout(() => reject(new Error("sitemap feed timeout")), 12000),
             ),
           ]);
-          dynamicEntries = feed.map((i) => ({
+          dynamicEntries = links.map((i) => ({
             loc: i.link,
             changefreq: "weekly" as const,
             priority: "0.7",
