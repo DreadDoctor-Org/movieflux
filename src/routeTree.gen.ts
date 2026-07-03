@@ -14,6 +14,7 @@ import { Route as TvRouteImport } from './routes/tv'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as RankingsRouteImport } from './routes/rankings'
+import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as MoviesRouteImport } from './routes/movies'
 import { Route as MostWatchedRouteImport } from './routes/most-watched'
 import { Route as FeedDotxmlRouteImport } from './routes/feed[.]xml'
@@ -49,6 +50,11 @@ const SearchRoute = SearchRouteImport.update({
 const RankingsRoute = RankingsRouteImport.update({
   id: '/rankings',
   path: '/rankings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MoviesRoute = MoviesRouteImport.update({
@@ -116,6 +122,7 @@ export interface FileRoutesByFullPath {
   '/feed.xml': typeof FeedDotxmlRoute
   '/most-watched': typeof MostWatchedRoute
   '/movies': typeof MoviesRoute
+  '/profile': typeof ProfileRoute
   '/rankings': typeof RankingsRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -134,6 +141,7 @@ export interface FileRoutesByTo {
   '/feed.xml': typeof FeedDotxmlRoute
   '/most-watched': typeof MostWatchedRoute
   '/movies': typeof MoviesRoute
+  '/profile': typeof ProfileRoute
   '/rankings': typeof RankingsRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -152,6 +160,7 @@ export interface FileRoutesById {
   '/feed.xml': typeof FeedDotxmlRoute
   '/most-watched': typeof MostWatchedRoute
   '/movies': typeof MoviesRoute
+  '/profile': typeof ProfileRoute
   '/rankings': typeof RankingsRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -172,6 +181,7 @@ export interface FileRouteTypes {
     | '/feed.xml'
     | '/most-watched'
     | '/movies'
+    | '/profile'
     | '/rankings'
     | '/search'
     | '/sitemap.xml'
@@ -190,6 +200,7 @@ export interface FileRouteTypes {
     | '/feed.xml'
     | '/most-watched'
     | '/movies'
+    | '/profile'
     | '/rankings'
     | '/search'
     | '/sitemap.xml'
@@ -207,6 +218,7 @@ export interface FileRouteTypes {
     | '/feed.xml'
     | '/most-watched'
     | '/movies'
+    | '/profile'
     | '/rankings'
     | '/search'
     | '/sitemap.xml'
@@ -226,6 +238,7 @@ export interface RootRouteChildren {
   FeedDotxmlRoute: typeof FeedDotxmlRoute
   MostWatchedRoute: typeof MostWatchedRoute
   MoviesRoute: typeof MoviesRoute
+  ProfileRoute: typeof ProfileRoute
   RankingsRoute: typeof RankingsRoute
   SearchRoute: typeof SearchRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -269,6 +282,13 @@ declare module '@tanstack/react-router' {
       path: '/rankings'
       fullPath: '/rankings'
       preLoaderRoute: typeof RankingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/movies': {
@@ -372,6 +392,7 @@ const rootRouteChildren: RootRouteChildren = {
   FeedDotxmlRoute: FeedDotxmlRoute,
   MostWatchedRoute: MostWatchedRoute,
   MoviesRoute: MoviesRoute,
+  ProfileRoute: ProfileRoute,
   RankingsRoute: RankingsRoute,
   SearchRoute: SearchRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
