@@ -26,7 +26,7 @@ export const Route = createFileRoute("/feed.xml")({
             `    <guid isPermaLink="true">${i.link}</guid>`,
             `    <description>${desc}</description>`,
             i.image
-              ? `    <enclosure url="${esc(i.image)}" type="image/jpeg" />`
+              ? `    <enclosure url="${esc(i.image)}" length="0" type="image/jpeg" />`
               : null,
             i.image
               ? `    <media:content url="${esc(i.image)}" medium="image" />`
@@ -38,7 +38,7 @@ export const Route = createFileRoute("/feed.xml")({
               ? `    <media:content url="${esc(i.trailerUrl)}" medium="video" type="text/html" />`
               : null,
             i.trailerUrl
-              ? `    <enclosure url="${esc(i.trailerUrl)}" type="text/html" />`
+              ? `    <enclosure url="${esc(i.trailerUrl)}" length="0" type="text/html" />`
               : null,
             i.trailerUrl
               ? `    <media:player url="${esc(i.trailerUrl)}" />`

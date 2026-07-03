@@ -132,12 +132,14 @@ function AccountButton() {
 
   return (
     <div className="flex items-center gap-1">
-      <span
-        className="grid h-8 w-8 place-items-center rounded-full gradient-accent text-background"
+      <Link
+        to="/profile"
+        className="grid h-8 w-8 place-items-center overflow-hidden rounded-full gradient-accent text-background"
         title={user.email ?? "Account"}
+        aria-label="Profile"
       >
         <UserIcon className="h-4 w-4" />
-      </span>
+      </Link>
       <button
         onClick={signOut}
         className="grid place-items-center rounded-lg p-2 text-muted-foreground hover:bg-surface hover:text-foreground"

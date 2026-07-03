@@ -54,6 +54,51 @@ const slugify = (s: string) =>
     .replace(/(^-|-$)/g, "")
     .slice(0, 80) || "title";
 
+export interface SitemapLink {
+  link: string;
+  type: "movie" | "tv";
+}
+
+/**
+ * Fast, trailer-free crawl of many discover pages so the sitemap can list
+ * every title reachable through the homepage infinite scroll (which also
+ * reads /discover/movie by popularity). Paginates both movies and TV.
+ */
+export async function buildAllLinks(pagesPerType = 20): Promise<SitemapLink[]> {
+  const requests: Promise<SitemapLink[]>[] = [];
+  for (let p = 1; p <= pagesPerType; p++) {
+    for (const type of ["movie", "tv"] as const) {
+      requests.push(
+        tmdbFetch(`/discover/${type}`, {
+          sort_by: "popularity.desc",
+          include_adult: "false",
+          page: String(p),
+        }).then((data) => {
+          const rows: RawItem[] = data?.results ?? [];
+          return rows
+            .filter((i) => i.poster_path || i.backdrop_path)
+            .map((i) => ({
+              type,
+              link: `${BASE_URL}/${type}/${slugify(i.title || i.name || "title")}-${i.id}`,
+            }));
+        }).catch(() => [] as SitemapLink[]),
+      );
+    }
+  }
+
+  const results = await Promise.all(requests);
+  const seen = new Set<string>();
+  const out: SitemapLink[] = [];
+  for (const batch of results) {
+    for (const l of batch) {
+      if (seen.has(l.link)) continue;
+      seen.add(l.link);
+      out.push(l);
+    }
+  }
+  return out;
+}
+
 function typeOf(i: RawItem): "movie" | "tv" {
   return i.media_type === "tv" || (!i.title && !!i.name) ? "tv" : "movie";
 }

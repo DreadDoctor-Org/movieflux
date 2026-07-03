@@ -103,6 +103,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "google-site-verification", content: "OrB_yO3HdSeSBSF00CRYRKeFWIBZ5v5Obp9B6P9n_aE" },
       { name: "msvalidate.01", content: "0EDCBD823A6BF6FC9A40E3C272425870" },
       { name: "monetag", content: "0a7233895380017df12d08f3c5801e6c" },
+      {
+        name: "2affe2259bae554c666c45fe8ff0c60dc51eb9c6",
+        content: "2affe2259bae554c666c45fe8ff0c60dc51eb9c6",
+      },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -125,6 +129,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         src: "https://analytics.ahrefs.com/analytics.js",
         async: true,
         "data-key": "wJNWI03D0YZgLiVqUTvQCg",
+      },
+      {
+        src: "https://elegantimpose.com/8c/ec/a0/8ceca0d8c46c8ee1e1bcaa0006719a24.js",
+        async: true,
       },
     ],
   }),
