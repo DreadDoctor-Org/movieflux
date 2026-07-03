@@ -65,12 +65,6 @@ export interface SitemapLink {
  * reads /discover/movie by popularity). Paginates both movies and TV.
  */
 export async function buildAllLinks(pagesPerType = 20): Promise<SitemapLink[]> {
-  const paths: { path: string; type: "movie" | "tv" }[] = [];
-  for (let p = 1; p <= pagesPerType; p++) {
-    paths.push({ path: "/discover/movie", type: "movie" });
-    paths.push({ path: "/discover/tv", type: "tv" });
-  }
-
   const requests: Promise<SitemapLink[]>[] = [];
   for (let p = 1; p <= pagesPerType; p++) {
     for (const type of ["movie", "tv"] as const) {
