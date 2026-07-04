@@ -14,6 +14,7 @@ import {
 import { ContentRow } from "./ContentRow";
 import { AdBanner } from "./AdBanner";
 import { RatingsComments } from "./RatingsComments";
+import { PrerollTrailer } from "./PrerollTrailer";
 import {
   detailQuery,
   seasonQuery,
