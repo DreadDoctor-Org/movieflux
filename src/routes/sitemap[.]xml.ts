@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
-import { buildAllLinks } from "@/lib/feed.functions";
+import { buildAllLinks, buildEpisodeLinks } from "@/lib/feed.functions";
 
 const BASE_URL = "https://movieflux.lovable.app";
 
