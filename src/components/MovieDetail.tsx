@@ -218,20 +218,18 @@ export function MovieDetail({
                   exit={{ opacity: 0, height: 0 }}
                   className="mt-4 overflow-hidden"
                 >
-                  <div className="relative aspect-video w-full max-w-3xl overflow-hidden rounded-xl ring-1 ring-border">
+                  <div className="relative w-full max-w-3xl">
                     <button
                       onClick={() => setTrailer(null)}
                       aria-label="Close trailer"
-                      className="absolute right-2 top-2 z-10 grid h-8 w-8 place-items-center rounded-full bg-background/80 ring-1 ring-border transition-colors hover:bg-surface"
+                      className="absolute right-2 top-2 z-30 grid h-8 w-8 place-items-center rounded-full bg-background/80 ring-1 ring-border transition-colors hover:bg-surface"
                     >
                       <X className="h-4 w-4" />
                     </button>
-                    <iframe
-                      className="h-full w-full"
-                      src={`https://www.youtube-nocookie.com/embed/${trailer}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
-                      title={`${title} trailer`}
-                      allow="autoplay; encrypted-media; fullscreen"
-                      allowFullScreen
+                    <PrerollTrailer
+                      key={trailer}
+                      youtubeKey={trailer}
+                      title={title}
                     />
                   </div>
                 </motion.div>
