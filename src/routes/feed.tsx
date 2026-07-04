@@ -168,21 +168,19 @@ function Feed() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative aspect-video w-full max-w-3xl overflow-hidden rounded-xl ring-1 ring-border"
+              className="relative w-full max-w-3xl"
             >
               <button
                 onClick={() => setEmbed(null)}
                 aria-label="Close trailer"
-                className="absolute right-2 top-2 z-10 grid h-8 w-8 place-items-center rounded-full bg-background/80 ring-1 ring-border transition-colors hover:bg-surface"
+                className="absolute right-2 top-2 z-30 grid h-8 w-8 place-items-center rounded-full bg-background/80 ring-1 ring-border transition-colors hover:bg-surface"
               >
                 <X className="h-4 w-4" />
               </button>
-              <iframe
-                className="h-full w-full"
-                src={`${embed.url}?autoplay=1`}
-                title={`${embed.title} trailer`}
-                allow="autoplay; encrypted-media; fullscreen"
-                allowFullScreen
+              <PrerollTrailer
+                key={embed.url}
+                youtubeKey={embed.url.split("/embed/")[1]?.split(/[?&]/)[0] ?? ""}
+                title={embed.title}
               />
             </motion.div>
           </motion.div>
