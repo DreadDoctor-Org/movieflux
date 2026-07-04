@@ -5,6 +5,7 @@ import { Rss, Film, Tv as TvIcon, Play, X } from "lucide-react";
 import { getFeed, type FeedItem } from "@/lib/feed.functions";
 import { makeSlug } from "@/lib/tmdb";
 import { AdBanner, NativeBannerAd } from "@/components/AdBanner";
+import { PrerollTrailer } from "@/components/PrerollTrailer";
 
 export const Route = createFileRoute("/feed")({
   loader: () => getFeed(),
