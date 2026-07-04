@@ -99,6 +99,75 @@ export async function buildAllLinks(pagesPerType = 20): Promise<SitemapLink[]> {
   return out;
 }
 
+/**
+ * Deep episode/season URLs for TV titles so the sitemap indexes exactly what
+ * users can watch through the site (season 1 ep 1 … season n ep n), matching
+ * the shareable `?s=&e=` links rendered on each series page.
+ *
+ * We fetch the show detail once per series (giving every season's episode
+ * count) rather than one request per episode, keeping the crawl fast enough
+ * to stay within the sitemap response budget.
+ */
+export async function buildEpisodeLinks(
+  tvPages = 4,
+  enrichSeries = 60,
+): Promise<SitemapLink[]> {
+  const discover = await Promise.all(
+    Array.from({ length: tvPages }, (_, p) =>
+      tmdbFetch("/discover/tv", {
+        sort_by: "popularity.desc",
+        include_adult: "false",
+        page: String(p + 1),
+      }).then((d) => (d?.results ?? []) as RawItem[]).catch(() => []),
+    ),
+  );
+
+  const series: RawItem[] = [];
+  const seen = new Set<number>();
+  for (const batch of discover) {
+    for (const s of batch) {
+      if (seen.has(s.id)) continue;
+      seen.add(s.id);
+      series.push(s);
+    }
+  }
+
+  const chosen = series.slice(0, enrichSeries);
+
+  const perSeries = await Promise.all(
+    chosen.map(async (s) => {
+      const base = `${BASE_URL}/tv/${slugify(s.name || s.title || "title")}-${s.id}`;
+      const detail = await tmdbFetch(`/tv/${s.id}`).catch(() => null);
+      const seasons: { season_number: number; episode_count: number }[] =
+        detail?.seasons ?? [];
+      const links: SitemapLink[] = [{ type: "tv", link: base }];
+      for (const season of seasons) {
+        if (season.season_number == null || season.season_number < 1) continue;
+        const count = Math.min(season.episode_count ?? 0, 60);
+        for (let e = 1; e <= count; e++) {
+          links.push({
+            type: "tv",
+            link: `${base}?s=${season.season_number}&e=${e}`,
+          });
+        }
+      }
+      return links;
+    }),
+  );
+
+  const out: SitemapLink[] = [];
+  const dedupe = new Set<string>();
+  for (const batch of perSeries) {
+    for (const l of batch) {
+      if (dedupe.has(l.link)) continue;
+      dedupe.add(l.link);
+      out.push(l);
+    }
+  }
+  return out;
+}
+
+
 function typeOf(i: RawItem): "movie" | "tv" {
   return i.media_type === "tv" || (!i.title && !!i.name) ? "tv" : "movie";
 }

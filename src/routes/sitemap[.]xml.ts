@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
-import { buildAllLinks } from "@/lib/feed.functions";
+import { buildAllLinks, buildEpisodeLinks } from "@/lib/feed.functions";
 
 const BASE_URL = "https://movieflux.lovable.app";
 
@@ -34,17 +34,24 @@ export const Route = createFileRoute("/sitemap.xml")({
           // quickly — Search Console reports "could not be read" on timeouts.
           // buildAllLinks paginates discover/movie + discover/tv (same source
           // as the homepage infinite scroll) so every reachable title is listed.
-          const links = await Promise.race([
-            buildAllLinks(20),
+          const [links, episodeLinks] = await Promise.race([
+            Promise.all([buildAllLinks(20), buildEpisodeLinks(4, 60)]),
             new Promise<never>((_, reject) =>
-              setTimeout(() => reject(new Error("sitemap feed timeout")), 12000),
+              setTimeout(() => reject(new Error("sitemap feed timeout")), 18000),
             ),
           ]);
-          dynamicEntries = links.map((i) => ({
-            loc: i.link,
-            changefreq: "weekly" as const,
-            priority: "0.7",
-          }));
+          const seen = new Set<string>();
+          dynamicEntries = [...links, ...episodeLinks]
+            .filter((i) => {
+              if (seen.has(i.link)) return false;
+              seen.add(i.link);
+              return true;
+            })
+            .map((i) => ({
+              loc: i.link,
+              changefreq: "weekly" as const,
+              priority: i.link.includes("?s=") ? "0.6" : "0.7",
+            }));
         } catch {
           dynamicEntries = [];
         }
@@ -55,7 +62,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         const urls = entries.map((e) =>
           [
             `  <url>`,
-            `    <loc>${e.loc}</loc>`,
+            `    <loc>${e.loc.replace(/&/g, "&amp;")}</loc>`,
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,
             `  </url>`,
