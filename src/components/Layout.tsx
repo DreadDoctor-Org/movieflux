@@ -203,7 +203,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="sticky top-0 z-50 flex h-16 items-center gap-3 border-b border-border bg-background/85 px-4 backdrop-blur-md sm:px-6">
+      <header className="sticky top-0 z-50 flex h-16 items-center gap-2 border-b border-border bg-background/85 px-3 backdrop-blur-md sm:gap-3 sm:px-6">
         {/* Mobile: open drawer */}
         <button
           className="grid place-items-center rounded-lg p-1.5 hover:bg-surface lg:hidden"
