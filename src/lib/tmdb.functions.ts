@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { makeSeoSlug } from "./seo-slug";
 
 const BASE = "https://api.themoviedb.org/3";
 
@@ -29,6 +30,23 @@ async function tmdbFetch(path: string, params: Record<string, string> = {}) {
 
 const ALLOWED = /^\/(trending|movie|tv|discover|search|genre|person)\b/;
 
+function withSeoSlugs(payload: unknown) {
+  if (!payload || typeof payload !== "object" || !("results" in payload)) {
+    return payload;
+  }
+  const data = payload as { results?: Array<Record<string, unknown>> };
+  if (!Array.isArray(data.results)) return payload;
+  return {
+    ...data,
+    results: data.results.map((item) => {
+      const id = item.id;
+      const title = item.title || item.name;
+      if (typeof id !== "number" || typeof title !== "string") return item;
+      return { ...item, seo_slug: makeSeoSlug(id, title) };
+    }),
+  };
+}
+
 export const tmdbRequest = createServerFn({ method: "GET" })
   .inputValidator((data: { path: string; params?: Record<string, string> }) => {
     if (!data?.path || !ALLOWED.test(data.path)) {
@@ -37,5 +55,6 @@ export const tmdbRequest = createServerFn({ method: "GET" })
     return { path: data.path, params: data.params ?? {} };
   })
   .handler(async ({ data }) => {
-    return tmdbFetch(data.path, data.params);
+    const payload = await tmdbFetch(data.path, data.params);
+    return withSeoSlugs(payload);
   });

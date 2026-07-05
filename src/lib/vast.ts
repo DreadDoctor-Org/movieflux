@@ -23,7 +23,7 @@ export function warmImaSdk() {
   if ("requestIdleCallback" in window) {
     window.requestIdleCallback(run, { timeout: 1500 });
   } else {
-    window.setTimeout(run, 1);
+    globalThis.setTimeout(run, 1);
   }
 }
 

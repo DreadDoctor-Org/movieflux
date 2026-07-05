@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import type { TmdbItem } from "./tmdb";
+import { makeSeoSlug } from "./seo-slug";
 
 const BASE = "https://api.themoviedb.org/3";
 
@@ -53,7 +54,10 @@ export const cachedSearch = createServerFn({ method: "GET" })
       query: data.query,
       include_adult: "false",
     });
-    const results = (json?.results ?? []) as TmdbItem[];
+    const results = ((json?.results ?? []) as TmdbItem[]).map((item) => ({
+      ...item,
+      seo_slug: makeSeoSlug(item.id, item.title || item.name || "title"),
+    }));
 
     await supabaseAdmin.from("search_cache").upsert({
       query: q,
