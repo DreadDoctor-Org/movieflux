@@ -60,7 +60,7 @@ export function SearchBox({
   const pick = (item: TmdbItem) => {
     navigate({
       to: itemType(item) === "tv" ? "/tv/$id" : "/movie/$id",
-      params: { id: String(item.id) },
+      params: { id: item.seo_slug || String(item.id) },
     });
     setOpen(false);
     setQuery("");
