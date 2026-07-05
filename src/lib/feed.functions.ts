@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { makeSeoSlug } from "./seo-slug";
 
 const BASE = "https://api.themoviedb.org/3";
 const IMG = "https://image.tmdb.org/t/p";
@@ -46,13 +47,7 @@ interface RawItem {
 
 const BASE_URL = "https://movieflux.lovable.app";
 
-const slugify = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "")
-    .slice(0, 80) || "title";
+const seoSlug = (id: number, title: string) => makeSeoSlug(id, title);
 
 export interface SitemapLink {
   link: string;
@@ -79,7 +74,7 @@ export async function buildAllLinks(pagesPerType = 20): Promise<SitemapLink[]> {
             .filter((i) => i.poster_path || i.backdrop_path)
             .map((i) => ({
               type,
-              link: `${BASE_URL}/${type}/${slugify(i.title || i.name || "title")}-${i.id}`,
+              link: `${BASE_URL}/${type}/${seoSlug(i.id, i.title || i.name || "title")}`,
             }));
         }).catch(() => [] as SitemapLink[]),
       );
@@ -136,7 +131,7 @@ export async function buildEpisodeLinks(
 
   const perSeries = await Promise.all(
     chosen.map(async (s) => {
-      const base = `${BASE_URL}/tv/${slugify(s.name || s.title || "title")}-${s.id}`;
+      const base = `${BASE_URL}/tv/${seoSlug(s.id, s.name || s.title || "title")}`;
       const detail = await tmdbFetch(`/tv/${s.id}`).catch(() => null);
       const seasons: { season_number: number; episode_count: number }[] =
         detail?.seasons ?? [];
@@ -223,7 +218,7 @@ export async function buildFeed(limitTrailers = 24): Promise<FeedItem[]> {
         title: i.title || i.name || "Untitled",
         overview: i.overview ?? "",
         year: (i.release_date || i.first_air_date || "").slice(0, 4),
-        link: `${BASE_URL}/${type}/${slugify(i.title || i.name || "title")}-${i.id}`,
+        link: `${BASE_URL}/${type}/${seoSlug(i.id, i.title || i.name || "title")}`,
         poster: i.poster_path ? `${IMG}/w342${i.poster_path}` : image,
         image,
         trailerUrl: key ? `https://www.youtube.com/watch?v=${key}` : null,

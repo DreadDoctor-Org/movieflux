@@ -8,6 +8,7 @@ import {
   itemTitle,
   itemYear,
   itemType,
+  itemSlug,
   type TmdbItem,
 } from "@/lib/tmdb";
 import { useI18n } from "@/lib/i18n";
@@ -60,7 +61,7 @@ export function SearchBox({
   const pick = (item: TmdbItem) => {
     navigate({
       to: itemType(item) === "tv" ? "/tv/$id" : "/movie/$id",
-      params: { id: String(item.id) },
+      params: { id: itemSlug(item) },
     });
     setOpen(false);
     setQuery("");

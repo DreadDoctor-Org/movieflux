@@ -27,7 +27,7 @@ export function PrerollTrailer({
   const adContainerRef = useRef<HTMLDivElement>(null);
   const contentVideoRef = useRef<HTMLVideoElement>(null);
   const adsManagerRef = useRef<any>(null);
-  const [phase, setPhase] = useState<Phase>("loading");
+  const [phase, setPhase] = useState<Phase>("ad");
   const [needsTap, setNeedsTap] = useState(false);
   const startedRef = useRef(false);
 
@@ -104,27 +104,28 @@ export function PrerollTrailer({
       req.linearAdSlotHeight = height;
       req.nonLinearAdSlotWidth = width;
       req.nonLinearAdSlotHeight = Math.round(height / 3);
+      req.setAdWillAutoPlay?.(true);
+      req.setAdWillPlayMuted?.(true);
       adsLoader.requestAds(req);
 
-      // Safety net: if nothing happens within 12s, show the trailer.
+      // Safety net: if no ad manager arrives quickly, fail open instead of
+      // leaving users on a loader and increasing bounce rate.
       window.setTimeout(() => {
         if (startedRef.current && adsManagerRef.current == null) {
           setPhase((p) => (p === "ad" ? "content" : p));
         }
-      }, 12000);
+      }, 7000);
     } catch {
       showContent();
     }
   };
 
   useEffect(() => {
-    // Attempt an automatic (seamless) start. Autoplay policies may block it
-    // on mobile — in that case we surface a tap-to-play overlay.
-    const t = window.setTimeout(() => {
-      if (!startedRef.current) {
-        start().catch(() => setNeedsTap(true));
-      }
-    }, 50);
+    // Start immediately on mount. The IMA SDK is warmed globally, so the VAST
+    // request can begin as soon as the user opens a trailer.
+    if (!startedRef.current) {
+      start().catch(() => setNeedsTap(true));
+    }
 
     // If the ad hasn't visibly started shortly after, offer a manual tap.
     const guard = window.setTimeout(() => {
@@ -134,7 +135,6 @@ export function PrerollTrailer({
     }, 4000);
 
     return () => {
-      window.clearTimeout(t);
       window.clearTimeout(guard);
       try {
         adsManagerRef.current?.destroy?.();
@@ -162,7 +162,7 @@ export function PrerollTrailer({
           <div ref={adContainerRef} className="absolute inset-0 z-10" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-center bg-gradient-to-t from-black/70 to-transparent p-2">
             <span className="text-[11px] font-medium uppercase tracking-wide text-white/80">
-              Advertisement · trailer starts after this ad
+              Advertisement
             </span>
           </div>
           {phase === "loading" && !needsTap && (
