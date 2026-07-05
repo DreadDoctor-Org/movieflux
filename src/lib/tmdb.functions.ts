@@ -30,11 +30,13 @@ async function tmdbFetch(path: string, params: Record<string, string> = {}) {
 
 const ALLOWED = /^\/(trending|movie|tv|discover|search|genre|person)\b/;
 
-function withSeoSlugs(payload: unknown) {
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
+function withSeoSlugs(payload: any) {
   if (!payload || typeof payload !== "object" || !("results" in payload)) {
     return payload;
   }
-  const data = payload as { results?: Array<Record<string, unknown>> };
+  const data = payload as { results?: Array<Record<string, any>> };
   if (!Array.isArray(data.results)) return payload;
   return {
     ...data,
@@ -55,6 +57,6 @@ export const tmdbRequest = createServerFn({ method: "GET" })
     return { path: data.path, params: data.params ?? {} };
   })
   .handler(async ({ data }) => {
-    const payload = await tmdbFetch(data.path, data.params);
+    const payload: any = await tmdbFetch(data.path, data.params);
     return withSeoSlugs(payload);
   });
