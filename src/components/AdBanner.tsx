@@ -46,7 +46,7 @@ export function AdBanner({
         width={width}
         height={height}
         scrolling="no"
-        sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+        sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
         style={{ border: 0, width, height, maxWidth: "100%" }}
         loading="eager"
       />
@@ -72,7 +72,7 @@ export function NativeBannerAd({ className }: { className?: string }) {
         title="Sponsored"
         srcDoc={srcDoc}
         scrolling="no"
-        sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+        sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
         style={{ border: 0, width: "100%", minHeight: 250 }}
         loading="eager"
       />
