@@ -13,7 +13,6 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Layout } from "../components/Layout";
 import { LanguageProvider } from "../lib/i18n";
-import { warmImaSdk } from "../lib/vast";
 
 function NotFoundComponent() {
   return (
@@ -114,9 +113,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32.png" },
       { rel: "icon", type: "image/png", sizes: "16x16", href: "/favicon-16.png" },
       { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
-      { rel: "preconnect", href: "https://imasdk.googleapis.com" },
-      { rel: "dns-prefetch", href: "https://imasdk.googleapis.com" },
-      { rel: "preload", as: "script", href: "https://imasdk.googleapis.com/js/sdkloader/ima3.js" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       {
         rel: "preconnect",
@@ -166,10 +162,6 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-
-  useEffect(() => {
-    warmImaSdk();
-  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

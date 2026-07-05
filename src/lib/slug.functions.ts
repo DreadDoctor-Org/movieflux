@@ -1,7 +1,17 @@
 import { createServerFn } from "@tanstack/react-start";
-import { decodeSlugId, slugifyTitle } from "./seo-slug";
 
 const BASE = "https://api.themoviedb.org/3";
+
+function slugify(s: string) {
+  return (
+    s
+      .toLowerCase()
+      .normalize("NFKD")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "")
+      .slice(0, 80) || "title"
+  );
+}
 
 async function tmdbFetch(path: string, params: Record<string, string> = {}) {
   const key = process.env.TMDB_API_KEY;
@@ -32,9 +42,6 @@ export const resolveSlug = createServerFn({ method: "GET" })
   .handler(async ({ data }): Promise<{ id: string }> => {
     const { mediaType, slug } = data;
 
-    const encodedId = decodeSlugId(slug);
-    if (encodedId) return { id: encodedId };
-
     // Legacy slug with trailing id -> use it directly.
     const legacy = slug.match(/-(\d+)$/) || slug.match(/^(\d+)$/);
     if (legacy) return { id: legacy[1] };
@@ -64,7 +71,7 @@ export const resolveSlug = createServerFn({ method: "GET" })
     const list = results.results ?? [];
     // Prefer an exact slug match; otherwise the most popular result.
     const exact = list.find(
-      (r) => slugifyTitle(r.title || r.name || "") === slug,
+      (r) => slugify(r.title || r.name || "") === slug,
     );
     const best =
       exact ??

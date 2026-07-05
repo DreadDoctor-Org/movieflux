@@ -17,16 +17,6 @@ declare global {
 
 let imaPromise: Promise<unknown> | null = null;
 
-export function warmImaSdk() {
-  if (typeof window === "undefined") return;
-  const run = () => loadImaSdk().catch(() => undefined);
-  if ("requestIdleCallback" in window) {
-    window.requestIdleCallback(run, { timeout: 1500 });
-  } else {
-    globalThis.setTimeout(run, 1);
-  }
-}
-
 /**
  * Loads the Google IMA SDK exactly once. Resolves with the `google.ima`
  * namespace, or rejects if the SDK cannot be loaded (adblock / offline).

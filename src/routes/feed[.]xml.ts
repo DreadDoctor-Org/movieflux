@@ -11,24 +11,6 @@ const esc = (s: string) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-function formatPubDate(value: string) {
-  const input = value.trim();
-  const iso = input.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  if (!iso) return null;
-  const year = Number(iso[1]);
-  const month = Number(iso[2]);
-  const day = Number(iso[3]);
-  const parsed = new Date(Date.UTC(year, month - 1, day));
-  if (
-    parsed.getUTCFullYear() !== year ||
-    parsed.getUTCMonth() !== month - 1 ||
-    parsed.getUTCDate() !== day
-  ) {
-    return null;
-  }
-  return parsed.toUTCString();
-}
-
 export const Route = createFileRoute("/feed.xml")({
   server: {
     handlers: {
@@ -37,7 +19,6 @@ export const Route = createFileRoute("/feed.xml")({
 
         const rssItems = items.map((i) => {
           const desc = esc(i.overview.slice(0, 400));
-          const pubDate = formatPubDate(i.date);
           return [
             `  <item>`,
             `    <title>${esc(i.title)}</title>`,
@@ -62,7 +43,7 @@ export const Route = createFileRoute("/feed.xml")({
             i.trailerUrl
               ? `    <media:player url="${esc(i.trailerUrl)}" />`
               : null,
-            pubDate ? `    <pubDate>${pubDate}</pubDate>` : null,
+            i.date ? `    <pubDate>${new Date(i.date).toUTCString()}</pubDate>` : null,
             `  </item>`,
           ]
             .filter(Boolean)

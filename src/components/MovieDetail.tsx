@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSuspenseQuery, useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -27,7 +27,6 @@ import {
 } from "@/lib/tmdb";
 import { WATCH_FALLBACK, MONETIZE_URL } from "@/lib/nav";
 import { useI18n } from "@/lib/i18n";
-import { warmImaSdk } from "@/lib/vast";
 
 
 export function MovieDetail({
@@ -60,10 +59,6 @@ export function MovieDetail({
     (v: { site: string; type: string; key: string }) =>
       v.site === "YouTube" && v.type === "Trailer",
   );
-
-  useEffect(() => {
-    warmImaSdk();
-  }, []);
 
   const openTrailer = () => {
     if (trailerVid) setTrailer(trailerVid.key);
@@ -104,12 +99,23 @@ export function MovieDetail({
           alt={title}
           className="h-full w-full object-cover object-top"
         />
+        {trailerVid && (
+          <div className="pointer-events-none absolute inset-0 overflow-hidden">
+            <iframe
+              className="absolute left-1/2 top-1/2 h-[max(56.25vw,100%)] w-[max(177.78vh,100%)] -translate-x-1/2 -translate-y-1/2"
+              src={`https://www.youtube-nocookie.com/embed/${trailerVid.key}?autoplay=1&mute=1&controls=0&loop=1&playlist=${trailerVid.key}&playsinline=1&modestbranding=1&rel=0&showinfo=0`}
+              title={`${title} background trailer`}
+              allow="autoplay; encrypted-media"
+              tabIndex={-1}
+            />
+          </div>
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-background/10" />
       </div>
 
 
       <div className="relative -mt-28 px-4 sm:px-6">
-        <div className="grid gap-6 sm:grid-cols-[auto_minmax(0,1fr)]">
+        <div className="flex flex-col gap-6 sm:flex-row">
           <motion.img
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -118,8 +124,8 @@ export function MovieDetail({
             className="mx-auto w-40 shrink-0 rounded-xl object-cover shadow-2xl ring-1 ring-border sm:mx-0 sm:w-52"
           />
 
-          <div className="flex min-w-0 flex-col gap-3">
-            <h1 className="text-2xl font-extrabold leading-tight sm:text-4xl">{title}</h1>
+          <div className="flex flex-1 flex-col gap-3">
+            <h1 className="text-2xl font-extrabold sm:text-4xl">{title}</h1>
 
             <div className="flex flex-wrap items-center gap-3 text-sm text-foreground/80">
               {data.vote_average ? (
@@ -174,21 +180,21 @@ export function MovieDetail({
             <div className="mt-2 flex flex-wrap gap-3">
               <button
                 onClick={watchOnline}
-                className="flex min-w-0 items-center justify-center gap-2 rounded-full gradient-accent px-5 py-3 text-sm font-bold text-background transition-transform hover:scale-105 sm:px-6"
+                className="flex items-center gap-2 rounded-full gradient-accent px-6 py-3 text-sm font-bold text-background transition-transform hover:scale-105"
               >
                 <Play className="h-4 w-4 fill-background" />
                 {t("Watch Online")}
               </button>
               <button
                 onClick={openTrailer}
-                className="flex min-w-0 items-center justify-center gap-2 rounded-full border border-border bg-surface px-5 py-3 text-sm font-semibold transition-colors hover:bg-accent sm:px-6"
+                className="flex items-center gap-2 rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold transition-colors hover:bg-accent"
               >
                 <Play className="h-4 w-4" />
                 {t("Trailer")}
               </button>
               <button
                 onClick={share}
-                className="flex min-w-0 items-center justify-center gap-2 rounded-full border border-border bg-surface px-5 py-3 text-sm font-semibold transition-colors hover:bg-accent sm:px-6"
+                className="flex items-center gap-2 rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold transition-colors hover:bg-accent"
               >
                 {copied ? (
                   <>
@@ -217,7 +223,7 @@ export function MovieDetail({
                     <button
                       onClick={() => setTrailer(null)}
                       aria-label="Close trailer"
-                    className="absolute right-2 top-2 z-30 grid h-9 w-9 place-items-center rounded-full bg-background/80 ring-1 ring-border transition-colors hover:bg-surface"
+                      className="absolute right-2 top-2 z-30 grid h-8 w-8 place-items-center rounded-full bg-background/80 ring-1 ring-border transition-colors hover:bg-surface"
                     >
                       <X className="h-4 w-4" />
                     </button>
@@ -437,7 +443,7 @@ function SeasonRow({
                   <div
                     key={ep.id}
                     id={`s${season.season_number}e${ep.episode_number}`}
-                    className="grid grid-cols-[7rem_minmax(0,1fr)] gap-3 p-3 sm:grid-cols-[7rem_minmax(0,1fr)] sm:p-4"
+                    className="flex items-start gap-3 p-3 sm:p-4"
                   >
                     <div className="relative shrink-0">
                       <img
@@ -461,7 +467,7 @@ function SeasonRow({
                       <p className="mt-0.5 line-clamp-2 text-xs text-muted-foreground">
                         {ep.overview || "No description available."}
                       </p>
-                      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
+                      <div className="mt-1 flex items-center gap-3 text-[11px] text-muted-foreground">
                         {ep.air_date && <span>{ep.air_date}</span>}
                         {ep.runtime ? <span>{formatRuntime(ep.runtime)}</span> : null}
                         <a

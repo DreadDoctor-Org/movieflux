@@ -2,7 +2,6 @@ import { queryOptions } from "@tanstack/react-query";
 import { tmdbRequest } from "./tmdb.functions";
 import { cachedSearch } from "./search.functions";
 import { getOmdbRatings } from "./omdb.functions";
-import { makeSeoSlug, slugifyTitle } from "./seo-slug";
 
 export const IMG = "https://image.tmdb.org/t/p";
 export const poster = (p?: string | null, size = "w500") =>
@@ -24,7 +23,6 @@ export interface TmdbItem {
   first_air_date?: string;
   media_type?: "movie" | "tv" | "person";
   genre_ids?: number[];
-  seo_slug?: string;
 }
 
 export const GENRES: Record<number, string> = {
@@ -42,11 +40,19 @@ export const itemYear = (i: TmdbItem) =>
 export const itemType = (i: TmdbItem): "movie" | "tv" =>
   i.media_type === "tv" || (!i.title && !!i.name) ? "tv" : "movie";
 
-// Digit-free SEO slugs. A short letter-only suffix keeps duplicate titles from mixing.
-export const slugify = slugifyTitle;
+// Digit-free, title-only slugs for SEO, e.g. "house-of-the-dragon".
+// The id is resolved server-side via the slug_map (see slug.functions.ts).
+export const slugify = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "")
+    .slice(0, 80) || "title";
+// `name` is preferred; falls back to the id only when no title is available.
 export const makeSlug = (id: number | string, name?: string | null) =>
-  makeSeoSlug(id, name);
-export const itemSlug = (i: TmdbItem) => i.seo_slug || makeSlug(i.id, itemTitle(i));
+  name ? slugify(name) : String(id);
+export const itemSlug = (i: TmdbItem) => makeSlug(i.id, itemTitle(i));
 // Legacy helper: extract a trailing numeric id from old "title-1234" slugs.
 export const idFromSlug = (slug: string) => {
   const m = String(slug).match(/(\d+)$/);

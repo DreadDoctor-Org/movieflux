@@ -203,7 +203,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="sticky top-0 z-50 grid h-16 grid-cols-[auto_minmax(0,1fr)_auto_auto_auto] items-center gap-2 border-b border-border bg-background/85 px-3 backdrop-blur-md sm:gap-3 sm:px-6 md:flex">
+      <header className="sticky top-0 z-50 flex h-16 items-center gap-2 border-b border-border bg-background/85 px-3 backdrop-blur-md sm:gap-3 sm:px-6">
         {/* Mobile: open drawer */}
         <button
           className="grid place-items-center rounded-lg p-1.5 hover:bg-surface lg:hidden"
@@ -223,13 +223,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <Menu className="h-6 w-6" />
         </button>
 
-        <Link to="/" className="flex min-w-0 items-center gap-2">
+        <Link to="/" className="flex items-center gap-2">
           <img
             src={logo.url}
             alt="MovieFlux logo"
-            className="h-8 w-8 shrink-0 rounded-lg object-cover"
+            className="h-8 w-8 rounded-lg object-cover"
           />
-          <span className="truncate text-lg font-bold tracking-tight">
+          <span className="text-lg font-bold tracking-tight">
             Movie<span className="text-gradient">Flux</span>
           </span>
         </Link>
