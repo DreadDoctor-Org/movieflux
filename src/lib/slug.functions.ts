@@ -40,38 +40,72 @@ export const resolveSlug = createServerFn({ method: "GET" })
     slug: String(data?.slug ?? "").trim().toLowerCase(),
   }))
   .handler(async ({ data }): Promise<{ id: string }> => {
-    const { mediaType, slug } = data;
+    const { mediaType } = data;
+    let { slug } = data;
 
-    // Legacy slug with trailing id -> use it directly.
-    const legacy = slug.match(/-(\d+)$/) || slug.match(/^(\d+)$/);
-    if (legacy) return { id: legacy[1] };
+    // A pure-numeric slug is a legacy/direct id -> use it directly.
+    if (/^\d+$/.test(slug)) return { id: slug };
+
+    // A trailing 4-digit token in 1900-2099 is a release YEAR used to
+    // disambiguate same-titled movies (e.g. "the-batman-2022"), NOT an id.
+    let year = "";
+    const yearMatch = slug.match(/-((?:19|20)\d{2})$/);
+    if (yearMatch) {
+      year = yearMatch[1];
+      slug = slug.slice(0, yearMatch.index);
+    } else {
+      // Legacy slug with a trailing tmdb id (e.g. "the-batman-414906").
+      const legacy = slug.match(/-(\d{3,})$/);
+      if (legacy) return { id: legacy[1] };
+    }
 
     const { supabaseAdmin } = await import(
       "@/integrations/supabase/client.server"
     );
+
+    // Cache key includes the year so different years map to different ids.
+    const cacheSlug = year ? `${slug}-${year}` : slug;
 
     // 1) Cache hit
     const { data: hit } = await supabaseAdmin
       .from("slug_map")
       .select("tmdb_id")
       .eq("media_type", mediaType)
-      .eq("slug", slug)
+      .eq("slug", cacheSlug)
       .maybeSingle();
     if (hit?.tmdb_id) return { id: String(hit.tmdb_id) };
 
-    // 2) Search TMDB by the de-slugified title
+    // 2) Search TMDB by the de-slugified title, filtered by year when present.
     const query = slug.replace(/-/g, " ").trim();
     if (!query) throw new Error("Empty slug");
-    const results = (await tmdbFetch(`/search/${mediaType}`, {
+    const searchParams: Record<string, string> = {
       query,
       include_adult: "false",
-    })) as {
-      results?: { id: number; title?: string; name?: string; popularity?: number }[];
+    };
+    if (year) {
+      searchParams[mediaType === "tv" ? "first_air_date_year" : "primary_release_year"] =
+        year;
+    }
+    const results = (await tmdbFetch(`/search/${mediaType}`, searchParams)) as {
+      results?: {
+        id: number;
+        title?: string;
+        name?: string;
+        popularity?: number;
+        release_date?: string;
+        first_air_date?: string;
+      }[];
     };
     const list = results.results ?? [];
-    // Prefer an exact slug match; otherwise the most popular result.
+
+    const itemYear = (r: { release_date?: string; first_air_date?: string }) =>
+      (r.release_date || r.first_air_date || "").slice(0, 4);
+
+    // Prefer an exact slug + year match; otherwise the most popular result.
     const exact = list.find(
-      (r) => slugify(r.title || r.name || "") === slug,
+      (r) =>
+        slugify(r.title || r.name || "") === slug &&
+        (!year || itemYear(r) === year),
     );
     const best =
       exact ??
@@ -82,7 +116,7 @@ export const resolveSlug = createServerFn({ method: "GET" })
     await supabaseAdmin.from("slug_map").upsert(
       {
         media_type: mediaType,
-        slug,
+        slug: cacheSlug,
         tmdb_id: best.id,
         title: best.title || best.name || query,
       },
