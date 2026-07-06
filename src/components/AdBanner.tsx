@@ -48,7 +48,7 @@ export function AdBanner({
         scrolling="no"
         sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
         style={{ border: 0, width, height, maxWidth: "100%" }}
-        loading="lazy"
+        loading="eager"
       />
     </div>
   );
@@ -74,7 +74,7 @@ export function NativeBannerAd({ className }: { className?: string }) {
         scrolling="no"
         sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
         style={{ border: 0, width: "100%", minHeight: 250 }}
-        loading="lazy"
+        loading="eager"
       />
     </div>
   );
