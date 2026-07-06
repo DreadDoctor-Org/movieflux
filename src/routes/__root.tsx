@@ -119,6 +119,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.gstatic.com",
         crossOrigin: "anonymous",
       },
+      // Speed up first ad + trailer paint: resolve ad/CDN hosts early so
+      // impressions are counted before users bounce.
+      { rel: "preconnect", href: "https://elegantimpose.com", crossOrigin: "anonymous" },
+      { rel: "dns-prefetch", href: "https://elegantimpose.com" },
+      { rel: "preconnect", href: "https://imasdk.googleapis.com", crossOrigin: "anonymous" },
+      { rel: "dns-prefetch", href: "https://imasdk.googleapis.com" },
+      { rel: "preconnect", href: "https://windy-imagination.com", crossOrigin: "anonymous" },
+      { rel: "dns-prefetch", href: "https://windy-imagination.com" },
+      { rel: "preconnect", href: "https://image.tmdb.org" },
+      { rel: "dns-prefetch", href: "https://image.tmdb.org" },
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap",

@@ -111,13 +111,16 @@ export function PrerollTrailer({
         if (startedRef.current && adsManagerRef.current == null) {
           setPhase((p) => (p === "ad" ? "content" : p));
         }
-      }, 12000);
+      }, 7000);
     } catch {
       showContent();
     }
   };
 
   useEffect(() => {
+    // Warm up the IMA SDK immediately so the pre-roll can request ads with
+    // near-zero delay once playback starts.
+    loadImaSdk().catch(() => {});
     // Attempt an automatic (seamless) start. Autoplay policies may block it
     // on mobile — in that case we surface a tap-to-play overlay.
     const t = window.setTimeout(() => {

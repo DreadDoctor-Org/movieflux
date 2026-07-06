@@ -50,9 +50,20 @@ export const slugify = (s: string) =>
     .replace(/(^-|-$)/g, "")
     .slice(0, 80) || "title";
 // `name` is preferred; falls back to the id only when no title is available.
-export const makeSlug = (id: number | string, name?: string | null) =>
-  name ? slugify(name) : String(id);
-export const itemSlug = (i: TmdbItem) => makeSlug(i.id, itemTitle(i));
+// A trailing release year disambiguates distinct titles that share a name
+// (e.g. "the-batman-2022" vs "the-batman-1966") — this prevents slug
+// collisions where two different movies would otherwise map to one URL.
+export const makeSlug = (
+  id: number | string,
+  name?: string | null,
+  year?: string | number | null,
+) => {
+  if (!name) return String(id);
+  const base = slugify(name);
+  const y = year ? String(year).slice(0, 4) : "";
+  return /^(19|20)\d{2}$/.test(y) ? `${base}-${y}` : base;
+};
+export const itemSlug = (i: TmdbItem) => makeSlug(i.id, itemTitle(i), itemYear(i));
 // Legacy helper: extract a trailing numeric id from old "title-1234" slugs.
 export const idFromSlug = (slug: string) => {
   const m = String(slug).match(/(\d+)$/);
