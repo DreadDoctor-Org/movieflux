@@ -111,7 +111,7 @@ export function PrerollTrailer({
         if (startedRef.current && adsManagerRef.current == null) {
           setPhase((p) => (p === "ad" ? "content" : p));
         }
-      }, 12000);
+      }, 7000);
     } catch {
       showContent();
     }
