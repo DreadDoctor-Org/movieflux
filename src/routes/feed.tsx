@@ -82,7 +82,7 @@ function Feed() {
               <div className="flex items-start gap-4 p-3 sm:p-4">
                 <Link
                   to={i.type === "tv" ? "/tv/$id" : "/movie/$id"}
-                  params={{ id: makeSlug(i.id, i.title) }}
+                  params={{ id: makeSlug(i.id, i.title, i.year) }}
                   className="shrink-0"
                 >
                   <img
@@ -105,7 +105,7 @@ function Feed() {
                   </div>
                   <Link
                     to={i.type === "tv" ? "/tv/$id" : "/movie/$id"}
-                    params={{ id: makeSlug(i.id, i.title) }}
+                    params={{ id: makeSlug(i.id, i.title, i.year) }}
                   >
                     <h2 className="mt-1 truncate text-base font-bold hover:underline">
                       {i.title}
