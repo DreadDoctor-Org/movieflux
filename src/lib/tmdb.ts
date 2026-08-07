@@ -49,21 +49,18 @@ export const slugify = (s: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "")
     .slice(0, 80) || "title";
+// Words-only slugs for SEO: never expose a numeric id or year in the URL.
 // `name` is preferred; falls back to the id only when no title is available.
-// A trailing release year disambiguates distinct titles that share a name
-// (e.g. "the-batman-2022" vs "the-batman-1966") — this prevents slug
-// collisions where two different movies would otherwise map to one URL.
+// The `year` argument is accepted for call-site compatibility but ignored.
 export const makeSlug = (
   id: number | string,
   name?: string | null,
-  year?: string | number | null,
+  _year?: string | number | null,
 ) => {
   if (!name) return String(id);
-  const base = slugify(name);
-  const y = year ? String(year).slice(0, 4) : "";
-  return /^(19|20)\d{2}$/.test(y) ? `${base}-${y}` : base;
+  return slugify(name);
 };
-export const itemSlug = (i: TmdbItem) => makeSlug(i.id, itemTitle(i), itemYear(i));
+export const itemSlug = (i: TmdbItem) => makeSlug(i.id, itemTitle(i));
 // Legacy helper: extract a trailing numeric id from old "title-1234" slugs.
 export const idFromSlug = (slug: string) => {
   const m = String(slug).match(/(\d+)$/);

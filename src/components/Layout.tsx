@@ -29,6 +29,16 @@ import { useI18n, LANGUAGE_OPTIONS } from "@/lib/i18n";
 import logo from "@/assets/movieflux-logo.jpg.asset.json";
 import { AdBanner } from "@/components/AdBanner";
 import { SearchBox } from "@/components/SearchBox";
+import { CookieConsent } from "@/components/CookieConsent";
+
+const FOOTER_LINKS = [
+  { label: "About", to: "/about" },
+  { label: "Privacy Policy", to: "/privacy-policy" },
+  { label: "Cookie Policy", to: "/cookie-policy" },
+  { label: "Terms", to: "/terms" },
+  { label: "DMCA", to: "/dmca" },
+  { label: "Contact", to: "/contact" },
+] as const;
 
 const QR_SRC = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&data=${encodeURIComponent(
   DOWNLOAD_URL,
@@ -195,7 +205,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const { lang, setLang, t } = useI18n();
   const currentLangLabel =
     LANGUAGE_OPTIONS.find((l) => l.code === lang)?.label ?? "English";
@@ -374,6 +384,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </div>
 
       <Footer />
+      <CookieConsent />
     </div>
   );
 }
@@ -381,7 +392,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 function Footer() {
   const { t } = useI18n();
   return (
-    <footer className="mt-12 border-t border-border px-4 py-10 sm:px-6 lg:pl-64">
+    <footer className="mt-12 border-t border-border px-4 py-10 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <Link to="/" className="flex items-center gap-2">
@@ -395,10 +406,14 @@ function Footer() {
             </span>
           </Link>
           <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
-            {["About", "Privacy Policy", "Terms", "Contact", "DMCA"].map((l) => (
-              <a key={l} href="#" className="transition-colors hover:text-foreground">
-                {t(l)}
-              </a>
+            {FOOTER_LINKS.map((l) => (
+              <Link
+                key={l.to}
+                to={l.to}
+                className="transition-colors hover:text-foreground"
+              >
+                {t(l.label)}
+              </Link>
             ))}
           </nav>
         </div>
