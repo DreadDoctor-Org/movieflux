@@ -25,6 +25,12 @@ export const Route = createFileRoute("/sitemap.xml")({
           { loc: `${BASE_URL}/download`, changefreq: "monthly", priority: "0.6" },
           { loc: `${BASE_URL}/feed`, changefreq: "hourly", priority: "0.9" },
           { loc: `${BASE_URL}/watchlist`, changefreq: "monthly", priority: "0.4" },
+          { loc: `${BASE_URL}/about`, changefreq: "monthly", priority: "0.4" },
+          { loc: `${BASE_URL}/privacy-policy`, changefreq: "monthly", priority: "0.3" },
+          { loc: `${BASE_URL}/cookie-policy`, changefreq: "monthly", priority: "0.3" },
+          { loc: `${BASE_URL}/terms`, changefreq: "monthly", priority: "0.3" },
+          { loc: `${BASE_URL}/dmca`, changefreq: "monthly", priority: "0.3" },
+          { loc: `${BASE_URL}/contact`, changefreq: "monthly", priority: "0.4" },
         ];
 
         // Dynamic detail pages so every movie/TV title is crawlable.
