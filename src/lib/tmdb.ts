@@ -2,6 +2,7 @@ import { queryOptions } from "@tanstack/react-query";
 import { tmdbRequest } from "./tmdb.functions";
 import { cachedSearch } from "./search.functions";
 import { getOmdbRatings } from "./omdb.functions";
+import { resolvePersonSlug } from "./person.functions";
 
 export const IMG = "https://image.tmdb.org/t/p";
 export const poster = (p?: string | null, size = "w500") =>
@@ -131,4 +132,25 @@ export const omdbQuery = (imdbId?: string | null) =>
     queryFn: () => getOmdbRatings({ data: { imdbId: imdbId ?? "" } }),
     enabled: !!imdbId,
     staleTime: 1000 * 60 * 60,
+  });
+
+// ---- People (author/cast/crew) ----
+export const personSlug = (name?: string | null, id?: number | string) =>
+  name ? slugify(name) : String(id ?? "");
+
+export const personQuery = (id: string) =>
+  queryOptions({
+    queryKey: ["tmdb", "person", id],
+    queryFn: () =>
+      req(`/person/${id}`, {
+        append_to_response: "combined_credits,external_ids",
+      }),
+    staleTime: 1000 * 60 * 60,
+  });
+
+export const personIdQuery = (slug: string) =>
+  queryOptions({
+    queryKey: ["person-slug", slug],
+    queryFn: () => resolvePersonSlug({ data: { slug } }),
+    staleTime: Infinity,
   });
