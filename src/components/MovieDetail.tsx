@@ -270,7 +270,12 @@ export function MovieDetail({
                   character: string;
                   profile_path: string | null;
                 }) => (
-                  <div key={c.id} className="w-24 shrink-0 text-center">
+                  <Link
+                    key={c.id}
+                    to="/person/$slug"
+                    params={{ slug: personSlug(c.name, c.id) }}
+                    className="w-24 shrink-0 text-center transition-opacity hover:opacity-80"
+                  >
                     <img
                       src={
                         profile(c.profile_path) ??
@@ -289,9 +294,10 @@ export function MovieDetail({
                     <p className="truncate text-[11px] text-muted-foreground">
                       {c.character}
                     </p>
-                  </div>
+                  </Link>
                 ),
               )}
+
             </div>
           </div>
         ) : (
