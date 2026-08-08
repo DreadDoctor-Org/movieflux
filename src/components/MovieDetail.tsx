@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useSuspenseQuery, useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
@@ -23,6 +24,7 @@ import {
   poster,
   profile,
   formatRuntime,
+  personSlug,
   type TmdbItem,
 } from "@/lib/tmdb";
 import { WATCH_FALLBACK, MONETIZE_URL } from "@/lib/nav";

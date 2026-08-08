@@ -17,6 +17,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         const staticEntries: SitemapEntry[] = [
           { loc: `${BASE_URL}/`, changefreq: "daily", priority: "1.0" },
           { loc: `${BASE_URL}/movies`, changefreq: "daily", priority: "0.9" },
+          { loc: `${BASE_URL}/upcoming`, changefreq: "daily", priority: "0.9" },
           { loc: `${BASE_URL}/tv`, changefreq: "daily", priority: "0.9" },
           { loc: `${BASE_URL}/animation`, changefreq: "weekly", priority: "0.8" },
           { loc: `${BASE_URL}/most-watched`, changefreq: "weekly", priority: "0.8" },
