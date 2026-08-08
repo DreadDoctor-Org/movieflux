@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useSuspenseQuery, useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
@@ -23,6 +24,7 @@ import {
   poster,
   profile,
   formatRuntime,
+  personSlug,
   type TmdbItem,
 } from "@/lib/tmdb";
 import { WATCH_FALLBACK, MONETIZE_URL } from "@/lib/nav";
@@ -270,7 +272,12 @@ export function MovieDetail({
                   character: string;
                   profile_path: string | null;
                 }) => (
-                  <div key={c.id} className="w-24 shrink-0 text-center">
+                  <Link
+                    key={c.id}
+                    to="/person/$slug"
+                    params={{ slug: personSlug(c.name, c.id) }}
+                    className="w-24 shrink-0 text-center transition-opacity hover:opacity-80"
+                  >
                     <img
                       src={
                         profile(c.profile_path) ??
@@ -289,9 +296,10 @@ export function MovieDetail({
                     <p className="truncate text-[11px] text-muted-foreground">
                       {c.character}
                     </p>
-                  </div>
+                  </Link>
                 ),
               )}
+
             </div>
           </div>
         ) : (

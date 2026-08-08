@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WatchlistRouteImport } from './routes/watchlist'
+import { Route as UpcomingRouteImport } from './routes/upcoming'
 import { Route as TvRouteImport } from './routes/tv'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -31,11 +32,17 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as TvIndexRouteImport } from './routes/tv.index'
 import { Route as TvIdRouteImport } from './routes/tv.$id'
+import { Route as PersonSlugRouteImport } from './routes/person.$slug'
 import { Route as MovieIdRouteImport } from './routes/movie.$id'
 
 const WatchlistRoute = WatchlistRouteImport.update({
   id: '/watchlist',
   path: '/watchlist',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UpcomingRoute = UpcomingRouteImport.update({
+  id: '/upcoming',
+  path: '/upcoming',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TvRoute = TvRouteImport.update({
@@ -143,6 +150,11 @@ const TvIdRoute = TvIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => TvRoute,
 } as any)
+const PersonSlugRoute = PersonSlugRouteImport.update({
+  id: '/person/$slug',
+  path: '/person/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MovieIdRoute = MovieIdRouteImport.update({
   id: '/movie/$id',
   path: '/movie/$id',
@@ -169,8 +181,10 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/tv': typeof TvRouteWithChildren
+  '/upcoming': typeof UpcomingRoute
   '/watchlist': typeof WatchlistRoute
   '/movie/$id': typeof MovieIdRoute
+  '/person/$slug': typeof PersonSlugRoute
   '/tv/$id': typeof TvIdRoute
   '/tv/': typeof TvIndexRoute
 }
@@ -193,8 +207,10 @@ export interface FileRoutesByTo {
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/upcoming': typeof UpcomingRoute
   '/watchlist': typeof WatchlistRoute
   '/movie/$id': typeof MovieIdRoute
+  '/person/$slug': typeof PersonSlugRoute
   '/tv/$id': typeof TvIdRoute
   '/tv': typeof TvIndexRoute
 }
@@ -219,8 +235,10 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/tv': typeof TvRouteWithChildren
+  '/upcoming': typeof UpcomingRoute
   '/watchlist': typeof WatchlistRoute
   '/movie/$id': typeof MovieIdRoute
+  '/person/$slug': typeof PersonSlugRoute
   '/tv/$id': typeof TvIdRoute
   '/tv/': typeof TvIndexRoute
 }
@@ -246,8 +264,10 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/tv'
+    | '/upcoming'
     | '/watchlist'
     | '/movie/$id'
+    | '/person/$slug'
     | '/tv/$id'
     | '/tv/'
   fileRoutesByTo: FileRoutesByTo
@@ -270,8 +290,10 @@ export interface FileRouteTypes {
     | '/search'
     | '/sitemap.xml'
     | '/terms'
+    | '/upcoming'
     | '/watchlist'
     | '/movie/$id'
+    | '/person/$slug'
     | '/tv/$id'
     | '/tv'
   id:
@@ -295,8 +317,10 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/tv'
+    | '/upcoming'
     | '/watchlist'
     | '/movie/$id'
+    | '/person/$slug'
     | '/tv/$id'
     | '/tv/'
   fileRoutesById: FileRoutesById
@@ -321,8 +345,10 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   TvRoute: typeof TvRouteWithChildren
+  UpcomingRoute: typeof UpcomingRoute
   WatchlistRoute: typeof WatchlistRoute
   MovieIdRoute: typeof MovieIdRoute
+  PersonSlugRoute: typeof PersonSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -332,6 +358,13 @@ declare module '@tanstack/react-router' {
       path: '/watchlist'
       fullPath: '/watchlist'
       preLoaderRoute: typeof WatchlistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/upcoming': {
+      id: '/upcoming'
+      path: '/upcoming'
+      fullPath: '/upcoming'
+      preLoaderRoute: typeof UpcomingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tv': {
@@ -481,6 +514,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TvIdRouteImport
       parentRoute: typeof TvRoute
     }
+    '/person/$slug': {
+      id: '/person/$slug'
+      path: '/person/$slug'
+      fullPath: '/person/$slug'
+      preLoaderRoute: typeof PersonSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/movie/$id': {
       id: '/movie/$id'
       path: '/movie/$id'
@@ -523,8 +563,10 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   TvRoute: TvRouteWithChildren,
+  UpcomingRoute: UpcomingRoute,
   WatchlistRoute: WatchlistRoute,
   MovieIdRoute: MovieIdRoute,
+  PersonSlugRoute: PersonSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
