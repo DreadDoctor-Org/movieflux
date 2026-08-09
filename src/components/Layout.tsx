@@ -201,11 +201,28 @@ function NavItems({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
+function useHideOnScroll() {
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y > last + 8 && y > 96) setHidden(true);
+      else if (y < last - 8 || y < 96) setHidden(false);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return hidden;
+}
+
 export function Layout({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const headerHidden = useHideOnScroll();
   const { lang, setLang, t } = useI18n();
   const currentLangLabel =
     LANGUAGE_OPTIONS.find((l) => l.code === lang)?.label ?? "English";
@@ -213,7 +230,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="sticky top-0 z-50 flex h-16 items-center gap-2 border-b border-border bg-background/85 px-3 backdrop-blur-md sm:gap-3 sm:px-6">
+      <header
+        className={`sticky top-0 z-50 flex h-14 items-center gap-1.5 border-b border-border bg-background/85 px-2 backdrop-blur-md transition-transform duration-300 will-change-transform sm:h-16 sm:gap-3 sm:px-6 ${
+          headerHidden ? "-translate-y-full" : "translate-y-0"
+        }`}
+      >
         {/* Mobile: open drawer */}
         <button
           className="grid place-items-center rounded-lg p-1.5 hover:bg-surface lg:hidden"
