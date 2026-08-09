@@ -347,7 +347,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <div className="flex">
         {/* Desktop sidebar (collapsible for fullscreen mode) */}
         <aside
-          className={`sticky top-16 hidden h-[calc(100vh-4rem)] w-60 shrink-0 flex-col overflow-y-auto border-r border-border p-4 ${
+          className={`sticky top-14 hidden h-[calc(100vh-3.5rem)] w-60 shrink-0 flex-col overflow-y-auto border-r border-border p-4 sm:top-16 sm:h-[calc(100vh-4rem)] ${
             sidebarOpen ? "lg:flex" : "lg:hidden"
           }`}
         >
