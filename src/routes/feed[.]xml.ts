@@ -43,7 +43,12 @@ export const Route = createFileRoute("/feed.xml")({
             i.trailerUrl
               ? `    <media:player url="${esc(i.trailerUrl)}" />`
               : null,
-            i.date ? `    <pubDate>${new Date(i.date).toUTCString()}</pubDate>` : null,
+            (() => {
+              const d = i.date ? new Date(i.date) : null;
+              return d && !Number.isNaN(d.getTime())
+                ? `    <pubDate>${d.toUTCString()}</pubDate>`
+                : null;
+            })(),
             `  </item>`,
           ]
             .filter(Boolean)
