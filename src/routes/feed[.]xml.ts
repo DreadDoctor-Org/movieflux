@@ -45,7 +45,10 @@ export const Route = createFileRoute("/feed.xml")({
               : null,
             (() => {
               const d = i.date ? new Date(i.date) : null;
-              return d && !Number.isNaN(d.getTime())
+              const now = Date.now();
+              return d &&
+                !Number.isNaN(d.getTime()) &&
+                d.getTime() <= now
                 ? `    <pubDate>${d.toUTCString()}</pubDate>`
                 : null;
             })(),
