@@ -53,8 +53,10 @@ export function Hero({ items }: { items: TmdbItem[] }) {
           animate={{ x: 0, opacity: 1 }}
           exit={{ x: "-100%", opacity: 0.4 }}
           transition={{ duration: 0.9, ease: [0.4, 0, 0.2, 1] }}
-          src={backdrop(item.backdrop_path, "original") ?? ""}
+          src={backdrop(item.backdrop_path, "w1280") ?? ""}
           alt={itemTitle(item)}
+          fetchPriority="high"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover object-top"
         />
       </AnimatePresence>
