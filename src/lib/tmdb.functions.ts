@@ -54,5 +54,10 @@ export const tmdbRequest = createServerFn({ method: "GET" })
     return { path: data.path, params: data.params ?? {} };
   })
   .handler(async ({ data }) => {
-    return tmdbFetch(data.path, data.params);
+    const key = data.path + "?" + new URLSearchParams(data.params).toString();
+    const cached = readMemo(key);
+    if (cached !== undefined) return cached;
+    const fresh = await tmdbFetch(data.path, data.params);
+    writeMemo(key, fresh);
+    return fresh;
   });
