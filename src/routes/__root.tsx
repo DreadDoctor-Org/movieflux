@@ -103,7 +103,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "google-site-verification", content: "OrB_yO3HdSeSBSF00CRYRKeFWIBZ5v5Obp9B6P9n_aE" },
       { name: "msvalidate.01", content: "0EDCBD823A6BF6FC9A40E3C272425870" },
       { name: "monetag", content: "0a7233895380017df12d08f3c5801e6c" },
-      { name: "google-adsense-account", content: "ca-pub-6618412813589719" },
+      { name: "google-adsense-account", content: "ca-pub-4003129432428812" },
 
       {
         name: "2affe2259bae554c666c45fe8ff0c60dc51eb9c6",
