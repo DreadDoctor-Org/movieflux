@@ -89,7 +89,7 @@ function WatchlistCard({
   onRemove: () => void;
 }) {
   const type = entry.media_type;
-  const img = poster(entry.poster_path);
+  const img = poster(entry.poster_path, "w342");
   const rating = entry.vote_average ? entry.vote_average.toFixed(1) : null;
 
   return (
