@@ -42,6 +42,8 @@ function Rankings() {
             <img
               src={poster(item.poster_path, "w185") ?? ""}
               alt={itemTitle(item)}
+              loading="lazy"
+              decoding="async"
               className="h-20 w-14 shrink-0 rounded-lg object-cover"
             />
             <div className="min-w-0 flex-1">

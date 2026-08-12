@@ -28,6 +28,10 @@ async function tmdbFetch(path: string, params: Record<string, string> = {}) {
   return res.json();
 }
 
+// In-process slug -> id cache: avoids a database round-trip (and a duplicate
+// TMDB search) on every request for an already-seen title.
+const slugMemo = new Map<string, string>();
+
 /**
  * Resolve a digit-free, title-only slug (e.g. "house-of-the-dragon") to a TMDB
  * id. First checks the persistent slug_map; on a miss it searches TMDB by the
@@ -66,6 +70,10 @@ export const resolveSlug = createServerFn({ method: "GET" })
     // Cache key includes the year so different years map to different ids.
     const cacheSlug = year ? `${slug}-${year}` : slug;
 
+    const memoKey = `${mediaType}:${cacheSlug}`;
+    const memoHit = slugMemo.get(memoKey);
+    if (memoHit) return { id: memoHit };
+
     // 1) Cache hit
     const { data: hit } = await supabaseAdmin
       .from("slug_map")
@@ -73,7 +81,11 @@ export const resolveSlug = createServerFn({ method: "GET" })
       .eq("media_type", mediaType)
       .eq("slug", cacheSlug)
       .maybeSingle();
-    if (hit?.tmdb_id) return { id: String(hit.tmdb_id) };
+    if (hit?.tmdb_id) {
+      if (slugMemo.size > 2000) slugMemo.clear();
+      slugMemo.set(memoKey, String(hit.tmdb_id));
+      return { id: String(hit.tmdb_id) };
+    }
 
     // 2) Search TMDB by the de-slugified title, filtered by year when present.
     const query = slug.replace(/-/g, " ").trim();
@@ -112,8 +124,11 @@ export const resolveSlug = createServerFn({ method: "GET" })
       list.sort((a, b) => (b.popularity ?? 0) - (a.popularity ?? 0))[0];
     if (!best) throw new Error("Title not found");
 
-    // 3) Persist the mapping (best-effort)
-    await supabaseAdmin.from("slug_map").upsert(
+    if (slugMemo.size > 2000) slugMemo.clear();
+    slugMemo.set(memoKey, String(best.id));
+
+    // 3) Persist the mapping (best-effort, non-blocking so the page can render)
+    void supabaseAdmin.from("slug_map").upsert(
       {
         media_type: mediaType,
         slug: cacheSlug,

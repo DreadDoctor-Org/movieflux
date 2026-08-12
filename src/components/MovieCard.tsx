@@ -19,7 +19,8 @@ export function MovieCard({
   grid?: boolean;
 }) {
   const type = itemType(item);
-  const img = poster(item.poster_path);
+  // w342 is pixel-perfect for the card size and roughly half the bytes of w500.
+  const img = poster(item.poster_path, "w342");
   const genre = item.genre_ids?.[0] ? GENRES[item.genre_ids[0]] : undefined;
   const rating = item.vote_average ? item.vote_average.toFixed(1) : null;
 
@@ -43,6 +44,9 @@ export function MovieCard({
             src={img}
             alt={itemTitle(item)}
             loading="lazy"
+            decoding="async"
+            width={342}
+            height={513}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
           />
         ) : (

@@ -99,6 +99,8 @@ export function SearchBox({
                 <img
                   src={poster(item.poster_path, "w92") ?? ""}
                   alt={itemTitle(item)}
+                  loading="lazy"
+                  decoding="async"
                   className="h-12 w-8 shrink-0 rounded object-cover ring-1 ring-border"
                 />
                 <span className="min-w-0 flex-1">

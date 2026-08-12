@@ -97,7 +97,7 @@ export function MovieDetail({
           when one is available, otherwise shows the backdrop image */}
       <div className="relative h-[40vh] min-h-[260px] w-full overflow-hidden bg-surface sm:h-[52vh]">
         <img
-          src={backdrop(data.backdrop_path, "original") ?? ""}
+          src={backdrop(data.backdrop_path, "w1280") ?? ""}
           alt={title}
           className="h-full w-full object-cover object-top"
         />
@@ -121,7 +121,7 @@ export function MovieDetail({
           <motion.img
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            src={poster(data.poster_path, "w500") ?? ""}
+            src={poster(data.poster_path, "w342") ?? ""}
             alt={title}
             className="mx-auto w-40 shrink-0 rounded-xl object-cover shadow-2xl ring-1 ring-border sm:mx-0 sm:w-52"
           />

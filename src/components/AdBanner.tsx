@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 type AdFormat = "468x60" | "300x250" | "728x90" | "320x50";
 
@@ -8,6 +8,39 @@ const CONFIG: Record<AdFormat, { key: string; width: number; height: number }> =
   "728x90": { key: "c96904e9b9a38918230e093fd4c92157", width: 728, height: 90 },
   "320x50": { key: "229ae30fa10c09a5c0c3b6f2775a6b0b", width: 320, height: 50 },
 };
+
+/**
+ * Mounts its child only once the slot approaches the viewport. Keeps the
+ * reserved box identical (no layout shift, no UI change) while preventing
+ * a dozen third-party iframes from competing with the initial page load —
+ * impressions still fire because the frame loads before the slot is seen.
+ */
+function useNearViewport<T extends HTMLElement>(rootMargin = "600px") {
+  const ref = useRef<T>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || visible) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVisible(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [rootMargin, visible]);
+
+  return { ref, visible };
+}
 
 /**
  * Adsterra iframe ad rendered inside an isolated sandboxed <iframe srcdoc>.
@@ -22,6 +55,7 @@ export function AdBanner({
   className?: string;
 }) {
   const { key, width, height } = CONFIG[format];
+  const { ref, visible } = useNearViewport<HTMLDivElement>();
 
   const srcDoc = useMemo(
     () => `<!doctype html><html><head><meta charset="utf-8">
@@ -37,19 +71,24 @@ export function AdBanner({
 
   return (
     <div
+      ref={ref}
       className={`mx-auto flex w-full max-w-full items-center justify-center overflow-hidden ${className ?? ""}`}
       aria-hidden="true"
+      style={{ minHeight: height }}
     >
-      <iframe
-        title="Advertisement"
-        srcDoc={srcDoc}
-        width={width}
-        height={height}
-        scrolling="no"
-        sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-        style={{ border: 0, width, height, maxWidth: "100%" }}
-        loading="eager"
-      />
+      {visible ? (
+        <iframe
+          title="Advertisement"
+          srcDoc={srcDoc}
+          width={width}
+          height={height}
+          scrolling="no"
+          sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+          style={{ border: 0, width, height, maxWidth: "100%" }}
+        />
+      ) : (
+        <div style={{ width, height, maxWidth: "100%" }} />
+      )}
     </div>
   );
 }
@@ -59,6 +98,8 @@ export function AdBanner({
  * loader script and injected container stay sealed off from the app.
  */
 export function NativeBannerAd({ className }: { className?: string }) {
+  const { ref, visible } = useNearViewport<HTMLDivElement>();
+
   const srcDoc = `<!doctype html><html><head><meta charset="utf-8">
 <style>html,body{margin:0;padding:0;background:transparent;color:#fff;font-family:system-ui,sans-serif}</style>
 </head><body>
@@ -67,15 +108,16 @@ export function NativeBannerAd({ className }: { className?: string }) {
 </body></html>`;
 
   return (
-    <div className={`w-full ${className ?? ""}`} aria-hidden="true">
-      <iframe
-        title="Sponsored"
-        srcDoc={srcDoc}
-        scrolling="no"
-        sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-        style={{ border: 0, width: "100%", minHeight: 250 }}
-        loading="eager"
-      />
+    <div ref={ref} className={`w-full ${className ?? ""}`} aria-hidden="true" style={{ minHeight: 250 }}>
+      {visible && (
+        <iframe
+          title="Sponsored"
+          srcDoc={srcDoc}
+          scrolling="no"
+          sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+          style={{ border: 0, width: "100%", minHeight: 250 }}
+        />
+      )}
     </div>
   );
 }
