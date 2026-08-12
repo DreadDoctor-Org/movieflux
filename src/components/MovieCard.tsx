@@ -44,6 +44,9 @@ export function MovieCard({
             src={img}
             alt={itemTitle(item)}
             loading="lazy"
+            decoding="async"
+            width={342}
+            height={513}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
           />
         ) : (
