@@ -15,7 +15,7 @@ export const Route = createFileRoute("/feed.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const items = await buildFeed(28);
+        const items = (await buildFeed(20)).slice(0, 20);
 
         const rssItems = items.map((i) => {
           const desc = esc(i.overview.slice(0, 400));
