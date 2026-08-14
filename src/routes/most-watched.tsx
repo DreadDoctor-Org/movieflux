@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { GridPage } from "@/components/GridPage";
 import { listQuery } from "@/lib/tmdb";
 
-const params = { sort_by: "popularity.desc", "vote_count.gte": "500" };
-const q = () => listQuery("page-most-watched", "/discover/movie", params);
+const discoverParams = { sort_by: "popularity.desc", "vote_count.gte": "500" };
+const q = () => listQuery("page-most-watched", "/discover/movie", discoverParams);
 
 export const Route = createFileRoute("/most-watched")({
   head: () => ({ meta: [{ title: "Most Watched — MovieFlux" }] }),
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/most-watched")({
       title="Most Watched"
       cacheKey="page-most-watched"
       path="/discover/movie"
-      params={params}
+      params={discoverParams}
     />
   ),
   errorComponent: ({ error }) => (
