@@ -20,6 +20,7 @@ import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as MoviesRouteImport } from './routes/movies'
 import { Route as MostWatchedRouteImport } from './routes/most-watched'
+import { Route as McpRouteImport } from './routes/mcp'
 import { Route as FeedDotxmlRouteImport } from './routes/feed[.]xml'
 import { Route as FeedRouteImport } from './routes/feed'
 import { Route as DownloadRouteImport } from './routes/download'
@@ -34,6 +35,10 @@ import { Route as TvIndexRouteImport } from './routes/tv.index'
 import { Route as TvIdRouteImport } from './routes/tv.$id'
 import { Route as PersonSlugRouteImport } from './routes/person.$slug'
 import { Route as MovieIdRouteImport } from './routes/movie.$id'
+import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
+import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
+import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 
 const WatchlistRoute = WatchlistRouteImport.update({
   id: '/watchlist',
@@ -88,6 +93,11 @@ const MoviesRoute = MoviesRouteImport.update({
 const MostWatchedRoute = MostWatchedRouteImport.update({
   id: '/most-watched',
   path: '/most-watched',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FeedDotxmlRoute = FeedDotxmlRouteImport.update({
@@ -160,6 +170,29 @@ const MovieIdRoute = MovieIdRouteImport.update({
   path: '/movie/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Char91DotwellKnownChar93OauthProtectedResourceRoute =
+  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
+    id: '/.well-known/oauth-protected-resource',
+    path: '/.well-known/oauth-protected-resource',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char91DotmcpChar93ListToolsRoute =
+  Char91DotmcpChar93ListToolsRouteImport.update({
+    id: '/.mcp/list-tools',
+    path: '/.mcp/list-tools',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char91DotmcpChar93InvokeToolToolRoute =
+  Char91DotmcpChar93InvokeToolToolRouteImport.update({
+    id: '/.mcp/invoke-tool/$tool',
+    path: '/.mcp/invoke-tool/$tool',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
+  id: '/.lovable/oauth/consent',
+  path: '/.lovable/oauth/consent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -172,6 +205,7 @@ export interface FileRoutesByFullPath {
   '/download': typeof DownloadRoute
   '/feed': typeof FeedRoute
   '/feed.xml': typeof FeedDotxmlRoute
+  '/mcp': typeof McpRoute
   '/most-watched': typeof MostWatchedRoute
   '/movies': typeof MoviesRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
@@ -183,10 +217,14 @@ export interface FileRoutesByFullPath {
   '/tv': typeof TvRouteWithChildren
   '/upcoming': typeof UpcomingRoute
   '/watchlist': typeof WatchlistRoute
+  '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/movie/$id': typeof MovieIdRoute
   '/person/$slug': typeof PersonSlugRoute
   '/tv/$id': typeof TvIdRoute
   '/tv/': typeof TvIndexRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -199,6 +237,7 @@ export interface FileRoutesByTo {
   '/download': typeof DownloadRoute
   '/feed': typeof FeedRoute
   '/feed.xml': typeof FeedDotxmlRoute
+  '/mcp': typeof McpRoute
   '/most-watched': typeof MostWatchedRoute
   '/movies': typeof MoviesRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
@@ -209,10 +248,14 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/upcoming': typeof UpcomingRoute
   '/watchlist': typeof WatchlistRoute
+  '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/movie/$id': typeof MovieIdRoute
   '/person/$slug': typeof PersonSlugRoute
   '/tv/$id': typeof TvIdRoute
   '/tv': typeof TvIndexRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -226,6 +269,7 @@ export interface FileRoutesById {
   '/download': typeof DownloadRoute
   '/feed': typeof FeedRoute
   '/feed.xml': typeof FeedDotxmlRoute
+  '/mcp': typeof McpRoute
   '/most-watched': typeof MostWatchedRoute
   '/movies': typeof MoviesRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
@@ -237,10 +281,14 @@ export interface FileRoutesById {
   '/tv': typeof TvRouteWithChildren
   '/upcoming': typeof UpcomingRoute
   '/watchlist': typeof WatchlistRoute
+  '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/movie/$id': typeof MovieIdRoute
   '/person/$slug': typeof PersonSlugRoute
   '/tv/$id': typeof TvIdRoute
   '/tv/': typeof TvIndexRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -255,6 +303,7 @@ export interface FileRouteTypes {
     | '/download'
     | '/feed'
     | '/feed.xml'
+    | '/mcp'
     | '/most-watched'
     | '/movies'
     | '/privacy-policy'
@@ -266,10 +315,14 @@ export interface FileRouteTypes {
     | '/tv'
     | '/upcoming'
     | '/watchlist'
+    | '/.mcp/list-tools'
+    | '/.well-known/oauth-protected-resource'
     | '/movie/$id'
     | '/person/$slug'
     | '/tv/$id'
     | '/tv/'
+    | '/.lovable/oauth/consent'
+    | '/.mcp/invoke-tool/$tool'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -282,6 +335,7 @@ export interface FileRouteTypes {
     | '/download'
     | '/feed'
     | '/feed.xml'
+    | '/mcp'
     | '/most-watched'
     | '/movies'
     | '/privacy-policy'
@@ -292,10 +346,14 @@ export interface FileRouteTypes {
     | '/terms'
     | '/upcoming'
     | '/watchlist'
+    | '/.mcp/list-tools'
+    | '/.well-known/oauth-protected-resource'
     | '/movie/$id'
     | '/person/$slug'
     | '/tv/$id'
     | '/tv'
+    | '/.lovable/oauth/consent'
+    | '/.mcp/invoke-tool/$tool'
   id:
     | '__root__'
     | '/'
@@ -308,6 +366,7 @@ export interface FileRouteTypes {
     | '/download'
     | '/feed'
     | '/feed.xml'
+    | '/mcp'
     | '/most-watched'
     | '/movies'
     | '/privacy-policy'
@@ -319,10 +378,14 @@ export interface FileRouteTypes {
     | '/tv'
     | '/upcoming'
     | '/watchlist'
+    | '/.mcp/list-tools'
+    | '/.well-known/oauth-protected-resource'
     | '/movie/$id'
     | '/person/$slug'
     | '/tv/$id'
     | '/tv/'
+    | '/.lovable/oauth/consent'
+    | '/.mcp/invoke-tool/$tool'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -336,6 +399,7 @@ export interface RootRouteChildren {
   DownloadRoute: typeof DownloadRoute
   FeedRoute: typeof FeedRoute
   FeedDotxmlRoute: typeof FeedDotxmlRoute
+  McpRoute: typeof McpRoute
   MostWatchedRoute: typeof MostWatchedRoute
   MoviesRoute: typeof MoviesRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
@@ -347,8 +411,12 @@ export interface RootRouteChildren {
   TvRoute: typeof TvRouteWithChildren
   UpcomingRoute: typeof UpcomingRoute
   WatchlistRoute: typeof WatchlistRoute
+  Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
+  Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   MovieIdRoute: typeof MovieIdRoute
   PersonSlugRoute: typeof PersonSlugRoute
+  DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
+  Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -428,6 +496,13 @@ declare module '@tanstack/react-router' {
       path: '/most-watched'
       fullPath: '/most-watched'
       preLoaderRoute: typeof MostWatchedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/feed.xml': {
@@ -528,6 +603,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MovieIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/.well-known/oauth-protected-resource': {
+      id: '/.well-known/oauth-protected-resource'
+      path: '/.well-known/oauth-protected-resource'
+      fullPath: '/.well-known/oauth-protected-resource'
+      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.mcp/list-tools': {
+      id: '/.mcp/list-tools'
+      path: '/.mcp/list-tools'
+      fullPath: '/.mcp/list-tools'
+      preLoaderRoute: typeof Char91DotmcpChar93ListToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.mcp/invoke-tool/$tool': {
+      id: '/.mcp/invoke-tool/$tool'
+      path: '/.mcp/invoke-tool/$tool'
+      fullPath: '/.mcp/invoke-tool/$tool'
+      preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.lovable/oauth/consent': {
+      id: '/.lovable/oauth/consent'
+      path: '/.lovable/oauth/consent'
+      fullPath: '/.lovable/oauth/consent'
+      preLoaderRoute: typeof DotlovableOauthConsentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -554,6 +657,7 @@ const rootRouteChildren: RootRouteChildren = {
   DownloadRoute: DownloadRoute,
   FeedRoute: FeedRoute,
   FeedDotxmlRoute: FeedDotxmlRoute,
+  McpRoute: McpRoute,
   MostWatchedRoute: MostWatchedRoute,
   MoviesRoute: MoviesRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
@@ -565,8 +669,13 @@ const rootRouteChildren: RootRouteChildren = {
   TvRoute: TvRouteWithChildren,
   UpcomingRoute: UpcomingRoute,
   WatchlistRoute: WatchlistRoute,
+  Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
+  Char91DotwellKnownChar93OauthProtectedResourceRoute:
+    Char91DotwellKnownChar93OauthProtectedResourceRoute,
   MovieIdRoute: MovieIdRoute,
   PersonSlugRoute: PersonSlugRoute,
+  DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
+  Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

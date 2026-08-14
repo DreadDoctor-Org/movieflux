@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "sdk_version": "0.26.2",
+  "path": "/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://fkdghrvxgueducoefumg.supabase.co/auth/v1",
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "movieflux",
+      "version": "0.1.0",
+      "title": "MovieFlux"
+    },
+    "tools": [
+      {
+        "name": "search_titles",
+        "title": "Search movies and series",
+        "description": "Search MovieFlux for movies and TV series by title. Returns titles with ratings, overviews and MovieFlux page URLs.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": true
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Title text to search for."
+            },
+            "limit": {
+              "description": "Max results (default 10).",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            }
+          },
+          "required": [
+            "query"
+          ]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "trending_titles",
+        "title": "Browse trending titles",
+        "description": "List what is trending on MovieFlux right now, optionally filtered to movies or TV series.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": true
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "media_type": {
+              "description": "Filter by kind of title (default all).",
+              "type": "string",
+              "enum": [
+                "all",
+                "movie",
+                "tv"
+              ]
+            },
+            "window": {
+              "description": "Trending window (default week).",
+              "type": "string",
+              "enum": [
+                "day",
+                "week"
+              ]
+            },
+            "limit": {
+              "description": "Max results (default 10).",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_title_details",
+        "title": "Get title details",
+        "description": "Get full MovieFlux details for one movie or TV series: runtime, genres, cast, trailer and the page URL.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": true
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "tmdb_id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Catalog id of the title."
+            },
+            "media_type": {
+              "type": "string",
+              "enum": [
+                "movie",
+                "tv"
+              ],
+              "description": "Whether the id is a movie or TV series."
+            }
+          },
+          "required": [
+            "tmdb_id",
+            "media_type"
+          ]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "rate_title",
+        "title": "Rate a title",
+        "description": "Save or update the signed-in MovieFlux user's 1-10 rating for a movie or TV series.",
+        "annotations": {
+          "readOnlyHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "tmdb_id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Catalog id of the title."
+            },
+            "media_type": {
+              "type": "string",
+              "enum": [
+                "movie",
+                "tv"
+              ],
+              "description": "Whether the id is a movie or TV series."
+            },
+            "rating": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10,
+              "description": "Rating from 1 to 10."
+            }
+          },
+          "required": [
+            "tmdb_id",
+            "media_type",
+            "rating"
+          ]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_my_ratings",
+        "title": "List my ratings",
+        "description": "List the signed-in MovieFlux user's saved title ratings, newest first.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "limit": {
+              "description": "Max rows (default 20).",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "post_comment",
+        "title": "Post a comment",
+        "description": "Post a comment as the signed-in MovieFlux user on a movie or TV series detail page.",
+        "annotations": {
+          "readOnlyHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "tmdb_id": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991,
+              "description": "Catalog id of the title."
+            },
+            "media_type": {
+              "type": "string",
+              "enum": [
+                "movie",
+                "tv"
+              ],
+              "description": "Whether the id is a movie or TV series."
+            },
+            "content": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000,
+              "description": "Comment text."
+            }
+          },
+          "required": [
+            "tmdb_id",
+            "media_type",
+            "content"
+          ]
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}

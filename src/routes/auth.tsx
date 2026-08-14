@@ -6,6 +6,14 @@ import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 
 export const Route = createFileRoute("/auth")({
+  validateSearch: (s: Record<string, unknown>): { next?: string } => {
+    const next =
+      typeof s.next === "string" && s.next.startsWith("/") && !s.next.startsWith("//")
+        ? s.next
+        : undefined;
+    return next ? { next } : {};
+  },
+
   head: () => ({
     meta: [
       { title: "Sign In — MovieFlux" },
@@ -26,6 +34,12 @@ const schema = z.object({
 
 function AuthPage() {
   const navigate = useNavigate();
+  const { next } = Route.useSearch();
+  const afterAuth = () => {
+    if (next) window.location.href = next;
+    else navigate({ to: "/" });
+  };
+
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -50,7 +64,7 @@ function AuthPage() {
           email: parsed.data.email,
           password: parsed.data.password,
           options: {
-            emailRedirectTo: window.location.origin,
+            emailRedirectTo: next ? window.location.origin + next : window.location.origin,
             data: { display_name: displayName.trim() || undefined },
           },
         });
@@ -63,7 +77,7 @@ function AuthPage() {
           password: parsed.data.password,
         });
         if (error) throw error;
-        navigate({ to: "/" });
+        afterAuth();
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");
@@ -75,14 +89,14 @@ function AuthPage() {
   const google = async () => {
     setError(null);
     const result = await lovable.auth.signInWithOAuth("google", {
-      redirect_uri: window.location.origin,
+      redirect_uri: next ? window.location.origin + next : window.location.origin,
     });
     if (result.error) {
       setError("Google sign-in failed. Please try again.");
       return;
     }
     if (result.redirected) return;
-    navigate({ to: "/" });
+    afterAuth();
   };
 
   return (
