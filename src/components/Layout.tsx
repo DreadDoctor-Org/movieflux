@@ -9,6 +9,8 @@ import {
   ChevronDown,
   Download,
   Home,
+  TrendingUp,
+  Calendar,
   Tv,
   Film,
   Sparkles,
@@ -18,6 +20,7 @@ import {
   QrCode,
   Bookmark,
   Rss,
+
   LogIn,
   LogOut,
   User as UserIcon,
