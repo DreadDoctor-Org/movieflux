@@ -167,6 +167,8 @@ function AccountButton() {
 
 const ICONS: Record<string, typeof Home> = {
   Home,
+  Trending: TrendingUp,
+  Upcoming: Calendar,
   "TV Series": Tv,
   Movies: Film,
   Animation: Sparkles,
@@ -175,6 +177,7 @@ const ICONS: Record<string, typeof Home> = {
   Feed: Rss,
   "My Watchlist": Bookmark,
 };
+
 
 function NavItems({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useI18n();
