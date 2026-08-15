@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as WatchlistRouteImport } from './routes/watchlist'
 import { Route as UpcomingRouteImport } from './routes/upcoming'
 import { Route as TvRouteImport } from './routes/tv'
+import { Route as TrendingRouteImport } from './routes/trending'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SearchRouteImport } from './routes/search'
@@ -53,6 +54,11 @@ const UpcomingRoute = UpcomingRouteImport.update({
 const TvRoute = TvRouteImport.update({
   id: '/tv',
   path: '/tv',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrendingRoute = TrendingRouteImport.update({
+  id: '/trending',
+  path: '/trending',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -214,6 +220,7 @@ export interface FileRoutesByFullPath {
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/trending': typeof TrendingRoute
   '/tv': typeof TvRouteWithChildren
   '/upcoming': typeof UpcomingRoute
   '/watchlist': typeof WatchlistRoute
@@ -246,6 +253,7 @@ export interface FileRoutesByTo {
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/trending': typeof TrendingRoute
   '/upcoming': typeof UpcomingRoute
   '/watchlist': typeof WatchlistRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -278,6 +286,7 @@ export interface FileRoutesById {
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/trending': typeof TrendingRoute
   '/tv': typeof TvRouteWithChildren
   '/upcoming': typeof UpcomingRoute
   '/watchlist': typeof WatchlistRoute
@@ -312,6 +321,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/sitemap.xml'
     | '/terms'
+    | '/trending'
     | '/tv'
     | '/upcoming'
     | '/watchlist'
@@ -344,6 +354,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/sitemap.xml'
     | '/terms'
+    | '/trending'
     | '/upcoming'
     | '/watchlist'
     | '/.mcp/list-tools'
@@ -375,6 +386,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/sitemap.xml'
     | '/terms'
+    | '/trending'
     | '/tv'
     | '/upcoming'
     | '/watchlist'
@@ -408,6 +420,7 @@ export interface RootRouteChildren {
   SearchRoute: typeof SearchRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  TrendingRoute: typeof TrendingRoute
   TvRoute: typeof TvRouteWithChildren
   UpcomingRoute: typeof UpcomingRoute
   WatchlistRoute: typeof WatchlistRoute
@@ -440,6 +453,13 @@ declare module '@tanstack/react-router' {
       path: '/tv'
       fullPath: '/tv'
       preLoaderRoute: typeof TvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trending': {
+      id: '/trending'
+      path: '/trending'
+      fullPath: '/trending'
+      preLoaderRoute: typeof TrendingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -666,6 +686,7 @@ const rootRouteChildren: RootRouteChildren = {
   SearchRoute: SearchRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  TrendingRoute: TrendingRoute,
   TvRoute: TvRouteWithChildren,
   UpcomingRoute: UpcomingRoute,
   WatchlistRoute: WatchlistRoute,

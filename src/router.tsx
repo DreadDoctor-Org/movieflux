@@ -22,7 +22,14 @@ export const getRouter = () => {
     routeTree,
     context: { queryClient },
     scrollRestoration: true,
-    defaultPreloadStaleTime: 0,
+    // Prefetch route data on hover/touch so category switches feel instant,
+    // and reuse the query cache instead of refetching on preload.
+    defaultPreload: "intent",
+    defaultPreloadDelay: 30,
+    defaultPreloadStaleTime: 1000 * 60 * 10,
+    // Keep the current page on screen briefly instead of flashing a loader.
+    defaultPendingMs: 700,
+    defaultPendingMinMs: 200,
   });
 
   return router;

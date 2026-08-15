@@ -7,10 +7,12 @@ export const DOWNLOAD_URL = MONETIZE_URL;
 
 export const NAV_LINKS = [
   { label: "Home", to: "/" },
+  { label: "Trending", to: "/trending" },
   { label: "TV Series", to: "/tv" },
   { label: "Movies", to: "/movies" },
   { label: "Upcoming", to: "/upcoming" },
   { label: "Animation", to: "/animation" },
+
 
   { label: "Most Watched", to: "/most-watched" },
   { label: "Rankings", to: "/rankings" },
