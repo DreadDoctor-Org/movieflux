@@ -36,6 +36,7 @@ import { Route as TvIndexRouteImport } from './routes/tv.index'
 import { Route as TvIdRouteImport } from './routes/tv.$id'
 import { Route as PersonSlugRouteImport } from './routes/person.$slug'
 import { Route as MovieIdRouteImport } from './routes/movie.$id'
+import { Route as GenreSlugRouteImport } from './routes/genre.$slug'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
@@ -176,6 +177,11 @@ const MovieIdRoute = MovieIdRouteImport.update({
   path: '/movie/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GenreSlugRoute = GenreSlugRouteImport.update({
+  id: '/genre/$slug',
+  path: '/genre/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Char91DotwellKnownChar93OauthProtectedResourceRoute =
   Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
     id: '/.well-known/oauth-protected-resource',
@@ -226,6 +232,7 @@ export interface FileRoutesByFullPath {
   '/watchlist': typeof WatchlistRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/genre/$slug': typeof GenreSlugRoute
   '/movie/$id': typeof MovieIdRoute
   '/person/$slug': typeof PersonSlugRoute
   '/tv/$id': typeof TvIdRoute
@@ -258,6 +265,7 @@ export interface FileRoutesByTo {
   '/watchlist': typeof WatchlistRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/genre/$slug': typeof GenreSlugRoute
   '/movie/$id': typeof MovieIdRoute
   '/person/$slug': typeof PersonSlugRoute
   '/tv/$id': typeof TvIdRoute
@@ -292,6 +300,7 @@ export interface FileRoutesById {
   '/watchlist': typeof WatchlistRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/genre/$slug': typeof GenreSlugRoute
   '/movie/$id': typeof MovieIdRoute
   '/person/$slug': typeof PersonSlugRoute
   '/tv/$id': typeof TvIdRoute
@@ -327,6 +336,7 @@ export interface FileRouteTypes {
     | '/watchlist'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
+    | '/genre/$slug'
     | '/movie/$id'
     | '/person/$slug'
     | '/tv/$id'
@@ -359,6 +369,7 @@ export interface FileRouteTypes {
     | '/watchlist'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
+    | '/genre/$slug'
     | '/movie/$id'
     | '/person/$slug'
     | '/tv/$id'
@@ -392,6 +403,7 @@ export interface FileRouteTypes {
     | '/watchlist'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
+    | '/genre/$slug'
     | '/movie/$id'
     | '/person/$slug'
     | '/tv/$id'
@@ -426,6 +438,7 @@ export interface RootRouteChildren {
   WatchlistRoute: typeof WatchlistRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  GenreSlugRoute: typeof GenreSlugRoute
   MovieIdRoute: typeof MovieIdRoute
   PersonSlugRoute: typeof PersonSlugRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
@@ -623,6 +636,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MovieIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/genre/$slug': {
+      id: '/genre/$slug'
+      path: '/genre/$slug'
+      fullPath: '/genre/$slug'
+      preLoaderRoute: typeof GenreSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/.well-known/oauth-protected-resource': {
       id: '/.well-known/oauth-protected-resource'
       path: '/.well-known/oauth-protected-resource'
@@ -693,6 +713,7 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
+  GenreSlugRoute: GenreSlugRoute,
   MovieIdRoute: MovieIdRoute,
   PersonSlugRoute: PersonSlugRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
