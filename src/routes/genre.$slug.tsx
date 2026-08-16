@@ -44,7 +44,9 @@ export const Route = createFileRoute("/genre/$slug")({
 });
 
 function GenrePage() {
-  const { genre } = Route.useLoaderData();
+  const { slug } = Route.useParams();
+  const genre = findGenre(slug)!;
+
   return (
     <div className="p-4 pb-10 sm:p-6">
       <h1 className="mb-4 text-2xl font-bold sm:text-3xl">
