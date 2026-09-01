@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -207,7 +207,7 @@ function CategoriesNav({ onNavigate }: { onNavigate?: () => void }) {
             transition={{ duration: 0.2 }}
             className="overflow-hidden"
           >
-            <div className="ml-4 mt-1 flex max-h-64 flex-col gap-0.5 overflow-y-auto border-l border-border pl-3">
+            <div className="ml-4 mt-1 grid max-h-64 grid-cols-2 gap-0.5 overflow-y-auto border-l border-border pl-3">
               {GENRE_CATEGORIES.map((g) => (
                 <Link
                   key={g.slug}
@@ -219,6 +219,68 @@ function CategoriesNav({ onNavigate }: { onNavigate?: () => void }) {
                   }}
                   inactiveProps={{ className: "text-muted-foreground" }}
                   className="rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-surface hover:text-foreground"
+                >
+                  {g.name}
+                </Link>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function useClickOutside(ref: React.RefObject<HTMLElement | null>, handler: () => void) {
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) handler();
+    };
+    document.addEventListener("mousedown", onClick);
+    return () => document.removeEventListener("mousedown", onClick);
+  }, [ref, handler]);
+}
+
+function HeaderCategoriesDropdown() {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useClickOutside(ref, () => setOpen(false));
+
+  return (
+    <div ref={ref} className="relative hidden md:block">
+      <button
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
+      >
+        <LayoutGrid className="h-4 w-4 shrink-0" />
+        <span>{t("Categories")}</span>
+        <ChevronDown
+          className={`h-3.5 w-3.5 shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: 8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.98 }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
+            className="absolute left-0 top-full z-50 mt-2 w-[28rem] max-w-[90vw] rounded-2xl border border-border bg-card p-4 shadow-2xl"
+          >
+            <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <LayoutGrid className="h-3.5 w-3.5" />
+              {t("Browse by genre")}
+            </div>
+            <div className="grid grid-cols-3 gap-1.5">
+              {GENRE_CATEGORIES.map((g) => (
+                <Link
+                  key={g.slug}
+                  to="/genre/$slug"
+                  params={{ slug: g.slug }}
+                  onClick={() => setOpen(false)}
+                  className="rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
                 >
                   {g.name}
                 </Link>
@@ -324,6 +386,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
             Movie<span className="text-gradient">Flux</span>
           </span>
         </Link>
+
+        <HeaderCategoriesDropdown />
 
         <SearchBox className="ml-2 hidden flex-1 md:block" />
 
