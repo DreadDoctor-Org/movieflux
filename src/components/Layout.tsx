@@ -20,6 +20,7 @@ import {
   QrCode,
   Bookmark,
   Rss,
+  LayoutGrid,
 
   LogIn,
   LogOut,
@@ -28,6 +29,8 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useUser } from "@/lib/use-user";
 import { NAV_LINKS, DOWNLOAD_URL } from "@/lib/nav";
+import { GENRE_CATEGORIES } from "@/lib/genres";
+
 import { useI18n, LANGUAGE_OPTIONS } from "@/lib/i18n";
 import logo from "@/assets/movieflux-logo.jpg.asset.json";
 import { AdBanner } from "@/components/AdBanner";
@@ -179,6 +182,55 @@ const ICONS: Record<string, typeof Home> = {
 };
 
 
+function CategoriesNav({ onNavigate }: { onNavigate?: () => void }) {
+  const { t } = useI18n();
+  const [open, setOpen] = useState(false);
+  return (
+    <div>
+      <button
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
+      >
+        <LayoutGrid className="h-5 w-5 shrink-0" />
+        <span className="flex-1 text-left">{t("Categories")}</span>
+        <ChevronDown
+          className={`h-4 w-4 shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden"
+          >
+            <div className="ml-4 mt-1 flex max-h-64 flex-col gap-0.5 overflow-y-auto border-l border-border pl-3">
+              {GENRE_CATEGORIES.map((g) => (
+                <Link
+                  key={g.slug}
+                  to="/genre/$slug"
+                  params={{ slug: g.slug }}
+                  onClick={onNavigate}
+                  activeProps={{
+                    className: "text-foreground font-semibold",
+                  }}
+                  inactiveProps={{ className: "text-muted-foreground" }}
+                  className="rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-surface hover:text-foreground"
+                >
+                  {g.name}
+                </Link>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 function NavItems({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useI18n();
   return (
@@ -203,9 +255,11 @@ function NavItems({ onNavigate }: { onNavigate?: () => void }) {
           </Link>
         );
       })}
+      <CategoriesNav onNavigate={onNavigate} />
     </nav>
   );
 }
+
 
 function useHideOnScroll() {
   const [hidden, setHidden] = useState(false);
