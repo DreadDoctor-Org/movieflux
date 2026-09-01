@@ -231,7 +231,7 @@ function CategoriesNav({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-function useClickOutside(ref: React.RefObject<HTMLElement>, handler: () => void) {
+function useClickOutside(ref: React.RefObject<HTMLElement | null>, handler: () => void) {
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) handler();
