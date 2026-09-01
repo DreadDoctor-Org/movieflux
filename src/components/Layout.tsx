@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -386,6 +386,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
             Movie<span className="text-gradient">Flux</span>
           </span>
         </Link>
+
+        <HeaderCategoriesDropdown />
 
         <SearchBox className="ml-2 hidden flex-1 md:block" />
 
