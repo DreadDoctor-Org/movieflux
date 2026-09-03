@@ -14,6 +14,69 @@ export type Database = {
   }
   public: {
     Tables: {
+      blog_posts: {
+        Row: {
+          author_id: string | null
+          content: string
+          cover_alt: string | null
+          cover_image: string | null
+          cover_title: string | null
+          created_at: string
+          excerpt: string | null
+          id: string
+          keywords: string[]
+          media_type: string | null
+          published_at: string | null
+          slug: string
+          source: string
+          status: string
+          tags: string[]
+          title: string
+          tmdb_id: number | null
+          updated_at: string
+        }
+        Insert: {
+          author_id?: string | null
+          content?: string
+          cover_alt?: string | null
+          cover_image?: string | null
+          cover_title?: string | null
+          created_at?: string
+          excerpt?: string | null
+          id?: string
+          keywords?: string[]
+          media_type?: string | null
+          published_at?: string | null
+          slug: string
+          source?: string
+          status?: string
+          tags?: string[]
+          title: string
+          tmdb_id?: number | null
+          updated_at?: string
+        }
+        Update: {
+          author_id?: string | null
+          content?: string
+          cover_alt?: string | null
+          cover_image?: string | null
+          cover_title?: string | null
+          created_at?: string
+          excerpt?: string | null
+          id?: string
+          keywords?: string[]
+          media_type?: string | null
+          published_at?: string | null
+          slug?: string
+          source?: string
+          status?: string
+          tags?: string[]
+          title?: string
+          tmdb_id?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       movie_comments: {
         Row: {
           content: string
