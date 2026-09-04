@@ -33,6 +33,7 @@ import { Route as AnimationRouteImport } from './routes/animation'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as TvIndexRouteImport } from './routes/tv.index'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as TvIdRouteImport } from './routes/tv.$id'
 import { Route as PersonSlugRouteImport } from './routes/person.$slug'
 import { Route as MovieIdRouteImport } from './routes/movie.$id'
@@ -162,6 +163,11 @@ const TvIndexRoute = TvIndexRouteImport.update({
   path: '/',
   getParentRoute: () => TvRoute,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TvIdRoute = TvIdRouteImport.update({
   id: '/$id',
   path: '/$id',
@@ -236,6 +242,7 @@ export interface FileRoutesByFullPath {
   '/movie/$id': typeof MovieIdRoute
   '/person/$slug': typeof PersonSlugRoute
   '/tv/$id': typeof TvIdRoute
+  '/blog/': typeof BlogIndexRoute
   '/tv/': typeof TvIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -269,6 +276,7 @@ export interface FileRoutesByTo {
   '/movie/$id': typeof MovieIdRoute
   '/person/$slug': typeof PersonSlugRoute
   '/tv/$id': typeof TvIdRoute
+  '/blog': typeof BlogIndexRoute
   '/tv': typeof TvIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -304,6 +312,7 @@ export interface FileRoutesById {
   '/movie/$id': typeof MovieIdRoute
   '/person/$slug': typeof PersonSlugRoute
   '/tv/$id': typeof TvIdRoute
+  '/blog/': typeof BlogIndexRoute
   '/tv/': typeof TvIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -340,6 +349,7 @@ export interface FileRouteTypes {
     | '/movie/$id'
     | '/person/$slug'
     | '/tv/$id'
+    | '/blog/'
     | '/tv/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
@@ -373,6 +383,7 @@ export interface FileRouteTypes {
     | '/movie/$id'
     | '/person/$slug'
     | '/tv/$id'
+    | '/blog'
     | '/tv'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
@@ -407,6 +418,7 @@ export interface FileRouteTypes {
     | '/movie/$id'
     | '/person/$slug'
     | '/tv/$id'
+    | '/blog/'
     | '/tv/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
@@ -441,6 +453,7 @@ export interface RootRouteChildren {
   GenreSlugRoute: typeof GenreSlugRoute
   MovieIdRoute: typeof MovieIdRoute
   PersonSlugRoute: typeof PersonSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
 }
@@ -615,6 +628,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TvIndexRouteImport
       parentRoute: typeof TvRoute
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tv/$id': {
       id: '/tv/$id'
       path: '/$id'
@@ -716,6 +736,7 @@ const rootRouteChildren: RootRouteChildren = {
   GenreSlugRoute: GenreSlugRoute,
   MovieIdRoute: MovieIdRoute,
   PersonSlugRoute: PersonSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
 }
