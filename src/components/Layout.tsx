@@ -20,7 +20,9 @@ import {
   QrCode,
   Bookmark,
   Rss,
+  Newspaper,
   LayoutGrid,
+
 
   LogIn,
   LogOut,
