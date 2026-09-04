@@ -16,8 +16,10 @@ export const NAV_LINKS = [
 
   { label: "Most Watched", to: "/most-watched" },
   { label: "Rankings", to: "/rankings" },
+  { label: "Blog", to: "/blog" },
   { label: "Feed", to: "/feed" },
   { label: "My Watchlist", to: "/watchlist" },
 ] as const;
+
 
 export const LANGUAGES = ["English", "العربية", "Français", "Español", "Deutsch"];

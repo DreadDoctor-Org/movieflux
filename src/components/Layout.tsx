@@ -20,7 +20,9 @@ import {
   QrCode,
   Bookmark,
   Rss,
+  Newspaper,
   LayoutGrid,
+
 
   LogIn,
   LogOut,
@@ -177,7 +179,9 @@ const ICONS: Record<string, typeof Home> = {
   Animation: Sparkles,
   "Most Watched": Flame,
   Rankings: Trophy,
+  Blog: Newspaper,
   Feed: Rss,
+
   "My Watchlist": Bookmark,
 };
 
