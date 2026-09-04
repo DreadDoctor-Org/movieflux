@@ -182,7 +182,9 @@ function RootComponent() {
         <Layout>
           <Outlet />
         </Layout>
+        <Toaster />
       </LanguageProvider>
     </QueryClientProvider>
+
   );
 }
