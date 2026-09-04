@@ -42,6 +42,7 @@ import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
 import { Route as BlogAdminIndexRouteImport } from './routes/blog.admin.index'
+import { Route as BlogAdminIdRouteImport } from './routes/blog.admin.$id'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 
@@ -212,6 +213,11 @@ const BlogAdminIndexRoute = BlogAdminIndexRouteImport.update({
   path: '/blog/admin/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogAdminIdRoute = BlogAdminIdRouteImport.update({
+  id: '/blog/admin/$id',
+  path: '/blog/admin/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Char91DotmcpChar93InvokeToolToolRoute =
   Char91DotmcpChar93InvokeToolToolRouteImport.update({
     id: '/.mcp/invoke-tool/$tool',
@@ -259,6 +265,7 @@ export interface FileRoutesByFullPath {
   '/tv/': typeof TvIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/blog/admin/$id': typeof BlogAdminIdRoute
   '/blog/admin/': typeof BlogAdminIndexRoute
 }
 export interface FileRoutesByTo {
@@ -295,6 +302,7 @@ export interface FileRoutesByTo {
   '/tv': typeof TvIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/blog/admin/$id': typeof BlogAdminIdRoute
   '/blog/admin': typeof BlogAdminIndexRoute
 }
 export interface FileRoutesById {
@@ -333,6 +341,7 @@ export interface FileRoutesById {
   '/tv/': typeof TvIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
+  '/blog/admin/$id': typeof BlogAdminIdRoute
   '/blog/admin/': typeof BlogAdminIndexRoute
 }
 export interface FileRouteTypes {
@@ -372,6 +381,7 @@ export interface FileRouteTypes {
     | '/tv/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
+    | '/blog/admin/$id'
     | '/blog/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -408,6 +418,7 @@ export interface FileRouteTypes {
     | '/tv'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
+    | '/blog/admin/$id'
     | '/blog/admin'
   id:
     | '__root__'
@@ -445,6 +456,7 @@ export interface FileRouteTypes {
     | '/tv/'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
+    | '/blog/admin/$id'
     | '/blog/admin/'
   fileRoutesById: FileRoutesById
 }
@@ -481,6 +493,7 @@ export interface RootRouteChildren {
   BlogIndexRoute: typeof BlogIndexRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
+  BlogAdminIdRoute: typeof BlogAdminIdRoute
   BlogAdminIndexRoute: typeof BlogAdminIndexRoute
 }
 
@@ -717,6 +730,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogAdminIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/admin/$id': {
+      id: '/blog/admin/$id'
+      path: '/blog/admin/$id'
+      fullPath: '/blog/admin/$id'
+      preLoaderRoute: typeof BlogAdminIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/.mcp/invoke-tool/$tool': {
       id: '/.mcp/invoke-tool/$tool'
       path: '/.mcp/invoke-tool/$tool'
@@ -780,6 +800,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogIndexRoute: BlogIndexRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
+  BlogAdminIdRoute: BlogAdminIdRoute,
   BlogAdminIndexRoute: BlogAdminIndexRoute,
 }
 export const routeTree = rootRouteImport
