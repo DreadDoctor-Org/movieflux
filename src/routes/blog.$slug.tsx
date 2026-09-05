@@ -2,6 +2,8 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { getPublishedPost } from "@/lib/blog.functions";
+import { AdBanner } from "@/components/AdBanner";
+
 
 const BASE = "https://movieflux.lovable.app";
 
@@ -72,34 +74,139 @@ function BlogPostPage() {
   const post = Route.useLoaderData();
 
   return (
-    <article className="mx-auto w-full max-w-3xl px-4 py-8">
+    <article className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6 sm:py-10">
       <Link to="/blog" className="text-sm text-cyan-accent hover:underline">
         ← All articles
       </Link>
 
-      <h1 className="mt-4 text-3xl font-bold leading-tight text-foreground sm:text-4xl">
-        {post.title}
-      </h1>
+      <header className="mt-4">
+        <h1 className="text-2xl font-bold leading-tight text-foreground sm:text-4xl">
+          {post.title}
+        </h1>
 
-      {post.published_at && (
-        <time dateTime={post.published_at} className="mt-2 block text-xs text-muted-foreground">
-          {new Date(post.published_at).toLocaleDateString()}
-        </time>
-      )}
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted-foreground">
+          {post.published_at && (
+            <time dateTime={post.published_at}>
+              {new Date(post.published_at).toLocaleDateString(undefined, {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })}
+            </time>
+          )}
+          {post.tags.slice(0, 3).map((t) => (
+            <span key={t} className="rounded-full bg-secondary px-2.5 py-0.5">
+              {t}
+            </span>
+          ))}
+        </div>
+
+        {post.excerpt && (
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            {post.excerpt}
+          </p>
+        )}
+      </header>
 
       {post.cover_image && (
-        <img
-          src={post.cover_image}
-          alt={post.cover_alt ?? post.title}
-          title={post.cover_title ?? post.title}
-          className="mt-6 w-full rounded-2xl object-cover"
-          loading="eager"
-          decoding="async"
-        />
+        <figure className="mt-6">
+          <img
+            src={post.cover_image}
+            alt={post.cover_alt ?? post.title}
+            title={post.cover_title ?? post.title}
+            className="aspect-video w-full rounded-2xl border border-border object-cover"
+            loading="eager"
+            decoding="async"
+          />
+        </figure>
       )}
 
-      <div className="prose prose-invert mt-8 max-w-none prose-headings:text-foreground prose-p:text-muted-foreground prose-a:text-cyan-accent prose-strong:text-foreground prose-td:text-muted-foreground prose-th:text-foreground">
-        <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
+      <div className="mt-8 space-y-5 text-[15px] leading-7 text-muted-foreground sm:text-base sm:leading-8">
+        <ReactMarkdown
+          remarkPlugins={[remarkGfm]}
+          components={{
+            h1: ({ children }) => (
+              <h2 className="mt-10 text-xl font-bold text-foreground sm:text-2xl">{children}</h2>
+            ),
+            h2: ({ children }) => (
+              <h2 className="mt-10 text-xl font-bold text-foreground sm:text-2xl">{children}</h2>
+            ),
+            h3: ({ children }) => (
+              <h3 className="mt-8 text-lg font-semibold text-foreground sm:text-xl">{children}</h3>
+            ),
+            p: ({ children }) => <p className="my-4">{children}</p>,
+            a: ({ href, children }) => (
+              <a
+                href={href}
+                className="font-medium text-cyan-accent underline decoration-cyan-accent/40 underline-offset-4 hover:decoration-cyan-accent"
+              >
+                {children}
+              </a>
+            ),
+            strong: ({ children }) => (
+              <strong className="font-semibold text-foreground">{children}</strong>
+            ),
+            ul: ({ children }) => (
+              <ul className="my-4 list-disc space-y-2 pl-5 marker:text-cyan-accent">{children}</ul>
+            ),
+            ol: ({ children }) => <ol className="my-4 list-decimal space-y-2 pl-5">{children}</ol>,
+            blockquote: ({ children }) => (
+              <blockquote className="my-5 border-l-2 border-cyan-accent/60 bg-surface/60 px-4 py-2 italic">
+                {children}
+              </blockquote>
+            ),
+            hr: () => <hr className="my-8 border-border" />,
+            img: ({ src, alt, title }) => (
+              <figure className="my-7">
+                <img
+                  src={typeof src === "string" ? src : undefined}
+                  alt={alt ?? post.title}
+                  title={title ?? alt ?? post.title}
+                  className="w-full rounded-xl border border-border object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+                {alt && (
+                  <figcaption className="mt-2 text-center text-xs text-muted-foreground">
+                    {alt}
+                  </figcaption>
+                )}
+              </figure>
+            ),
+            table: ({ children }) => (
+              <div className="my-6 -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+                <table className="w-full min-w-[320px] border-collapse overflow-hidden rounded-xl border border-border text-left text-sm">
+                  {children}
+                </table>
+              </div>
+            ),
+            thead: ({ children }) => <thead className="bg-secondary/80">{children}</thead>,
+            tbody: ({ children }) => <tbody>{children}</tbody>,
+            tr: ({ children }) => <tr className="border-b border-border last:border-0">{children}</tr>,
+            th: ({ children }) => (
+              <th className="px-3 py-2.5 font-semibold text-foreground sm:px-4">{children}</th>
+            ),
+            td: ({ children }) => (
+              <td className="px-3 py-2.5 align-top sm:px-4">{children}</td>
+            ),
+            code: ({ children }) => (
+              <code className="rounded bg-secondary px-1.5 py-0.5 text-[0.85em] text-foreground">
+                {children}
+              </code>
+            ),
+          }}
+        >
+          {post.content}
+        </ReactMarkdown>
+      </div>
+
+      {/* One ad per article, placed after the content so reading is never interrupted. */}
+      <div className="mt-10 border-t border-border pt-6">
+        <span className="mb-2 block text-center text-[10px] uppercase tracking-widest text-muted-foreground">
+          Advertisement
+        </span>
+        <AdBanner format="300x250" className="sm:hidden" />
+        <AdBanner format="728x90" className="hidden sm:flex" />
       </div>
 
       {post.tags.length > 0 && (
@@ -114,6 +221,28 @@ function BlogPostPage() {
           ))}
         </div>
       )}
+
+      <div className="mt-10 rounded-2xl border border-border bg-surface/60 p-5">
+        <h2 className="text-lg font-semibold text-foreground">Keep browsing MovieFlux</h2>
+        <div className="mt-3 flex flex-wrap gap-2 text-sm">
+          <Link to="/trending" className="rounded-full bg-secondary px-3 py-1.5 hover:bg-accent">
+            Trending
+          </Link>
+          <Link to="/upcoming" className="rounded-full bg-secondary px-3 py-1.5 hover:bg-accent">
+            Upcoming
+          </Link>
+          <Link to="/movies" className="rounded-full bg-secondary px-3 py-1.5 hover:bg-accent">
+            Movies
+          </Link>
+          <Link to="/tv" className="rounded-full bg-secondary px-3 py-1.5 hover:bg-accent">
+            TV series
+          </Link>
+          <Link to="/blog" className="rounded-full bg-secondary px-3 py-1.5 hover:bg-accent">
+            More articles
+          </Link>
+        </div>
+      </div>
     </article>
   );
 }
+
