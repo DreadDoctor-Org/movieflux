@@ -133,6 +133,9 @@ Disallow: /
 
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /blog/admin
+Disallow: /profile
 Crawl-delay: 10
 
 Sitemap: https://movieflux.lovable.app/sitemap.xml
