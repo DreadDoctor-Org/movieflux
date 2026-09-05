@@ -78,8 +78,8 @@ function BlogAdmin() {
     return (
       <div className="p-10">
         <p className="text-muted-foreground">Sign in with the admin account to manage the blog.</p>
-        <Link to="/auth" className="mt-3 inline-block text-cyan-accent underline">
-          Go to sign in
+        <Link to="/admin/login" className="mt-3 inline-block text-cyan-accent underline">
+          Go to admin sign in
         </Link>
       </div>
     );
