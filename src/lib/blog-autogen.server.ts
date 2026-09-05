@@ -129,64 +129,61 @@ function article(i: Raw, bucket: "trending" | "upcoming" | "viral"): AutoDraft |
     ...genres.map((g) => `best ${g.toLowerCase()} ${kindWord}s ${year || "2026"}`),
   ].slice(0, 16);
 
-  const body = [
-    `## ${name}${year ? ` (${year})` : ""} at a glance`,
-    "",
-    `| Detail | Info |`,
-    `| --- | --- |`,
-    `| Type | ${type === "tv" ? "TV series" : "Movie"} |`,
+  const factRows = [
+    `| Title | **${name}**${year ? ` (${year})` : ""} |`,
+    `| Format | ${type === "tv" ? "TV series" : "Movie"} |`,
     `| Genres | ${genreText} |`,
     year ? `| ${type === "tv" ? "First aired" : "Release date"} | ${i.release_date || i.first_air_date} |` : "",
-    rating ? `| Audience rating | ${rating}/10 (${i.vote_count ?? 0} votes) |` : "",
-    "",
-    cover
-      ? `![${alt}](${cover} "${titleAttr}")`
-      : "",
-    "",
+    rating ? `| Audience rating | ${rating}/10 from ${i.vote_count ?? 0} votes |` : "",
+    `| Where to watch | [MovieFlux](${detailPath}) |`,
+  ].filter(Boolean);
+
+  const factTable = [`| Detail | Information |`, `| :--- | :--- |`, ...factRows].join("\n");
+
+  const faqTable = [
+    `| Question | Answer |`,
+    `| :--- | :--- |`,
+    `| Is ${name} available to stream? | Yes — open the [${name} page](${detailPath}) on MovieFlux. |`,
+    `| Does ${name} have a trailer? | The official trailer plays directly on the title page. |`,
+    rating
+      ? `| Is ${name} worth watching? | With ${rating}/10 from ${i.vote_count ?? 0} viewers, it is one of the stronger ${genreText.toLowerCase()} picks right now. |`
+      : `| Is ${name} worth watching? | It is one of the most popular ${kindWord}s on MovieFlux today. |`,
+    `| Is it free to watch? | Streaming on MovieFlux is free — no subscription needed. |`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  const blocks = [
+    `## ${name}${year ? ` (${year})` : ""} at a glance`,
+    factTable,
+    cover ? `![${alt}](${cover} "${titleAttr}")` : "",
     `### What ${name} is about`,
-    "",
     overview ||
       `${name} is one of the most searched ${kindWord}s on MovieFlux right now, and this guide collects the release details, cast information and streaming links in one place.`,
-    "",
     bucket === "upcoming"
       ? `### ${name} release date and what to expect`
       : `### Why people are searching for ${name}`,
-    "",
     bucket === "upcoming"
       ? `Fans searching for the ${name} release date can expect it${year ? ` in ${year}` : " soon"}. Until then, the official trailer, first-look images and cast list are the best preview of what the ${genreText.toLowerCase()} ${kindWord} will deliver.`
       : `${name} is trending because it combines ${genreText.toLowerCase()} storytelling with word-of-mouth momentum${rating ? ` and a strong ${rating}/10 audience score` : ""}. Search interest usually spikes around new episodes, trailers and streaming announcements — which is exactly what is happening now.`,
-    "",
     `### Where to watch ${name} online`,
-    "",
     `You can open the full ${name} page on MovieFlux for the trailer, cast list${type === "tv" ? ", seasons and episode guide" : ", runtime and ratings"}, then start watching straight away.`,
-    "",
     `➡️ [Watch ${name} on MovieFlux](${detailPath})`,
-    "",
-    posterImg
-      ? `![${name} official poster artwork](${posterImg} "${name} poster — MovieFlux")`
-      : "",
-    "",
+    posterImg ? `![${name} official poster artwork](${posterImg} "${name} poster — MovieFlux")` : "",
     `### Similar ${genres[0] ? genres[0].toLowerCase() : kindWord} picks`,
-    "",
     `If you enjoy ${name}, browse more handpicked titles on MovieFlux:`,
-    "",
-    `- [Trending this week](/trending)`,
-    `- [Upcoming releases](/upcoming)`,
-    type === "tv" ? `- [All TV series](/tv)` : `- [All movies](/movies)`,
-    `- [Most watched](/most-watched)`,
-    "",
-    `### FAQ`,
-    "",
-    `**Is ${name} available to stream?** Yes — open the [${name} page](${detailPath}) on MovieFlux to watch online.`,
-    "",
-    `**Does ${name} have a trailer?** The official trailer plays directly on the title page.`,
-    "",
-    rating
-      ? `**Is ${name} worth watching?** With a ${rating}/10 audience rating from ${i.vote_count ?? 0} viewers, it is one of the better ${genreText.toLowerCase()} picks available right now.`
-      : `**Is ${name} worth watching?** It is currently one of the most popular ${kindWord}s on MovieFlux, so it is worth adding to your watchlist.`,
-  ]
-    .filter((l) => l !== "")
-    .join("\n");
+    [
+      `- [Trending this week](/trending)`,
+      `- [Upcoming releases](/upcoming)`,
+      type === "tv" ? `- [All TV series](/tv)` : `- [All movies](/movies)`,
+      `- [Most watched](/most-watched)`,
+    ].join("\n"),
+    `### ${name} FAQ`,
+    faqTable,
+  ].filter((b) => b !== "");
+
+  const body = blocks.join("\n\n");
+
 
   return {
     slug,
