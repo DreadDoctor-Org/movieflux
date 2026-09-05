@@ -2,6 +2,8 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { getPublishedPost } from "@/lib/blog.functions";
+import { AdBanner } from "@/components/AdBanner";
+
 
 const BASE = "https://movieflux.lovable.app";
 
