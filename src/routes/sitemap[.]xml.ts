@@ -67,6 +67,21 @@ export const Route = createFileRoute("/sitemap.xml")({
           dynamicEntries = [];
         }
 
+        // Published blog articles.
+        try {
+          const slugs = await publishedBlogSlugs();
+          dynamicEntries.push(
+            ...slugs.map((s) => ({
+              loc: `${BASE_URL}/blog/${s}`,
+              changefreq: "weekly" as const,
+              priority: "0.7",
+            })),
+          );
+        } catch {
+          /* ignore */
+        }
+
+
 
         const entries = [...staticEntries, ...dynamicEntries];
 
