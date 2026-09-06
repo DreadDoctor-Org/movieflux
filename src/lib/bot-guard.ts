@@ -4,19 +4,24 @@
  * single scraper cannot drain upstream movie API quota.
  */
 
-// Verified search / social crawlers — always allowed, never rate limited.
+// Verified search / social / ad crawlers — always allowed, never rate limited.
 const GOOD_BOTS =
-  /(googlebot|google-inspectiontool|adsbot-google|mediapartners-google|storebot-google|bingbot|bingpreview|adidxbot|slurp|duckduckbot|yandex(bot|images)|baiduspider|applebot|facebookexternalhit|facebookcatalog|twitterbot|linkedinbot|whatsapp|telegrambot|pinterest(bot)?|redditbot|discordbot|slackbot|embedly|skypeuripreview|googleother|google-site-verification|ahrefssiteaudit-verified)/i;
+  /(googlebot|google-inspectiontool|adsbot-google|mediapartners-google|google-adsense|google-adwords|googleweblight|google-safety|storebot-google|googleother|bingbot|bingpreview|adidxbot|msnbot|slurp|duckduckbot|yandex(bot|images)|baiduspider|applebot|seznambot|naver|facebookexternalhit|facebookcatalog|twitterbot|linkedinbot|whatsapp|telegrambot|pinterest(bot)?|redditbot|discordbot|slackbot|embedly|skypeuripreview|google-site-verification|ahrefssiteaudit-verified|bingbot-verify)/i;
 
-// Known scrapers, SEO harvesters and generic scripting agents.
+// Known scrapers, SEO harvesters, vulnerability scanners and scripted agents.
 const BAD_BOTS =
-  /(ahrefsbot|semrushbot|mj12bot|dotbot|blexbot|petalbot|dataforseo|serpstat|zoominfo|bytespider|seekport|megaindex|barkrowler|linkpadbot|screaming\s?frog|httrack|nutch|python-requests|python-urllib|aiohttp|httpx|scrapy|go-http-client|java\/|okhttp|libwww-perl|lwp::simple|curl\/|wget\/|node-fetch|axios\/|guzzle|phantomjs|headlesschrome\/(?!1)|selenium|puppeteer|gptbot|chatgpt-user|oai-searchbot|claudebot|anthropic-ai|ccbot|amazonbot|meta-externalagent|bot\b.*(spider|crawler|scan)|masscan|zgrab|nikto|sqlmap|nmap)/i;
+  /(ahrefsbot|semrushbot|mj12bot|dotbot|blexbot|petalbot|dataforseo|serpstat|zoominfo|bytespider|seekport|megaindex|barkrowler|linkpadbot|sistrix|cocolyzebot|paperlibot|magpie-crawler|trendictionbot|dnyzbot|riddler|netcraftsurveyagent|expanseinc|internet-?measurement|censysinspect|leikibot|awariosmartbot|onalyticabot|semanticscholarbot|imagesiftbot|omgili|webzio|turnitinbot|proximic|linkfluence|scrapy|screaming\s?frog|sitebulb|xenu|httrack|nutch|heritrix|apache-httpclient|python-requests|python-urllib|aiohttp|httpx|go-http-client|java\/|okhttp|libwww-perl|lwp::simple|winhttp|curl\/|wget\/|node-fetch|axios\/|guzzle|postmanruntime|insomnia|phantomjs|selenium|puppeteer|playwright|gptbot|chatgpt-user|oai-searchbot|perplexitybot|youbot|claudebot|claude-web|anthropic-ai|cohere-ai|ccbot|diffbot|amazonbot|applebot-extended|meta-externalagent|meta-externalfetcher|timpibot|webzio-extended|masscan|zgrab|zmeu|nikto|sqlmap|nmap|dirbuster|gobuster|wpscan|acunetix|nessus|netsparker|hydra|fuzz(er|ing)?)/i;
+
+// Obvious probe paths a legitimate visitor never requests.
+const PROBE_PATHS =
+  /(^\/wp-|wp-login|wp-admin|xmlrpc\.php|\.php$|\.asp[x]?$|\.env$|\/\.git|\/\.aws|\/config\.json$|\/vendor\/|phpmyadmin|\/actuator|\/solr|\/cgi-bin)/i;
 
 // Paths whose cost is upstream API calls / heavy generation.
 const RATE_LIMITED = /^\/(_serverFn|api|sitemap\.xml|feed\.xml|feed)(\/|$|\?)/;
 
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS = 150;
+
 
 const hits = new Map<string, number[]>();
 
@@ -41,10 +46,19 @@ export function guardRequest(request: Request): Response | null {
     /* keep default */
   }
 
-  // Never interfere with static assets or verification files.
+  // Exploit / config probes are dropped for every client.
+  if (PROBE_PATHS.test(pathname)) {
+    return new Response("Not Found", {
+      status: 404,
+      headers: { "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store" },
+    });
+  }
+
+  // Never interfere with static assets or verification files (ads.txt, robots.txt…).
   if (/\.(css|js|mjs|map|png|jpe?g|webp|svg|ico|woff2?|txt|xml|json)$/i.test(pathname)) {
     if (pathname !== "/sitemap.xml" && pathname !== "/feed.xml") return null;
   }
+
 
   const ua = request.headers.get("user-agent") ?? "";
   const good = GOOD_BOTS.test(ua);

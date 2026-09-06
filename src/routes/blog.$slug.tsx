@@ -69,9 +69,45 @@ export const Route = createFileRoute("/blog/$slug")({
     <div className="p-10 text-muted-foreground">{error.message}</div>
   ),
 });
+/**
+ * Older articles were stored with single newlines between blocks, which makes
+ * markdown merge paragraphs and skip tables. This restores blank-line
+ * separation between blocks while keeping table rows and list items grouped.
+ */
+type Kind = "table" | "list" | "heading" | "image" | "text";
+
+function kindOf(line: string): Kind {
+  const l = line.trimStart();
+  if (l.startsWith("|")) return "table";
+  if (/^([-*+]\s|\d+[.)]\s)/.test(l)) return "list";
+  if (l.startsWith("#")) return "heading";
+  if (l.startsWith("![")) return "image";
+  return "text";
+}
+
+function normalizeMarkdown(md: string): string {
+  const out: string[] = [];
+  let prev: Kind | null = null;
+  for (const raw of md.split("\n")) {
+    if (raw.trim() === "") {
+      if (out.length && out[out.length - 1] !== "") out.push("");
+      prev = null;
+      continue;
+    }
+    const kind = kindOf(raw);
+    const grouped = prev !== null && prev === kind && (kind === "table" || kind === "list");
+    if (prev !== null && !grouped && out[out.length - 1] !== "") out.push("");
+    out.push(raw);
+    prev = kind;
+  }
+  return out.join("\n");
+}
 
 function BlogPostPage() {
   const post = Route.useLoaderData();
+  const content = normalizeMarkdown(post.content);
+
+
 
   return (
     <article className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6 sm:py-10">
@@ -156,9 +192,11 @@ function BlogPostPage() {
               </blockquote>
             ),
             hr: () => <hr className="my-8 border-border" />,
-            img: ({ src, alt, title }) => (
-              <figure className="my-7">
-                <img
+            img: ({ src, alt, title }) =>
+              typeof src === "string" && src === post.cover_image ? null : (
+                <figure className="my-7">
+                  <img
+
                   src={typeof src === "string" ? src : undefined}
                   alt={alt ?? post.title}
                   title={title ?? alt ?? post.title}
@@ -196,7 +234,7 @@ function BlogPostPage() {
             ),
           }}
         >
-          {post.content}
+          {content}
         </ReactMarkdown>
       </div>
 
