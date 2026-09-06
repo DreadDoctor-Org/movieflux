@@ -232,7 +232,7 @@ function BlogPostPage() {
             ),
           }}
         >
-          {post.content}
+          {content}
         </ReactMarkdown>
       </div>
 
