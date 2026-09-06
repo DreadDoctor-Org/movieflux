@@ -46,10 +46,19 @@ export function guardRequest(request: Request): Response | null {
     /* keep default */
   }
 
-  // Never interfere with static assets or verification files.
+  // Exploit / config probes are dropped for every client.
+  if (PROBE_PATHS.test(pathname)) {
+    return new Response("Not Found", {
+      status: 404,
+      headers: { "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store" },
+    });
+  }
+
+  // Never interfere with static assets or verification files (ads.txt, robots.txt…).
   if (/\.(css|js|mjs|map|png|jpe?g|webp|svg|ico|woff2?|txt|xml|json)$/i.test(pathname)) {
     if (pathname !== "/sitemap.xml" && pathname !== "/feed.xml") return null;
   }
+
 
   const ua = request.headers.get("user-agent") ?? "";
   const good = GOOD_BOTS.test(ua);
