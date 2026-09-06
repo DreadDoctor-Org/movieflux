@@ -194,9 +194,9 @@ function BlogPostPage() {
             hr: () => <hr className="my-8 border-border" />,
             img: ({ src, alt, title }) =>
               typeof src === "string" && src === post.cover_image ? null : (
-              <figure className="my-7">
+                <figure className="my-7">
+                  <img
 
-                <img
                   src={typeof src === "string" ? src : undefined}
                   alt={alt ?? post.title}
                   title={title ?? alt ?? post.title}
