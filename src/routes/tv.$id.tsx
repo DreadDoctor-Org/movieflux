@@ -59,6 +59,41 @@ export const Route = createFileRoute("/tv/$id")({
           : []),
       ],
       links: [{ rel: "canonical", href: url }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "TVSeries",
+            name: title,
+            description: overview,
+            url,
+            ...(img ? { image: img } : {}),
+            ...(d?.first_air_date ? { datePublished: d.first_air_date } : {}),
+            ...(d?.number_of_seasons
+              ? { numberOfSeasons: d.number_of_seasons as number }
+              : {}),
+            ...(d?.number_of_episodes
+              ? { numberOfEpisodes: d.number_of_episodes as number }
+              : {}),
+            genre: ((d?.genres as { name: string }[]) ?? []).map((g) => g.name),
+            ...(embed ? { trailer: { "@type": "VideoObject", name: `${title} trailer`, embedUrl: embed } } : {}),
+            ...(d?.vote_average
+              ? {
+                  aggregateRating: {
+                    "@type": "AggregateRating",
+                    ratingValue: d.vote_average as number,
+                    bestRating: 10,
+                    ratingCount: (d?.vote_count as number) || 1,
+                  },
+                }
+              : {}),
+            actor: (
+              ((d?.credits as { cast?: { name: string }[] })?.cast ?? []).slice(0, 8)
+            ).map((c) => ({ "@type": "Person", name: c.name })),
+          }),
+        },
+      ],
     };
   },
   component: () => {
