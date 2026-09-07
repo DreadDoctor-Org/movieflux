@@ -328,6 +328,8 @@ export function MovieDetail({
           </div>
         )}
 
+        <TitleEditorial type={type} data={data} omdb={omdb} />
+
         <RatingsComments type={type} tmdbId={data.id} />
       </div>
     </div>
