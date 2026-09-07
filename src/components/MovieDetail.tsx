@@ -15,6 +15,7 @@ import {
 import { ContentRow } from "./ContentRow";
 import { AdBanner } from "./AdBanner";
 import { RatingsComments } from "./RatingsComments";
+import { TitleEditorial } from "./TitleEditorial";
 import { PrerollTrailer } from "./PrerollTrailer";
 import {
   detailQuery,
@@ -327,6 +328,8 @@ export function MovieDetail({
             <ContentRow title="More Like This" items={similar} />
           </div>
         )}
+
+        <TitleEditorial type={type} data={data} omdb={omdb} />
 
         <RatingsComments type={type} tmdbId={data.id} />
       </div>

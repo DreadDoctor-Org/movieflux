@@ -105,7 +105,10 @@ export const detailQuery = (type: "movie" | "tv", id: string) =>
     queryKey: ["tmdb", "detail", type, id],
     queryFn: () =>
       req(`/${type}/${id}`, {
-        append_to_response: "credits,videos,similar,recommendations,external_ids",
+        append_to_response:
+          type === "tv"
+            ? "credits,videos,similar,recommendations,external_ids,keywords,reviews,watch/providers,content_ratings"
+            : "credits,videos,similar,recommendations,external_ids,keywords,reviews,watch/providers,release_dates",
       }),
     staleTime: 1000 * 60 * 30,
   });
