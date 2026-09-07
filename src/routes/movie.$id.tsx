@@ -59,6 +59,38 @@ export const Route = createFileRoute("/movie/$id")({
           : []),
       ],
       links: [{ rel: "canonical", href: url }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Movie",
+            name: title,
+            description: overview,
+            url,
+            ...(img ? { image: img } : {}),
+            ...(d?.release_date ? { datePublished: d.release_date } : {}),
+            ...(d?.runtime
+              ? { duration: `PT${d.runtime as number}M` }
+              : {}),
+            genre: ((d?.genres as { name: string }[]) ?? []).map((g) => g.name),
+            ...(embed ? { trailer: { "@type": "VideoObject", name: `${title} trailer`, embedUrl: embed } } : {}),
+            ...(d?.vote_average
+              ? {
+                  aggregateRating: {
+                    "@type": "AggregateRating",
+                    ratingValue: d.vote_average as number,
+                    bestRating: 10,
+                    ratingCount: (d?.vote_count as number) || 1,
+                  },
+                }
+              : {}),
+            actor: (
+              ((d?.credits as { cast?: { name: string }[] })?.cast ?? []).slice(0, 8)
+            ).map((c) => ({ "@type": "Person", name: c.name })),
+          }),
+        },
+      ],
     };
   },
   component: () => {
