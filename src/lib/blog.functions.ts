@@ -240,11 +240,39 @@ export const generateArticles = createServerFn({ method: "POST" })
       );
     const taken = new Set((existing ?? []).map((r) => r.slug as string));
     const fresh = drafts.filter((d) => !taken.has(d.slug));
-    if (!fresh.length) return { created: 0 };
 
-    const { error } = await context.supabase.from("blog_posts").insert(
-      fresh.map((d) => ({ ...d, author_id: context.userId })),
-    );
-    if (error) throw error;
-    return { created: fresh.length };
+    if (fresh.length) {
+      const { error } = await context.supabase.from("blog_posts").insert(
+        fresh.map((d) => ({ ...d, author_id: context.userId })),
+      );
+      if (error) throw error;
+    }
+
+    // Refresh auto-generated articles that already exist so older, thinner
+    // drafts pick up the full-length content. Manually authored posts and
+    // posts the admin has taken over (source !== 'auto') are left untouched.
+    let refreshed = 0;
+    for (const d of drafts.filter((x) => taken.has(x.slug))) {
+      const { error, count } = await context.supabase
+        .from("blog_posts")
+        .update(
+          {
+            title: d.title,
+            excerpt: d.excerpt,
+            content: d.content,
+            cover_image: d.cover_image,
+            cover_alt: d.cover_alt,
+            cover_title: d.cover_title,
+            keywords: d.keywords,
+            tags: d.tags,
+            updated_at: new Date().toISOString(),
+          },
+          { count: "exact" },
+        )
+        .eq("slug", d.slug)
+        .eq("source", "auto");
+      if (!error && count) refreshed += count;
+    }
+
+    return { created: fresh.length, refreshed };
   });
