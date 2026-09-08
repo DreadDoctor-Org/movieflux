@@ -74,12 +74,13 @@ export const Route = createFileRoute("/blog/$slug")({
  * markdown merge paragraphs and skip tables. This restores blank-line
  * separation between blocks while keeping table rows and list items grouped.
  */
-type Kind = "table" | "list" | "heading" | "image" | "text";
+type Kind = "table" | "list" | "quote" | "heading" | "image" | "text";
 
 function kindOf(line: string): Kind {
   const l = line.trimStart();
   if (l.startsWith("|")) return "table";
   if (/^([-*+]\s|\d+[.)]\s)/.test(l)) return "list";
+  if (l.startsWith(">")) return "quote";
   if (l.startsWith("#")) return "heading";
   if (l.startsWith("![")) return "image";
   return "text";
@@ -95,7 +96,7 @@ function normalizeMarkdown(md: string): string {
       continue;
     }
     const kind = kindOf(raw);
-    const grouped = prev !== null && prev === kind && (kind === "table" || kind === "list");
+    const grouped = prev !== null && prev === kind && (kind === "table" || kind === "list" || kind === "quote");
     if (prev !== null && !grouped && out[out.length - 1] !== "") out.push("");
     out.push(raw);
     prev = kind;
