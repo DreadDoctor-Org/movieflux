@@ -167,14 +167,13 @@ export function Hero({ items }: { items: TmdbItem[] }) {
             </p>
 
             <div className="mt-2 flex flex-wrap items-center gap-3">
-              <Link
-                to={type === "tv" ? "/tv/$id" : "/movie/$id"}
-                params={{ id: itemSlug(item) }}
+              <a
+                href={`https://moviesflux.vercel.app/${type === "tv" ? "tv" : "movie"}/${itemSlug(item)}`}
                 className="flex items-center gap-2 rounded-full gradient-accent px-6 py-3 text-sm font-bold text-background transition-transform hover:scale-105"
               >
                 <Play className="h-4 w-4 fill-background" />
                 {t("Watch Online")}
-              </Link>
+              </a>
               <button
                 onClick={() =>
                   toggle({
