@@ -33,7 +33,7 @@ export const Route = createFileRoute("/blog/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(postsQuery()),
   component: BlogIndex,
   errorComponent: ({ error }) => (
-    <div className="p-10 text-muted-foreground">{error.message}</div>
+    <div className="p-10 text-muted-foreground">{(error as Error).message}</div>
   ),
 });
 

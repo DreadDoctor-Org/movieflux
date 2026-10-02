@@ -36,7 +36,7 @@ export const Route = createFileRoute("/")({
   component: Index,
   errorComponent: ({ error }) => (
     <div className="p-10 text-center text-muted-foreground" role="alert">
-      Couldn't load content: {error.message}
+      Couldn't load content: {(error as Error).message}
     </div>
   ),
 });

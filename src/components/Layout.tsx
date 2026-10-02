@@ -445,15 +445,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <AccountButton />
 
 
-        <a
-          href={DOWNLOAD_URL}
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          to="/download"
           className="flex items-center gap-2 rounded-full gradient-accent px-3 py-2 text-sm font-semibold text-background transition-opacity hover:opacity-90 sm:px-4"
         >
           <Download className="h-4 w-4" />
           <span className="hidden sm:inline">{t("Download App")}</span>
-        </a>
+        </Link>
       </header>
 
       {/* Mobile search bar */}
