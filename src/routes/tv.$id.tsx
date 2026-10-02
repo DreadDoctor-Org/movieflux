@@ -28,12 +28,16 @@ export const Route = createFileRoute("/tv/$id")({
       videos.find((v) => v.site === "YouTube" && v.type === "Trailer") ??
       videos.find((v) => v.site === "YouTube");
     const embed = vid ? `https://www.youtube.com/embed/${vid.key}` : "";
+    const yr = ((d?.first_air_date as string) || "").slice(0, 4);
+    const seoTitle = `Where to Watch ${title}${yr ? ` (${yr})` : ""} Online — Trailer, Cast & Streaming | MovieFlux`;
+    const seoDesc = `Where to watch ${title}${yr ? ` (${yr})` : ""} online: best place to stream the full tv series, official trailer, cast, ratings, release date and streaming platforms. ${overview}`.slice(0, 300);
     return {
       meta: [
-        { title: `${title} — MovieFlux` },
-        { name: "description", content: overview },
-        { property: "og:title", content: `${title} — MovieFlux` },
-        { property: "og:description", content: overview },
+        { title: seoTitle },
+        { name: "description", content: seoDesc },
+        { name: "keywords", content: `where to watch ${title}, watch ${title} online, ${title} full tv series, best place to watch ${title}, ${title} trailer, ${title} cast, ${title} streaming, ${title} download, MovieFlux` },
+        { property: "og:title", content: seoTitle },
+        { property: "og:description", content: seoDesc },
         { property: "og:type", content: "video.tv_show" },
         { property: "og:url", content: url },
         ...(img ? [{ property: "og:image", content: img }] : []),
@@ -41,8 +45,8 @@ export const Route = createFileRoute("/tv/$id")({
           name: "twitter:card",
           content: embed ? "player" : "summary_large_image",
         },
-        { name: "twitter:title", content: `${title} — MovieFlux` },
-        { name: "twitter:description", content: overview },
+        { name: "twitter:title", content: seoTitle },
+        { name: "twitter:description", content: seoDesc },
         ...(img ? [{ name: "twitter:image", content: img }] : []),
         ...(embed
           ? [
