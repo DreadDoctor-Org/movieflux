@@ -1,16 +1,68 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { Smartphone, Tv, Download, Check } from "lucide-react";
-import { DOWNLOAD_URL } from "@/lib/nav";
+import { Smartphone, Tv, Download, Check, ShieldCheck, Zap, Globe, Star } from "lucide-react";
+import { AdBanner } from "@/components/AdBanner";
+
+// Replace with the hosted APK URL once provided.
+export const APK_URL = "";
+const PAGE_URL = "https://movieflux.lovable.app/download";
+const TITLE = "MovieFlux APK Download (Latest Version) — Best Free App to Watch Movies Online";
+const DESC =
+  "Download the MovieFlux APK for Android, phones, tablets and Android TV. The best free app to watch movies and TV series online, trailers in HD — a top MovieBox alternative.";
+
+const FAQ = [
+  ["Is the MovieFlux app free to download?", "Yes. The MovieFlux APK is completely free to download and install on Android phones, tablets and Android TV. No credit card or subscription is required."],
+  ["How do I install the MovieFlux APK on Android?", "Tap Download APK, open the downloaded file, allow installation from your browser when Android asks (Settings → Install unknown apps), then tap Install and open MovieFlux."],
+  ["Is MovieFlux a good MovieBox alternative?", "MovieFlux is built as a lightweight MovieBox alternative: trending movies, TV series with full season and episode lists, HD trailers, ratings, a personal watchlist and fast search in one app."],
+  ["What is the best app to watch movies online?", "The best movie app is one that is free, fast and always up to date. MovieFlux shows what is trending, upcoming and most watched every day, with details on where to watch each title."],
+  ["Does MovieFlux work on Android TV and Firestick?", "Yes. The same APK can be sideloaded on Android TV boxes, smart TVs running Android TV and Amazon Fire TV / Firestick devices."],
+  ["Can I use MovieFlux on iPhone or PC?", "On iPhone, iPad and PC you can use MovieFlux directly in your browser at movieflux.lovable.app — it works like an app and syncs your watchlist when you sign in."],
+];
 
 export const Route = createFileRoute("/download")({
   head: () => ({
     meta: [
-      { title: "Download App — MovieFlux" },
+      { title: TITLE },
+      { name: "description", content: DESC },
       {
-        name: "description",
+        name: "keywords",
         content:
-          "Download the MovieFlux app for phones, tablets, and Android TV. Stream anywhere.",
+          "MovieFlux APK, MovieFlux app download, MovieFlux download, best app to watch movies online, free movie app, MovieBox alternative, MovieBox APK alternative, best movie apps 2026, watch movies online free app, movie streaming app android, Android TV movie APK, Firestick movie app",
+      },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESC },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: PAGE_URL },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESC },
+    ],
+    links: [{ rel: "canonical", href: PAGE_URL }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "MobileApplication",
+          name: "MovieFlux",
+          operatingSystem: "Android 6.0+, Android TV",
+          applicationCategory: "EntertainmentApplication",
+          url: PAGE_URL,
+          description: DESC,
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+          ...(APK_URL ? { downloadUrl: APK_URL } : {}),
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://movieflux.lovable.app/" },
+            { "@type": "ListItem", position: 2, name: "Download App", item: PAGE_URL },
+          ],
+        }),
       },
     ],
   }),
@@ -19,46 +71,36 @@ export const Route = createFileRoute("/download")({
 
 const QR =
   "https://api.qrserver.com/v1/create-qr-code/?size=200x200&bgcolor=23272f&color=ffffff&data=" +
-  encodeURIComponent(DOWNLOAD_URL);
+  encodeURIComponent(APK_URL || PAGE_URL);
 
 function DownloadPage() {
+  const ready = Boolean(APK_URL);
   return (
     <div className="p-4 pb-16 sm:p-6">
       <div className="mx-auto max-w-4xl">
-        <motion.div
+        <motion.section
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="overflow-hidden rounded-3xl bg-card p-6 ring-1 ring-border sm:p-10"
         >
           <h1 className="text-3xl font-extrabold sm:text-4xl">
-            Get the <span className="text-gradient">MovieFlux</span> App
+            Download <span className="text-gradient">MovieFlux</span> APK — Free Movie App
           </h1>
-          <p className="mt-2 max-w-lg text-muted-foreground">
-            Stream movies and TV series on the go. Download free, sign in, and
-            pick up right where you left off.
+          <p className="mt-3 max-w-2xl text-muted-foreground">
+            Get the latest MovieFlux app for Android phones, tablets and Android TV. Discover
+            trending movies and TV series, watch HD trailers, check ratings and find where to
+            watch every title online — all free.
           </p>
 
           <div className="mt-8 grid gap-8 md:grid-cols-[auto_1fr] md:items-center">
             <div className="mx-auto rounded-2xl bg-surface p-4 ring-1 ring-border">
-              <img
-                src={QR}
-                alt="Scan to download MovieFlux"
-                width={200}
-                height={200}
-                className="rounded-lg"
-              />
-              <p className="mt-3 text-center text-xs text-muted-foreground">
-                Scan to download
-              </p>
+              <img src={QR} alt="QR code to download the MovieFlux APK" title="Scan to download MovieFlux" width={200} height={200} className="rounded-lg" />
+              <p className="mt-3 text-center text-xs text-muted-foreground">Scan to download</p>
             </div>
 
             <div className="flex flex-col gap-4">
               <ul className="flex flex-col gap-2 text-sm text-foreground/80">
-                {[
-                  "4K streaming & offline downloads",
-                  "Personalized watchlist across devices",
-                  "Free, no credit card required",
-                ].map((f) => (
+                {["Free — no subscription or credit card", "Movies & TV series with full episode lists", "HD trailers, ratings and where-to-watch info", "Synced watchlist across devices"].map((f) => (
                   <li key={f} className="flex items-center gap-2">
                     <span className="grid h-5 w-5 place-items-center rounded-full gradient-accent">
                       <Check className="h-3 w-3 text-background" />
@@ -67,55 +109,127 @@ function DownloadPage() {
                   </li>
                 ))}
               </ul>
-
               <div className="grid gap-3 sm:grid-cols-2">
-                <PlatformCard
-                  icon={<Smartphone className="h-6 w-6 text-cyan-accent" />}
-                  title="Phones & Tablets"
-                  sub="iOS & Android"
-                />
-                <PlatformCard
-                  icon={<Tv className="h-6 w-6 text-cyan-accent" />}
-                  title="Android TV"
-                  sub="TV APK"
-                />
+                <PlatformCard icon={<Smartphone className="h-6 w-6 text-cyan-accent" />} title="Phones & Tablets" sub="Android APK" />
+                <PlatformCard icon={<Tv className="h-6 w-6 text-cyan-accent" />} title="Android TV / Firestick" sub="TV APK" />
               </div>
-
-              <a
-                href={DOWNLOAD_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 flex items-center justify-center gap-2 rounded-full gradient-accent px-6 py-3.5 text-sm font-bold text-background transition-transform hover:scale-[1.02]"
-              >
-                <Download className="h-5 w-5" />
-                Download Now
-              </a>
+              {ready ? (
+                <a href={APK_URL} download className="mt-2 flex items-center justify-center gap-2 rounded-full gradient-accent px-6 py-3.5 text-sm font-bold text-background transition-transform hover:scale-[1.02]">
+                  <Download className="h-5 w-5" /> Download APK
+                </a>
+              ) : (
+                <span className="mt-2 flex items-center justify-center gap-2 rounded-full bg-surface px-6 py-3.5 text-sm font-bold text-muted-foreground ring-1 ring-border">
+                  <Download className="h-5 w-5" /> APK coming soon
+                </span>
+              )}
+              <p className="text-xs text-muted-foreground">Version: latest · Size: ~20 MB · Requires Android 6.0+</p>
             </div>
           </div>
-        </motion.div>
+        </motion.section>
+
+        <AdBanner format="728x90" className="mx-auto mt-8" />
+
+        <article className="mt-10 space-y-8 text-sm leading-relaxed text-foreground/80 sm:text-base">
+          <section>
+            <h2 className="mb-3 text-2xl font-bold text-foreground">The best app to watch movies online in 2026</h2>
+            <p>
+              Looking for the best free movie app? MovieFlux brings together everything you need to
+              decide what to watch tonight: daily trending movies, the most watched TV series,
+              upcoming releases, full cast and crew details, ratings from IMDb and Rotten Tomatoes,
+              and a clear guide to where each title is streaming. Instead of jumping between five
+              apps, you get one fast, clean experience on your phone or TV.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="mb-3 text-2xl font-bold text-foreground">A lightweight MovieBox alternative</h2>
+            <p>
+              Many viewers search for a MovieBox alternative that is lighter, quicker and less
+              cluttered. MovieFlux focuses on speed and discovery: instant search suggestions, every
+              season and episode listed for TV shows, HD trailers that play right on the page and a
+              watchlist that follows you across devices.
+            </p>
+            <div className="mt-4 overflow-x-auto">
+              <table className="w-full min-w-[480px] border-collapse text-left text-sm">
+                <thead>
+                  <tr className="border-b border-border text-foreground">
+                    <th className="py-2 pr-4">Feature</th><th className="py-2 pr-4">MovieFlux</th><th className="py-2">Typical movie apps</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[["Price", "Free", "Often subscription"], ["Trending & upcoming lists", "Updated daily", "Varies"], ["TV seasons & episodes", "Full lists", "Partial"], ["Where-to-watch guide", "Yes", "Rarely"], ["Android TV / Firestick", "Yes", "Sometimes"]].map((r) => (
+                    <tr key={r[0]} className="border-b border-border/60">
+                      <td className="py-2 pr-4 font-semibold text-foreground">{r[0]}</td><td className="py-2 pr-4">{r[1]}</td><td className="py-2">{r[2]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className="grid gap-4 sm:grid-cols-2">
+            {[
+              [<Zap key="z" className="h-5 w-5 text-cyan-accent" />, "Fast & lightweight", "Small download size and quick loading even on slower mobile data."],
+              [<ShieldCheck key="s" className="h-5 w-5 text-cyan-accent" />, "Safe install", "Download only from this official page to get the genuine MovieFlux APK."],
+              [<Globe key="g" className="h-5 w-5 text-cyan-accent" />, "5 languages", "English, Arabic, French, Spanish and German interface."],
+              [<Star key="r" className="h-5 w-5 text-cyan-accent" />, "Ratings & reviews", "IMDb, Rotten Tomatoes and community ratings on every title."],
+            ].map(([icon, h, p]) => (
+              <div key={h as string} className="rounded-2xl bg-card p-4 ring-1 ring-border">
+                <h3 className="flex items-center gap-2 font-semibold text-foreground">{icon}{h}</h3>
+                <p className="mt-1 text-sm">{p}</p>
+              </div>
+            ))}
+          </section>
+
+          <section>
+            <h2 className="mb-3 text-2xl font-bold text-foreground">How to download and install the MovieFlux APK</h2>
+            <ol className="list-decimal space-y-1 pl-5">
+              <li>Tap the <strong>Download APK</strong> button above (or scan the QR code).</li>
+              <li>Open the downloaded <em>MovieFlux.apk</em> file from notifications or your Downloads folder.</li>
+              <li>If prompted, allow your browser to <strong>install unknown apps</strong>.</li>
+              <li>Tap <strong>Install</strong>, then open MovieFlux and start browsing.</li>
+            </ol>
+            <p className="mt-3">
+              On Android TV or Firestick, install the free <em>Downloader</em> app, enter
+              movieflux.lovable.app/download and install the APK the same way.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="mb-3 text-2xl font-bold text-foreground">Start exploring</h2>
+            <p>
+              Not ready to install? Browse <Link to="/trending" className="text-cyan-accent hover:underline">trending movies</Link>,{" "}
+              <Link to="/upcoming" className="text-cyan-accent hover:underline">upcoming releases</Link>,{" "}
+              <Link to="/tv" className="text-cyan-accent hover:underline">TV series</Link> or read our{" "}
+              <Link to="/blog" className="text-cyan-accent hover:underline">movie guides</Link> right in your browser.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="mb-3 text-2xl font-bold text-foreground">MovieFlux app — frequently asked questions</h2>
+            <div className="space-y-3">
+              {FAQ.map(([q, a]) => (
+                <details key={q} className="rounded-xl bg-card p-4 ring-1 ring-border">
+                  <summary className="cursor-pointer font-semibold text-foreground">{q}</summary>
+                  <p className="mt-2 text-sm">{a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        </article>
       </div>
     </div>
   );
 }
 
-function PlatformCard({
-  icon,
-  title,
-  sub,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  sub: string;
-}) {
+function PlatformCard({ icon, title, sub }: { icon: React.ReactNode; title: string; sub: string }) {
   return (
-    <button className="flex items-center gap-3 rounded-2xl bg-surface p-4 text-left ring-1 ring-border transition-colors hover:bg-accent">
-      <span className="grid h-11 w-11 place-items-center rounded-xl bg-background">
-        {icon}
-      </span>
+    <div className="flex items-center gap-3 rounded-2xl bg-surface p-4 text-left ring-1 ring-border">
+      <span className="grid h-11 w-11 place-items-center rounded-xl bg-background">{icon}</span>
       <span>
         <span className="block text-sm font-semibold">{title}</span>
         <span className="block text-xs text-muted-foreground">{sub}</span>
       </span>
-    </button>
+    </div>
   );
 }
