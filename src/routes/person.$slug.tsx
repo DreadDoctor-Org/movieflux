@@ -36,7 +36,7 @@ export const Route = createFileRoute("/person/$slug")({
   component: PersonPage,
   errorComponent: ({ error }) => (
     <div className="p-10 text-center text-muted-foreground" role="alert">
-      Couldn't load this profile: {error.message}
+      Couldn't load this profile: {(error as Error).message}
     </div>
   ),
 });

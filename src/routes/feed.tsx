@@ -38,7 +38,7 @@ export const Route = createFileRoute("/feed")({
   component: Feed,
   errorComponent: ({ error }) => (
     <div className="p-10 text-center text-muted-foreground" role="alert">
-      Couldn't load feed: {error.message}
+      Couldn't load feed: {(error as Error).message}
     </div>
   ),
 });

@@ -17,7 +17,7 @@ export const Route = createFileRoute("/rankings")({
   loader: ({ context }) => context.queryClient.ensureQueryData(q()),
   component: Rankings,
   errorComponent: ({ error }) => (
-    <div className="p-10 text-muted-foreground">{error.message}</div>
+    <div className="p-10 text-muted-foreground">{(error as Error).message}</div>
   ),
 });
 

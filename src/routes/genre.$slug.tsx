@@ -38,7 +38,7 @@ export const Route = createFileRoute("/genre/$slug")({
   ),
   errorComponent: ({ error }) => (
     <div className="p-10 text-muted-foreground" role="alert">
-      {error.message}
+      {(error as Error).message}
     </div>
   ),
 });

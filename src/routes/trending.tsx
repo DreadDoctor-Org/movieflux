@@ -35,6 +35,6 @@ export const Route = createFileRoute("/trending")({
     />
   ),
   errorComponent: ({ error }) => (
-    <div className="p-10 text-muted-foreground">{error.message}</div>
+    <div className="p-10 text-muted-foreground">{(error as Error).message}</div>
   ),
 });

@@ -105,7 +105,7 @@ export const Route = createFileRoute("/tv/$id")({
     return <MovieDetail type="tv" id={String(data.id)} />;
   },
   errorComponent: ({ error }) => (
-    <div className="p-10 text-muted-foreground">{error.message}</div>
+    <div className="p-10 text-muted-foreground">{(error as Error).message}</div>
   ),
   notFoundComponent: () => <div className="p-10">Show not found.</div>,
 });
