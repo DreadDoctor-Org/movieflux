@@ -79,61 +79,70 @@ export type Database = {
       }
       movie_comments: {
         Row: {
+          author_name: string | null
           content: string
           created_at: string
+          device_id: string | null
           id: string
           media_type: string
           tmdb_id: number
           updated_at: string
-          user_id: string
+          user_id: string | null
         }
         Insert: {
+          author_name?: string | null
           content: string
           created_at?: string
+          device_id?: string | null
           id?: string
           media_type: string
           tmdb_id: number
           updated_at?: string
-          user_id: string
+          user_id?: string | null
         }
         Update: {
+          author_name?: string | null
           content?: string
           created_at?: string
+          device_id?: string | null
           id?: string
           media_type?: string
           tmdb_id?: number
           updated_at?: string
-          user_id?: string
+          user_id?: string | null
         }
         Relationships: []
       }
       movie_ratings: {
         Row: {
           created_at: string
+          device_id: string | null
           id: string
           media_type: string
           rating: number
           tmdb_id: number
           updated_at: string
-          user_id: string
+          user_id: string | null
         }
         Insert: {
           created_at?: string
+          device_id?: string | null
           id?: string
           media_type: string
           rating: number
           tmdb_id: number
           updated_at?: string
-          user_id: string
+          user_id?: string | null
         }
         Update: {
           created_at?: string
+          device_id?: string | null
           id?: string
           media_type?: string
           rating?: number
           tmdb_id?: number
           updated_at?: string
-          user_id?: string
+          user_id?: string | null
         }
         Relationships: []
       }

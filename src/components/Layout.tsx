@@ -125,51 +125,6 @@ function GetMovieFluxCard() {
 
 
 
-function AccountButton() {
-  const { user } = useUser();
-  const navigate = useNavigate();
-  const { t } = useI18n();
-
-  if (!user) {
-    return (
-      <Link
-        to="/auth"
-        className="flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm text-muted-foreground hover:bg-surface hover:text-foreground"
-        aria-label="Sign in"
-      >
-        <LogIn className="h-4 w-4" />
-        <span className="hidden lg:inline">{t("Sign in")}</span>
-      </Link>
-    );
-  }
-
-  const signOut = async () => {
-    await supabase.auth.signOut();
-    navigate({ to: "/" });
-  };
-
-  return (
-    <div className="flex items-center gap-1">
-      <Link
-        to="/profile"
-        className="grid h-8 w-8 place-items-center overflow-hidden rounded-full gradient-accent text-background"
-        title={user.email ?? "Account"}
-        aria-label="Profile"
-      >
-        <UserIcon className="h-4 w-4" />
-      </Link>
-      <button
-        onClick={signOut}
-        className="grid place-items-center rounded-lg p-2 text-muted-foreground hover:bg-surface hover:text-foreground"
-        aria-label="Sign out"
-        title="Sign out"
-      >
-        <LogOut className="h-4 w-4" />
-      </button>
-    </div>
-  );
-}
-
 const ICONS: Record<string, typeof Home> = {
   Home,
   Trending: TrendingUp,
@@ -442,7 +397,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </AnimatePresence>
         </div>
 
-        <AccountButton />
+        
 
 
         <Link
