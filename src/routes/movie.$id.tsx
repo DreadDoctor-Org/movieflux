@@ -35,7 +35,7 @@ export const Route = createFileRoute("/movie/$id")({
       meta: [
         { title: seoTitle },
         { name: "description", content: seoDesc },
-        { name: "keywords", content: `where to watch ${title}, watch ${title} online, ${title} full movie, best place to watch ${title}, ${title} trailer, ${title} cast, ${title} streaming, ${title} download, MovieFlux` },
+        { name: "keywords", content: `where to watch ${title}, where to stream ${title}, ${title} streaming free, watch ${title} online, ${title} full movie, best place to watch ${title}, ${title} trailer, ${title} cast, ${title} streaming, ${title} download, MovieFlux` },
         { property: "og:title", content: seoTitle },
         { property: "og:description", content: seoDesc },
         { property: "og:type", content: "video.movie" },
