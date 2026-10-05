@@ -442,7 +442,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </AnimatePresence>
         </div>
 
-        <AccountButton />
+        
 
 
         <Link

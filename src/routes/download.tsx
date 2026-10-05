@@ -4,7 +4,7 @@ import { Smartphone, Tv, Download, Check, ShieldCheck, Zap, Globe, Star } from "
 import { AdBanner } from "@/components/AdBanner";
 
 // Replace with the hosted APK URL once provided.
-export const APK_URL = "";
+export const APK_URL = "https://github.com/DreadDoctor-Org/MoviesFlux-Releases/releases/latest/download/MoviesFlux.apk";
 const PAGE_URL = "https://movieflux.lovable.app/download";
 const TITLE = "MovieFlux APK Download (Latest Version) — Best Free App to Watch Movies Online";
 const DESC =
