@@ -137,6 +137,9 @@ export function MovieDetail({
 
           <div className="flex flex-1 flex-col gap-3">
             <h1 className="text-2xl font-extrabold sm:text-4xl">{title}</h1>
+            <p className="text-sm font-medium text-muted-foreground">
+              Where to watch &amp; stream {title} online — trailer, cast, ratings and streaming guide
+            </p>
 
             <div className="flex flex-wrap items-center gap-3 text-sm text-foreground/80">
               {data.vote_average ? (
