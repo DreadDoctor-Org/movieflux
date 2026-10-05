@@ -14,7 +14,7 @@ const FAQ = [
   ["Is the MovieFlux app free to download?", "Yes. The MovieFlux APK is completely free to download and install on Android phones, tablets and Android TV. No credit card or subscription is required."],
   ["How do I install the MovieFlux APK on Android?", "Tap Download APK, open the downloaded file, allow installation from your browser when Android asks (Settings → Install unknown apps), then tap Install and open MovieFlux."],
   ["Is MovieFlux a good MovieBox alternative?", "MovieFlux is built as a lightweight MovieBox alternative: trending movies, TV series and anime with full season and episode lists, HD streaming, movie downloads for offline watching, ratings, a personal watchlist and fast search in one app."],
-  ["What is the best app to watch movies online?", "The best movie app is one that is free, fast and always up to date. MovieFlux shows what is trending, upcoming and most watched every day, with details on where to watch each title."],
+  ["What is the best app to watch movies online?", "The best movie app is one that is free, fast and always up to date. MovieFlux shows what is trending, upcoming and most watched every day, streams movies, TV series and anime in HD, and lets you download titles to watch offline."],
   ["Does MovieFlux work on Android TV and Firestick?", "Yes. The same APK can be sideloaded on Android TV boxes, smart TVs running Android TV and Amazon Fire TV / Firestick devices."],
   ["Can I use MovieFlux on iPhone or PC?", "On iPhone, iPad and PC you can use MovieFlux directly in your browser at movieflux.lovable.app — it works like an app and syncs your watchlist when you sign in."],
 ];
@@ -157,7 +157,7 @@ function DownloadPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {[["Price", "Free", "Often subscription"], ["Trending & upcoming lists", "Updated daily", "Varies"], ["TV seasons & episodes", "Full lists", "Partial"], ["Where-to-watch guide", "Yes", "Rarely"], ["Android TV / Firestick", "Yes", "Sometimes"]].map((r) => (
+                  {[["Price", "Free", "Often subscription"], ["Trending & upcoming lists", "Updated daily", "Varies"], ["TV seasons & episodes", "Full lists", "Partial"], ["HD streaming & downloads", "Yes, built in", "Rarely"], ["Android TV / Firestick", "Yes", "Sometimes"]].map((r) => (
                     <tr key={r[0]} className="border-b border-border/60">
                       <td className="py-2 pr-4 font-semibold text-foreground">{r[0]}</td><td className="py-2 pr-4">{r[1]}</td><td className="py-2">{r[2]}</td>
                     </tr>
