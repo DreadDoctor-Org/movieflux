@@ -8,12 +8,12 @@ export const APK_URL = "https://github.com/DreadDoctor-Org/MoviesFlux-Releases/r
 const PAGE_URL = "https://movieflux.lovable.app/download";
 const TITLE = "MovieFlux APK Download (Latest Version) — Best Free App to Watch Movies Online";
 const DESC =
-  "Download the MovieFlux APK for Android, phones, tablets and Android TV. The best free app to watch movies and TV series online, trailers in HD — a top MovieBox alternative.";
+  "Download the MovieFlux APK for Android, phones, tablets and Android TV. The best free app to stream movies, TV series and anime in HD, with downloads and offline watching — a top MovieBox alternative.";
 
 const FAQ = [
   ["Is the MovieFlux app free to download?", "Yes. The MovieFlux APK is completely free to download and install on Android phones, tablets and Android TV. No credit card or subscription is required."],
   ["How do I install the MovieFlux APK on Android?", "Tap Download APK, open the downloaded file, allow installation from your browser when Android asks (Settings → Install unknown apps), then tap Install and open MovieFlux."],
-  ["Is MovieFlux a good MovieBox alternative?", "MovieFlux is built as a lightweight MovieBox alternative: trending movies, TV series with full season and episode lists, HD trailers, ratings, a personal watchlist and fast search in one app."],
+  ["Is MovieFlux a good MovieBox alternative?", "MovieFlux is built as a lightweight MovieBox alternative: trending movies, TV series and anime with full season and episode lists, HD streaming, movie downloads for offline watching, ratings, a personal watchlist and fast search in one app."],
   ["What is the best app to watch movies online?", "The best movie app is one that is free, fast and always up to date. MovieFlux shows what is trending, upcoming and most watched every day, with details on where to watch each title."],
   ["Does MovieFlux work on Android TV and Firestick?", "Yes. The same APK can be sideloaded on Android TV boxes, smart TVs running Android TV and Amazon Fire TV / Firestick devices."],
   ["Can I use MovieFlux on iPhone or PC?", "On iPhone, iPad and PC you can use MovieFlux directly in your browser at movieflux.lovable.app — it works like an app and syncs your watchlist when you sign in."],
@@ -87,9 +87,9 @@ function DownloadPage() {
             Download <span className="text-gradient">MovieFlux</span> APK — Free Movie App
           </h1>
           <p className="mt-3 max-w-2xl text-muted-foreground">
-            Get the latest MovieFlux app for Android phones, tablets and Android TV. Discover
-            trending movies and TV series, watch HD trailers, check ratings and find where to
-            watch every title online — all free.
+            Get the latest MovieFlux app for Android phones, tablets and Android TV. Stream movies,
+            TV series and anime in HD, download titles to watch offline, browse full movie details
+            and ratings — all free.
           </p>
 
           <div className="mt-8 grid gap-8 md:grid-cols-[auto_1fr] md:items-center">
@@ -100,7 +100,7 @@ function DownloadPage() {
 
             <div className="flex flex-col gap-4">
               <ul className="flex flex-col gap-2 text-sm text-foreground/80">
-                {["Free — no subscription or credit card", "Movies & TV series with full episode lists", "HD trailers, ratings and where-to-watch info", "Synced watchlist across devices"].map((f) => (
+                {["Free — no subscription or credit card", "Stream movies, TV series & anime in HD", "Download movies & watch offline", "Movie details, ratings & full episode lists"].map((f) => (
                   <li key={f} className="flex items-center gap-2">
                     <span className="grid h-5 w-5 place-items-center rounded-full gradient-accent">
                       <Check className="h-3 w-3 text-background" />
@@ -122,7 +122,7 @@ function DownloadPage() {
                   <Download className="h-5 w-5" /> APK coming soon
                 </span>
               )}
-              <p className="text-xs text-muted-foreground">Version: latest · Size: ~20 MB · Requires Android 6.0+</p>
+              <p className="text-xs text-muted-foreground">Version: latest · Size: 66.58 MB · Requires Android 6.0+</p>
             </div>
           </div>
         </motion.section>
@@ -133,11 +133,11 @@ function DownloadPage() {
           <section>
             <h2 className="mb-3 text-2xl font-bold text-foreground">The best app to watch movies online in 2026</h2>
             <p>
-              Looking for the best free movie app? MovieFlux brings together everything you need to
-              decide what to watch tonight: daily trending movies, the most watched TV series,
-              upcoming releases, full cast and crew details, ratings from IMDb and Rotten Tomatoes,
-              and a clear guide to where each title is streaming. Instead of jumping between five
-              apps, you get one fast, clean experience on your phone or TV.
+              Looking for the best free movie app? MovieFlux brings together everything you need in
+              one place: daily trending movies, the most watched TV series and anime, upcoming
+              releases, full cast and crew details, ratings from IMDb and Rotten Tomatoes, and
+              built-in HD streaming with downloads for offline viewing. Instead of jumping between
+              five apps, you get one fast, clean experience on your phone or TV.
             </p>
           </section>
 
@@ -146,8 +146,8 @@ function DownloadPage() {
             <p>
               Many viewers search for a MovieBox alternative that is lighter, quicker and less
               cluttered. MovieFlux focuses on speed and discovery: instant search suggestions, every
-              season and episode listed for TV shows, HD trailers that play right on the page and a
-              watchlist that follows you across devices.
+              season and episode listed for TV shows, smooth HD streaming built right into the app,
+              offline downloads and a watchlist that follows you across devices.
             </p>
             <div className="mt-4 overflow-x-auto">
               <table className="w-full min-w-[480px] border-collapse text-left text-sm">
@@ -169,7 +169,7 @@ function DownloadPage() {
 
           <section className="grid gap-4 sm:grid-cols-2">
             {[
-              [<Zap key="z" className="h-5 w-5 text-cyan-accent" />, "Fast & lightweight", "Small download size and quick loading even on slower mobile data."],
+              [<Zap key="z" className="h-5 w-5 text-cyan-accent" />, "Fast & smooth streaming", "Optimized playback and quick loading even on slower mobile data."],
               [<ShieldCheck key="s" className="h-5 w-5 text-cyan-accent" />, "Safe install", "Download only from this official page to get the genuine MovieFlux APK."],
               [<Globe key="g" className="h-5 w-5 text-cyan-accent" />, "5 languages", "English, Arabic, French, Spanish and German interface."],
               [<Star key="r" className="h-5 w-5 text-cyan-accent" />, "Ratings & reviews", "IMDb, Rotten Tomatoes and community ratings on every title."],
