@@ -1,20 +1,34 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
 import { Star, Loader2, Send, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { useUser } from "@/lib/use-user";
 import { useI18n } from "@/lib/i18n";
+import {
+  rateTitleAnon,
+  postCommentAnon,
+  deleteCommentAnon,
+} from "@/lib/engagement.functions";
 
 interface Comment {
   id: string;
-  user_id: string;
+  device_id: string | null;
+  author_name: string | null;
   content: string;
   created_at: string;
 }
 interface Rating {
-  user_id: string;
+  device_id: string | null;
   rating: number;
+}
+
+function getDeviceId() {
+  const k = "mf_device_id";
+  let id = localStorage.getItem(k);
+  if (!id) {
+    id = crypto.randomUUID();
+    localStorage.setItem(k, id);
+  }
+  return id;
 }
 
 export function RatingsComments({
@@ -25,45 +39,40 @@ export function RatingsComments({
   tmdbId: number;
 }) {
   const { t } = useI18n();
-  const { user } = useUser();
   const qc = useQueryClient();
   const keyBase = ["engagement", type, tmdbId] as const;
+  const [deviceId, setDeviceId] = useState<string | null>(null);
+  const [name, setName] = useState("");
+
+  useEffect(() => {
+    setDeviceId(getDeviceId());
+    setName(localStorage.getItem("mf_comment_name") ?? "");
+  }, []);
 
   const { data: ratings } = useQuery({
     queryKey: [...keyBase, "ratings"],
     queryFn: async (): Promise<Rating[]> => {
       const { data, error } = await supabase
         .from("movie_ratings")
-        .select("user_id, rating")
+        .select("device_id, rating")
         .eq("tmdb_id", tmdbId)
         .eq("media_type", type);
       if (error) throw error;
-      return data ?? [];
+      return (data ?? []) as Rating[];
     },
   });
 
   const { data: comments } = useQuery({
     queryKey: [...keyBase, "comments"],
-    queryFn: async (): Promise<{ list: Comment[]; names: Record<string, string> }> => {
+    queryFn: async (): Promise<Comment[]> => {
       const { data, error } = await supabase
         .from("movie_comments")
-        .select("id, user_id, content, created_at")
+        .select("id, device_id, author_name, content, created_at")
         .eq("tmdb_id", tmdbId)
         .eq("media_type", type)
         .order("created_at", { ascending: false });
       if (error) throw error;
-      const list = (data ?? []) as Comment[];
-      const ids = [...new Set(list.map((c) => c.user_id))];
-      const names: Record<string, string> = {};
-      if (ids.length) {
-        const { data: profs } = await supabase
-          .from("profiles")
-          .select("id, display_name")
-          .in("id", ids);
-        for (const p of profs ?? [])
-          names[p.id] = (p as { display_name?: string }).display_name || "User";
-      }
-      return { list, names };
+      return (data ?? []) as Comment[];
     },
   });
 
@@ -71,40 +80,49 @@ export function RatingsComments({
     if (!ratings?.length) return null;
     return (ratings.reduce((s, r) => s + r.rating, 0) / ratings.length).toFixed(1);
   }, [ratings]);
-  const myRating = ratings?.find((r) => r.user_id === user?.id)?.rating ?? 0;
+  const myRating = ratings?.find((r) => deviceId && r.device_id === deviceId)?.rating ?? 0;
 
   const [hover, setHover] = useState(0);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
 
   const submitRating = async (value: number) => {
-    if (!user) return;
+    if (!deviceId) return;
     setBusy(true);
-    await supabase.from("movie_ratings").upsert(
-      { user_id: user.id, tmdb_id: tmdbId, media_type: type, rating: value },
-      { onConflict: "user_id,tmdb_id,media_type" },
-    );
-    await qc.invalidateQueries({ queryKey: [...keyBase, "ratings"] });
-    setBusy(false);
+    try {
+      await rateTitleAnon({ data: { deviceId, tmdbId, type, rating: value } });
+      await qc.invalidateQueries({ queryKey: [...keyBase, "ratings"] });
+    } finally {
+      setBusy(false);
+    }
   };
 
   const postComment = async () => {
     const content = text.trim();
-    if (!user || content.length < 2 || content.length > 1000) return;
+    if (!deviceId || content.length < 2 || content.length > 1000) return;
     setBusy(true);
-    await supabase
-      .from("movie_comments")
-      .insert({ user_id: user.id, tmdb_id: tmdbId, media_type: type, content });
-    setText("");
-    await qc.invalidateQueries({ queryKey: [...keyBase, "comments"] });
-    setBusy(false);
+    try {
+      const n = name.trim().slice(0, 40);
+      localStorage.setItem("mf_comment_name", n);
+      await postCommentAnon({
+        data: { deviceId, tmdbId, type, content, name: n || undefined },
+      });
+      setText("");
+      await qc.invalidateQueries({ queryKey: [...keyBase, "comments"] });
+    } finally {
+      setBusy(false);
+    }
   };
 
   const deleteComment = async (id: string) => {
+    if (!deviceId) return;
     setBusy(true);
-    await supabase.from("movie_comments").delete().eq("id", id);
-    await qc.invalidateQueries({ queryKey: [...keyBase, "comments"] });
-    setBusy(false);
+    try {
+      await deleteCommentAnon({ data: { deviceId, id } });
+      await qc.invalidateQueries({ queryKey: [...keyBase, "comments"] });
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -124,49 +142,46 @@ export function RatingsComments({
           </span>
         </div>
 
-        {user ? (
-          <div className="mt-4">
-            <p className="mb-2 text-sm font-semibold">{t("Your rating")}</p>
-            <div className="flex flex-wrap gap-1">
-              {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
-                <button
-                  key={n}
-                  disabled={busy}
-                  onMouseEnter={() => setHover(n)}
-                  onMouseLeave={() => setHover(0)}
-                  onClick={() => submitRating(n)}
-                  aria-label={`Rate ${n}`}
-                  className="p-0.5 disabled:opacity-50"
-                >
-                  <Star
-                    className={`h-6 w-6 transition-colors ${
-                      n <= (hover || myRating)
-                        ? "fill-green-accent text-green-accent"
-                        : "text-muted-foreground"
-                    }`}
-                  />
-                </button>
-              ))}
-            </div>
+        <div className="mt-4">
+          <p className="mb-2 text-sm font-semibold">{t("Your rating")}</p>
+          <div className="flex flex-wrap gap-1">
+            {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
+              <button
+                key={n}
+                disabled={busy}
+                onMouseEnter={() => setHover(n)}
+                onMouseLeave={() => setHover(0)}
+                onClick={() => submitRating(n)}
+                aria-label={`Rate ${n}`}
+                className="p-0.5 disabled:opacity-50"
+              >
+                <Star
+                  className={`h-6 w-6 transition-colors ${
+                    n <= (hover || myRating)
+                      ? "fill-green-accent text-green-accent"
+                      : "text-muted-foreground"
+                  }`}
+                />
+              </button>
+            ))}
           </div>
-        ) : (
-          <p className="mt-4 text-sm text-muted-foreground">
-            <Link to="/auth" className="font-semibold text-cyan-accent underline">
-              {t("Sign in")}
-            </Link>{" "}
-            {t("to rate and review this title.")}
-          </p>
-        )}
+        </div>
       </div>
 
-      {/* Comments */}
       <div className="mt-6">
         <h3 className="mb-3 text-base font-bold">
-          {t("Comments")} ({comments?.list.length ?? 0})
+          {t("Comments")} ({comments?.length ?? 0})
         </h3>
 
-        {user ? (
-          <div className="mb-5 flex gap-2">
+        <div className="mb-5 flex flex-col gap-2">
+          <input
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            maxLength={40}
+            placeholder={t("Your name (optional)")}
+            className="rounded-xl border border-border bg-surface px-3 py-2 text-sm outline-none focus:border-cyan-accent sm:max-w-xs"
+          />
+          <div className="flex gap-2">
             <textarea
               value={text}
               onChange={(e) => setText(e.target.value)}
@@ -180,48 +195,35 @@ export function RatingsComments({
               disabled={busy || text.trim().length < 2}
               className="flex items-center gap-2 self-end rounded-xl gradient-accent px-4 py-2 text-sm font-bold text-background disabled:opacity-50"
             >
-              {busy ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Send className="h-4 w-4" />
-              )}
+              {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
               {t("Post")}
             </button>
           </div>
-        ) : null}
+        </div>
 
         <ul className="flex flex-col gap-3">
-          {comments?.list.map((c) => (
-            <li
-              key={c.id}
-              className="rounded-xl border border-border bg-surface/40 p-3"
-            >
+          {comments?.map((c) => (
+            <li key={c.id} className="rounded-xl border border-border bg-surface/40 p-3">
               <div className="mb-1 flex items-center justify-between">
-                <span className="text-sm font-semibold">
-                  {comments.names[c.user_id] ?? "User"}
-                </span>
+                <span className="text-sm font-semibold">{c.author_name || t("Guest")}</span>
                 <span className="flex items-center gap-2 text-xs text-muted-foreground">
                   {new Date(c.created_at).toLocaleDateString()}
-                  {c.user_id === user?.id && (
+                  {deviceId && c.device_id === deviceId && (
                     <button
                       onClick={() => deleteComment(c.id)}
                       aria-label="Delete comment"
-                      className="text-muted-foreground hover:text-red-400"
+                      className="text-muted-foreground hover:text-destructive"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
                   )}
                 </span>
               </div>
-              <p className="whitespace-pre-wrap text-sm text-foreground/90">
-                {c.content}
-              </p>
+              <p className="whitespace-pre-wrap text-sm text-foreground/90">{c.content}</p>
             </li>
           ))}
-          {!comments?.list.length && (
-            <li className="text-sm text-muted-foreground">
-              {t("Be the first to comment.")}
-            </li>
+          {!comments?.length && (
+            <li className="text-sm text-muted-foreground">{t("Be the first to comment.")}</li>
           )}
         </ul>
       </div>
