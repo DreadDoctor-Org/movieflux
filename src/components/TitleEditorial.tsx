@@ -372,18 +372,16 @@ export function TitleEditorial({
             the options currently available to you, and the official trailer is free to play
             here either way.
           </p>
-          {link ? (
-            <p className="mt-2 text-sm">
-              <a
-                href={link}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                className="font-semibold text-cyan-accent hover:underline"
-              >
-                See the full country-by-country availability for {title}
-              </a>
-            </p>
-          ) : null}
+          <p className="mt-2 text-sm">
+            <a
+              href={watchUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-cyan-accent hover:underline"
+            >
+              Where to watch {title} — open the legal free streaming options
+            </a>
+          </p>
         </>
       ) : (
         <p className="mt-2 text-sm leading-relaxed text-foreground/80">
