@@ -1,4 +1,4 @@
-import { formatRuntime } from "@/lib/tmdb";
+import { formatRuntime, makeSlug } from "@/lib/tmdb";
 
 /**
  * Long-form, unique editorial content for a single movie or TV series.
@@ -188,7 +188,9 @@ export function TitleEditorial({
         ? data.release_dates?.results?.find((r) => r.iso_3166_1 === "US")
             ?.release_dates?.find((x) => x.certification)?.certification ?? null
         : data.content_ratings?.results?.find((r) => r.iso_3166_1 === "US")?.rating ?? null;
-  const { region, link, groups } = pickProviders(data);
+  const { region, groups } = pickProviders(data);
+  // Legal streaming destination: mirror this title's path on the streaming site.
+  const watchUrl = `https://moviesflux.vercel.app/${type === "tv" ? "tv" : "movie"}/${makeSlug(data.id, title)}`;
   const reviews = (data.reviews?.results ?? []).slice(0, 3);
   const rating = data.vote_average ? data.vote_average.toFixed(1) : null;
   const votes = data.vote_count ?? 0;
