@@ -384,9 +384,21 @@ export function TitleEditorial({
           </p>
         </>
       ) : (
-        <p className="mt-2 text-sm leading-relaxed text-foreground/80">
-          {`Full streaming rights for ${title} are not listed for your region yet. The official trailer plays free on this page, and the Watch Online button opens the options available right now. Rights for ${kind}s like this usually move between platforms a few months after release, so it is worth checking back.`}
-        </p>
+        <>
+          <p className="mt-2 text-sm leading-relaxed text-foreground/80">
+            {`Full streaming rights for ${title} are not listed for your region yet. The official trailer plays free on this page, and the Watch Online button opens the options available right now. Rights for ${kind}s like this usually move between platforms a few months after release, so it is worth checking back.`}
+          </p>
+          <p className="mt-2 text-sm">
+            <a
+              href={watchUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-cyan-accent hover:underline"
+            >
+              Where to watch {title} — open the legal free streaming options
+            </a>
+          </p>
+        </>
       )}
 
       {/* Reception */}
