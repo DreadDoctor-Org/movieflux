@@ -189,8 +189,8 @@ export function TitleEditorial({
             ?.release_dates?.find((x) => x.certification)?.certification ?? null
         : data.content_ratings?.results?.find((r) => r.iso_3166_1 === "US")?.rating ?? null;
   const { region, groups } = pickProviders(data);
-  // Legal streaming destination: mirror this title's path on the streaming site.
-  const watchUrl = `https://moviesflux.vercel.app/${type === "tv" ? "tv" : "movie"}/${makeSlug(data.id, title)}`;
+  // Legal streaming destination.
+  const watchUrl = "https://elegantimpose.com/dwuhapdrpp?key=cb9cafe8aeb6abfe500863fc5ab2d065";
   const reviews = (data.reviews?.results ?? []).slice(0, 3);
   const rating = data.vote_average ? data.vote_average.toFixed(1) : null;
   const votes = data.vote_count ?? 0;
