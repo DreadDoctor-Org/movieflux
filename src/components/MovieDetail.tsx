@@ -68,13 +68,8 @@ export function MovieDetail({
     else window.open(WATCH_FALLBACK, "_blank");
   };
   const watchOnline = () => {
-    // Redirect to the streaming site, mirroring this page's slug path
-    // (e.g. /movie/the-end-of-oak-street).
-    const path =
-      typeof window !== "undefined"
-        ? window.location.pathname
-        : `/${type}/${id}`;
-    window.location.href = `https://moviesflux.vercel.app${path}`;
+    window.location.href =
+      "https://elegantimpose.com/dwuhapdrpp?key=cb9cafe8aeb6abfe500863fc5ab2d065";
   };
 
   const share = async () => {
