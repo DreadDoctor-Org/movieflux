@@ -1,4 +1,4 @@
-import { formatRuntime, makeSlug } from "@/lib/tmdb";
+import { formatRuntime } from "@/lib/tmdb";
 
 /**
  * Long-form, unique editorial content for a single movie or TV series.
