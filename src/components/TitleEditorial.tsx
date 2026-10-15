@@ -246,8 +246,8 @@ export function TitleEditorial({
       groups.length
         ? `In ${region}, ${title} is available via ${groups
             .map((g) => `${g.names.join(", ")} (${g.label.toLowerCase()})`)
-            .join("; ")}. You can also start from the trailer and watch options on this page.`
-        : `Streaming availability for ${title} changes by country. Use the Watch Online button on this page to open the current options, and check back as new platforms add the ${kind}.`,
+            .join("; ")}. You can also download the free MovieFlux app to stream ${title} online in HD and watch it offline on your device.`
+        : `Streaming availability for ${title} changes by country. Download the free MovieFlux app to stream ${kind}s online in HD and download titles for offline watching — new platforms add ${kind}s all the time.`,
     ],
     rating
       ? [
@@ -368,9 +368,10 @@ export function TitleEditorial({
           </div>
           <p className="mt-3 text-sm leading-relaxed text-foreground/80">
             Availability is checked per country and can change without notice. If a platform
-            above is not in your region, the Watch Online button at the top of this page opens
-            the options currently available to you, and the official trailer is free to play
-            here either way.
+            above is not in your region, the Watch Online button at the top of this page takes
+            you straight to the free MovieFlux app — download it to stream movies and TV series
+            online in HD and save titles to your device for offline watching. The official
+            trailer is free to play here either way.
           </p>
           <p className="mt-2 text-sm">
             <a
@@ -379,14 +380,14 @@ export function TitleEditorial({
               rel="noopener noreferrer"
               className="font-semibold text-cyan-accent hover:underline"
             >
-              Where to watch {title} — open the legal free streaming options
+              Where to watch {title} online — download the free MovieFlux app for HD streaming & offline viewing
             </a>
           </p>
         </>
       ) : (
         <>
           <p className="mt-2 text-sm leading-relaxed text-foreground/80">
-            {`Full streaming rights for ${title} are not listed for your region yet. The official trailer plays free on this page, and the Watch Online button opens the options available right now. Rights for ${kind}s like this usually move between platforms a few months after release, so it is worth checking back.`}
+            {`Full streaming rights for ${title} are not listed for your region yet. The official trailer plays free on this page, and the Watch Online button takes you straight to the free MovieFlux app — download it to stream ${kind}s online in HD and save titles to your device for offline watching. Rights for ${kind}s like this usually move between platforms a few months after release, so it is worth checking back.`}
           </p>
           <p className="mt-2 text-sm">
             <a
@@ -395,7 +396,7 @@ export function TitleEditorial({
               rel="noopener noreferrer"
               className="font-semibold text-cyan-accent hover:underline"
             >
-              Where to watch {title} — open the legal free streaming options
+              Where to watch {title} online — download the free MovieFlux app for HD streaming & offline viewing
             </a>
           </p>
         </>

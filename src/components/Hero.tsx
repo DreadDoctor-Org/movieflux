@@ -207,6 +207,10 @@ export function Hero({ items }: { items: TmdbItem[] }) {
                 {t("More Info")}
               </Link>
             </div>
+
+            <p className="max-w-xl text-xs leading-relaxed text-muted-foreground">
+              {t("Stream movies and TV series online free in HD — download the free MovieFlux app to watch on any device and save titles for offline viewing.")}
+            </p>
           </motion.div>
         </AnimatePresence>
 
