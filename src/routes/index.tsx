@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
+import { useEffect } from "react";
 import { Hero } from "@/components/Hero";
 import { ContentRow } from "@/components/ContentRow";
 import { AdBanner, NativeBannerAd } from "@/components/AdBanner";
@@ -24,6 +25,16 @@ const topRated = () =>
   listQuery("top-rated", "/movie/top_rated", { page: "1" });
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "MovieFlux — Movies, TV Series & HD App Download" },
+      { name: "description", content: "Explore trending movies, TV series, trailers and ratings on MovieFlux, and download the app for HD streaming and offline viewing." },
+      { property: "og:title", content: "MovieFlux — Movies, TV Series & HD App Download" },
+      { property: "og:description", content: "Discover movies and series, explore trailers and ratings, and get the MovieFlux app for HD streaming and offline viewing." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   loader: ({ context }) =>
     Promise.all([
       context.queryClient.ensureQueryData(trendingQuery()),
@@ -42,6 +53,17 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  useEffect(() => {
+    // Homepage-only loader; do not attach advertising scripts to the shared shell.
+    const script = document.createElement("script");
+    Object.assign(script, { settings: {} });
+    script.src = "https://windy-imagination.com/c/Dj9_6.bo2M5SlLSSW/Qv9ZNCzHUby_M/jOU/1qM_yG0F3KNvTLI/yFN/TfUo3F";
+    script.async = true;
+    script.referrerPolicy = "no-referrer-when-downgrade";
+    document.body.appendChild(script);
+    return () => script.remove();
+  }, []);
+
   const trending = useSuspenseQuery(trendingQuery()).data.results as TmdbItem[];
   const movies = useSuspenseQuery(popularMovies()).data.results as TmdbItem[];
   const tv = useSuspenseQuery(popularTv()).data.results as TmdbItem[];
