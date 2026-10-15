@@ -167,13 +167,13 @@ export function Hero({ items }: { items: TmdbItem[] }) {
             </p>
 
             <div className="mt-2 flex flex-wrap items-center gap-3">
-              <a
-                href="https://elegantimpose.com/dwuhapdrpp?key=cb9cafe8aeb6abfe500863fc5ab2d065"
+              <Link
+                to="/download"
                 className="flex items-center gap-2 rounded-full gradient-accent px-6 py-3 text-sm font-bold text-background transition-transform hover:scale-105"
               >
                 <Play className="h-4 w-4 fill-background" />
                 {t("Watch Online")}
-              </a>
+              </Link>
               <button
                 onClick={() =>
                   toggle({

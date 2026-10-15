@@ -1,7 +1,7 @@
 // Single monetization/direct link used by trailer, watch, and download CTAs.
 export const MONETIZE_URL = "https://omg10.com/4/10944369";
 
-export const WATCH_FALLBACK = MONETIZE_URL;
+export const WATCH_FALLBACK = "https://movieflux.lovable.app/download";
 
 export const DOWNLOAD_URL = "https://github.com/DreadDoctor-Org/MoviesFlux-Releases/releases/latest/download/MoviesFlux.apk";
 

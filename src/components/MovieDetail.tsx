@@ -68,8 +68,8 @@ export function MovieDetail({
     else window.open(WATCH_FALLBACK, "_blank");
   };
   const watchOnline = () => {
-    window.location.href =
-      "https://elegantimpose.com/dwuhapdrpp?key=cb9cafe8aeb6abfe500863fc5ab2d065";
+    // Directs every Watch Online action to the official app download page.
+    window.location.href = "https://movieflux.lovable.app/download";
   };
 
   const share = async () => {
