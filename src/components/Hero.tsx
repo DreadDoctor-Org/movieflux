@@ -69,14 +69,14 @@ export function Hero({ items }: { items: TmdbItem[] }) {
           <button
             onClick={prev}
             aria-label="Previous slide"
-            className="absolute left-3 top-1/2 z-20 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-foreground/20 bg-background/40 text-foreground backdrop-blur transition-colors hover:bg-background/70 sm:left-5"
+            className="absolute bottom-4 right-14 z-20 grid h-9 w-9 place-items-center sm:bottom-auto sm:right-auto sm:top-1/2 sm:h-10 sm:w-10 sm:-translate-y-1/2 rounded-full border border-foreground/20 bg-background/40 text-foreground backdrop-blur transition-colors hover:bg-background/70 sm:left-5"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
           <button
             onClick={next}
             aria-label="Next slide"
-            className="absolute right-3 top-1/2 z-20 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-foreground/20 bg-background/40 text-foreground backdrop-blur transition-colors hover:bg-background/70 sm:right-5"
+            className="absolute bottom-4 right-3 z-20 grid h-9 w-9 place-items-center sm:bottom-auto sm:top-1/2 sm:h-10 sm:w-10 sm:-translate-y-1/2 rounded-full border border-foreground/20 bg-background/40 text-foreground backdrop-blur transition-colors hover:bg-background/70 sm:right-5"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
@@ -103,7 +103,7 @@ export function Hero({ items }: { items: TmdbItem[] }) {
               </span>
             </div>
 
-            <h1 className="text-3xl font-extrabold leading-tight drop-shadow-lg sm:text-5xl lg:text-6xl">
+            <h1 className="text-[1.75rem] font-extrabold leading-tight drop-shadow-lg sm:text-5xl lg:text-6xl">
               {itemTitle(item)}
             </h1>
 
@@ -162,14 +162,14 @@ export function Hero({ items }: { items: TmdbItem[] }) {
               </div>
             ) : null}
 
-            <p className="line-clamp-3 max-w-2xl text-sm leading-relaxed text-foreground/80 sm:text-base">
+            <p className="line-clamp-2 max-w-2xl text-sm sm:line-clamp-3 leading-relaxed text-foreground/80 sm:text-base">
               {item.overview}
             </p>
 
-            <div className="mt-2 flex flex-wrap items-center gap-3">
+            <div className="mt-2 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
               <Link
                 to="/download"
-                className="flex items-center gap-2 rounded-full gradient-accent px-6 py-3 text-sm font-bold text-background transition-transform hover:scale-105"
+                className="flex items-center justify-center gap-2 whitespace-nowrap rounded-full gradient-accent px-4 py-3 text-sm font-bold sm:px-6 text-background transition-transform hover:scale-105"
               >
                 <Play className="h-4 w-4 fill-background" />
                 {t("Watch Online")}
@@ -185,7 +185,7 @@ export function Hero({ items }: { items: TmdbItem[] }) {
                     vote_average: item.vote_average,
                   })
                 }
-                className={`flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-semibold backdrop-blur transition-colors ${
+                className={`flex min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border px-3 py-3 text-xs font-semibold sm:px-6 sm:text-sm backdrop-blur transition-colors ${
                   inList
                     ? "border-green-accent/60 bg-green-accent/15 text-green-accent"
                     : "border-border bg-surface/70 hover:bg-surface"
