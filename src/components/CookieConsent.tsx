@@ -35,10 +35,10 @@ export function CookieConsent() {
           transition={{ duration: 0.25, ease: "easeOut" }}
           role="dialog"
           aria-label="Cookie consent"
-          className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-3xl rounded-2xl border border-border bg-card/95 p-4 shadow-2xl backdrop-blur sm:inset-x-6 sm:p-5"
+          className="fixed inset-x-2 bottom-2 z-[60] mx-auto max-w-3xl rounded-2xl border border-border bg-card/95 p-3 shadow-2xl backdrop-blur sm:inset-x-6 sm:p-5"
         >
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Cookie className="h-6 w-6 shrink-0 text-cyan-accent" />
+          <div className="flex flex-col gap-2 sm:gap-3 sm:flex-row sm:items-center">
+            <Cookie className="hidden h-6 w-6 shrink-0 sm:block text-cyan-accent" />
             <p className="min-w-0 flex-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">
               We use cookies to keep you signed in, remember your watchlist and
               measure ad performance. See our{" "}
