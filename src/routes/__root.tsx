@@ -81,25 +81,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "MovieFlux — Stream Movies & TV Series" },
-      {
-        name: "description",
-        content:
-          "MovieFlux — watch trending movies, TV series, and animation with trailers, ratings, and cast. A premium dark streaming experience.",
-      },
       { name: "author", content: "MovieFlux" },
-      { property: "og:title", content: "MovieFlux — Stream Movies & TV Series" },
-      {
-        property: "og:description",
-        content: "Watch trending movies, TV series, and animation on MovieFlux.",
-      },
+      { property: "og:site_name", content: "MovieFlux" },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
-      { name: "twitter:title", content: "MovieFlux — Stream Movies & TV Series" },
-      { name: "description", content: "MovieFlux is a dark-themed web app for streaming movies and TV series with real video playback." },
-      { property: "og:description", content: "MovieFlux is a dark-themed web app for streaming movies and TV series with real video playback." },
-      { name: "twitter:description", content: "MovieFlux is a dark-themed web app for streaming movies and TV series with real video playback." },
       { name: "google-site-verification", content: "OrB_yO3HdSeSBSF00CRYRKeFWIBZ5v5Obp9B6P9n_aE" },
       { name: "msvalidate.01", content: "0EDCBD823A6BF6FC9A40E3C272425870" },
       { name: "monetag", content: "0a7233895380017df12d08f3c5801e6c" },
@@ -141,6 +125,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
     ],
     scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "@id": "https://movieflux.lovable.app/#website",
+          name: "MovieFlux",
+          alternateName: "MoviesFlux",
+          url: "https://movieflux.lovable.app/",
+          description: "Movie and TV discovery, trailers, ratings, streaming guides and the MovieFlux Android APK download.",
+        }),
+      },
       {
         src: "https://analytics.ahrefs.com/analytics.js",
         async: true,
