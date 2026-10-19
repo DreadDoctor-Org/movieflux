@@ -2,9 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { buildAllLinks, buildEpisodeLinks } from "@/lib/feed.functions";
 import { publishedBlogSlugs } from "@/lib/blog.functions";
+import { GENRE_CATEGORIES } from "@/lib/genres";
+import { escapeXml } from "@/lib/crawl";
 
 
 const BASE_URL = "https://movieflux.lovable.app";
+let cachedXml: { xml: string; expires: number } | undefined;
+let inFlight: Promise<string> | undefined;
 
 interface SitemapEntry {
   loc: string;
@@ -16,19 +20,22 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
+        if (cachedXml && cachedXml.expires > Date.now()) {
+          return sitemapResponse(cachedXml.xml);
+        }
+        const generate = async () => {
         const staticEntries: SitemapEntry[] = [
           { loc: `${BASE_URL}/`, changefreq: "daily", priority: "1.0" },
           { loc: `${BASE_URL}/movies`, changefreq: "daily", priority: "0.9" },
+          { loc: `${BASE_URL}/trending`, changefreq: "daily", priority: "0.9" },
           { loc: `${BASE_URL}/upcoming`, changefreq: "daily", priority: "0.9" },
           { loc: `${BASE_URL}/tv`, changefreq: "daily", priority: "0.9" },
           { loc: `${BASE_URL}/animation`, changefreq: "weekly", priority: "0.8" },
           { loc: `${BASE_URL}/most-watched`, changefreq: "weekly", priority: "0.8" },
           { loc: `${BASE_URL}/rankings`, changefreq: "weekly", priority: "0.8" },
-          { loc: `${BASE_URL}/search`, changefreq: "weekly", priority: "0.5" },
           { loc: `${BASE_URL}/download`, changefreq: "weekly", priority: "0.9" },
           { loc: `${BASE_URL}/feed`, changefreq: "hourly", priority: "0.9" },
           { loc: `${BASE_URL}/blog`, changefreq: "daily", priority: "0.8" },
-          { loc: `${BASE_URL}/watchlist`, changefreq: "monthly", priority: "0.4" },
           { loc: `${BASE_URL}/about`, changefreq: "monthly", priority: "0.4" },
 
           { loc: `${BASE_URL}/privacy-policy`, changefreq: "monthly", priority: "0.3" },
@@ -38,19 +45,19 @@ export const Route = createFileRoute("/sitemap.xml")({
           { loc: `${BASE_URL}/contact`, changefreq: "monthly", priority: "0.4" },
         ];
 
-        // Dynamic detail pages so every movie/TV title is crawlable.
-        let dynamicEntries: SitemapEntry[] = [];
-        try {
+        staticEntries.push(...GENRE_CATEGORIES.map((genre) => ({
+          loc: `${BASE_URL}/genre/${genre.slug}`, changefreq: "weekly" as const, priority: "0.8",
+        })));
+        // Include the same 30 discover pages supported by category infinite scroll.
+        // Catalogue requests share their cache, including repeated TV pages.
+        const [links, episodeLinks, slugs] = await Promise.all([
+          buildAllLinks(30), buildEpisodeLinks(4, 60), publishedBlogSlugs(),
+        ]);
+        let dynamicEntries: SitemapEntry[];
           // Guard against slow upstream calls so the sitemap always responds
           // quickly — Search Console reports "could not be read" on timeouts.
           // buildAllLinks paginates discover/movie + discover/tv (same source
           // as the homepage infinite scroll) so every reachable title is listed.
-          const [links, episodeLinks] = await Promise.race([
-            Promise.all([buildAllLinks(20), buildEpisodeLinks(4, 60)]),
-            new Promise<never>((_, reject) =>
-              setTimeout(() => reject(new Error("sitemap feed timeout")), 18000),
-            ),
-          ]);
           const seen = new Set<string>();
           dynamicEntries = [...links, ...episodeLinks]
             .filter((i) => {
@@ -63,13 +70,8 @@ export const Route = createFileRoute("/sitemap.xml")({
               changefreq: "weekly" as const,
               priority: i.link.includes("?s=") ? "0.6" : "0.7",
             }));
-        } catch {
-          dynamicEntries = [];
-        }
 
         // Published blog articles.
-        try {
-          const slugs = await publishedBlogSlugs();
           dynamicEntries.push(
             ...slugs.map((s) => ({
               loc: `${BASE_URL}/blog/${s}`,
@@ -77,18 +79,16 @@ export const Route = createFileRoute("/sitemap.xml")({
               priority: "0.7",
             })),
           );
-        } catch {
-          /* ignore */
-        }
 
 
 
-        const entries = [...staticEntries, ...dynamicEntries];
+        const entries = [...new Map([...staticEntries, ...dynamicEntries]
+          .map((entry) => [entry.loc, entry])).values()];
 
         const urls = entries.map((e) =>
           [
             `  <url>`,
-            `    <loc>${e.loc.replace(/&/g, "&amp;")}</loc>`,
+            `    <loc>${escapeXml(e.loc)}</loc>`,
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,
             `  </url>`,
@@ -104,13 +104,26 @@ export const Route = createFileRoute("/sitemap.xml")({
           `</urlset>`,
         ].join("\n");
 
-        return new Response(xml, {
-          headers: {
-            "Content-Type": "application/xml",
-            "Cache-Control": "public, max-age=3600",
-          },
-        });
+        cachedXml = { xml, expires: Date.now() + 10 * 60 * 1000 };
+        return xml;
+        };
+        if (!inFlight) inFlight = generate();
+        try {
+          return sitemapResponse(await inFlight);
+        } catch (error) {
+          console.error("Sitemap generation failed", error instanceof Error ? error.message : "Unknown failure");
+          return new Response("Sitemap temporarily unavailable", {
+            status: 503, headers: { "Retry-After": "60", "Cache-Control": "no-store" },
+          });
+        } finally { inFlight = undefined; }
       },
     },
   },
 });
+
+function sitemapResponse(xml: string) {
+  return new Response(xml, { headers: {
+    "Content-Type": "application/xml; charset=utf-8",
+    "Cache-Control": "public, max-age=600",
+  } });
+}

@@ -24,6 +24,7 @@ export const Route = createFileRoute("/feed")({
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://movieflux.lovable.app/feed" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "canonical", href: "https://movieflux.lovable.app/feed" },
