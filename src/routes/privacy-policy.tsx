@@ -1,25 +1,9 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LegalPage } from "@/components/LegalPage";
 
 export const Route = createFileRoute("/privacy-policy")({
-  head: () => ({
-    meta: [
-      { title: "Privacy Policy — MovieFlux" },
-      {
-        name: "description",
-        content:
-          "How MovieFlux collects, uses and protects your data: account details, watchlists, cookies, advertising partners and your privacy rights.",
-      },
-      { property: "og:title", content: "Privacy Policy — MovieFlux" },
-      {
-        property: "og:description",
-        content:
-          "How MovieFlux collects, uses and protects your data, including cookies and advertising partners.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () => pageHead("Privacy Policy \u2014 MovieFlux", "Read how MovieFlux handles personal information, cookies, analytics and third-party services.", "/privacy-policy", true),
   component: () => (
     <LegalPage title="Privacy Policy">
       <p>

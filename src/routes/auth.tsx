@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { useState } from "react";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { z } from "zod";
@@ -14,16 +15,7 @@ export const Route = createFileRoute("/auth")({
     return next ? { next } : {};
   },
 
-  head: () => ({
-    meta: [
-      { title: "Sign In — MovieFlux" },
-      {
-        name: "description",
-        content: "Sign in to MovieFlux to rate, review and save your favourite movies and TV series.",
-      },
-      { name: "robots", content: "noindex" },
-    ],
-  }),
+  head: () => pageHead("Sign In \u2014 MovieFlux", "Sign in to your MovieFlux account. Ratings and comments are also available to guests.", "/auth", false),
   component: AuthPage,
 });
 

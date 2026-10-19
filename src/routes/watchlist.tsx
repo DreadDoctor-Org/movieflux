@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { Bookmark, Play, Trash2, Star, Tv, Film } from "lucide-react";
@@ -6,21 +7,7 @@ import { poster, makeSlug } from "@/lib/tmdb";
 import { AdBanner, NativeBannerAd } from "@/components/AdBanner";
 
 export const Route = createFileRoute("/watchlist")({
-  head: () => ({
-    meta: [
-      { title: "My Watchlist — MovieFlux" },
-      {
-        name: "description",
-        content:
-          "Your saved movies and TV series on MovieFlux. Manage your watchlist and pick up where you left off.",
-      },
-      { property: "og:title", content: "My Watchlist — MovieFlux" },
-      {
-        property: "og:description",
-        content: "Your saved movies and TV series on MovieFlux.",
-      },
-    ],
-  }),
+  head: () => pageHead("My Watchlist \u2014 Saved Movies & TV Series | MovieFlux", "Your saved movies and TV series on this device. Manage your MovieFlux watchlist and explore title details.", "/watchlist", false),
   component: WatchlistPage,
 });
 

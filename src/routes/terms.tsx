@@ -1,25 +1,9 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { LegalPage } from "@/components/LegalPage";
 
 export const Route = createFileRoute("/terms")({
-  head: () => ({
-    meta: [
-      { title: "Terms and Conditions — MovieFlux" },
-      {
-        name: "description",
-        content:
-          "The terms that govern your use of MovieFlux: acceptable use, accounts, user content, third-party links, advertising and liability.",
-      },
-      { property: "og:title", content: "Terms and Conditions — MovieFlux" },
-      {
-        property: "og:description",
-        content:
-          "The terms governing your use of MovieFlux, including accounts, user content and third-party links.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () => pageHead("Terms and Conditions \u2014 MovieFlux", "Read the terms governing use of MovieFlux, its movie information, third-party links and community features.", "/terms", true),
   component: () => (
     <LegalPage title="Terms and Conditions">
       <p>

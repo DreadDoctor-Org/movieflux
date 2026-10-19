@@ -1,25 +1,9 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { LegalPage } from "@/components/LegalPage";
 
 export const Route = createFileRoute("/dmca")({
-  head: () => ({
-    meta: [
-      { title: "DMCA & Copyright Notice — MovieFlux" },
-      {
-        name: "description",
-        content:
-          "How to submit a copyright or DMCA takedown notice to MovieFlux, what your notice must include, and how we respond.",
-      },
-      { property: "og:title", content: "DMCA & Copyright Notice — MovieFlux" },
-      {
-        property: "og:description",
-        content:
-          "Submit a copyright or DMCA takedown notice to MovieFlux and see how we handle requests.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () => pageHead("DMCA & Copyright Notice \u2014 MovieFlux", "Read MovieFlux copyright information and how to report a copyright concern or request a correction.", "/dmca", true),
   component: () => (
     <LegalPage title="DMCA & Copyright">
       <p>

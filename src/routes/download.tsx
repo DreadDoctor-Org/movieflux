@@ -3,20 +3,22 @@ import { motion } from "framer-motion";
 import { Smartphone, Tv, Download, Check, ShieldCheck, Zap, Globe, Star } from "lucide-react";
 import { AdBanner } from "@/components/AdBanner";
 
-// Replace with the hosted APK URL once provided.
+// Official release link; preserve the same APK destination for all devices.
 export const APK_URL = "https://github.com/DreadDoctor-Org/MoviesFlux-Releases/releases/latest/download/MoviesFlux.apk";
 const PAGE_URL = "https://movieflux.lovable.app/download";
-const TITLE = "MovieFlux APK Download (Latest Version) — Best Free App to Watch Movies Online";
+const TITLE = "MovieFlux APK Download (MoviesFlux) — Android & Firestick";
 const DESC =
-  "Download the MovieFlux APK for Android, phones, tablets and Android TV. The best free app to stream movies, TV series and anime in HD, with downloads and offline watching — a top MovieBox alternative.";
+  "Download MovieFlux APK (MoviesFlux) for Android and Firestick. Stream movies, TV series and anime in HD, download for offline watching. APK size: 66.58 MB.";
 
 const FAQ = [
+  ["Is MoviesFlux APK the same as MovieFlux APK?", "This page is the MovieFlux download page. The Android release file is named MoviesFlux.apk and is hosted in the MoviesFlux-Releases repository linked by the Download APK button."],
+  ["How large is the MovieFlux APK?", "The app download size is 66.58 MB. Use a stable connection and leave additional storage space for installation and any movies you save for offline watching."],
   ["Is the MovieFlux app free to download?", "Yes. The MovieFlux APK is completely free to download and install on Android phones, tablets and Android TV. No credit card or subscription is required."],
   ["How do I install the MovieFlux APK on Android?", "Tap Download APK, open the downloaded file, allow installation from your browser when Android asks (Settings → Install unknown apps), then tap Install and open MovieFlux."],
   ["Is MovieFlux a good MovieBox alternative?", "MovieFlux is built as a lightweight MovieBox alternative: trending movies, TV series and anime with full season and episode lists, HD streaming, movie downloads for offline watching, ratings, a personal watchlist and fast search in one app."],
   ["What is the best app to watch movies online?", "The best movie app is one that is free, fast and always up to date. MovieFlux shows what is trending, upcoming and most watched every day, streams movies, TV series and anime in HD, and lets you download titles to watch offline."],
   ["Does MovieFlux work on Android TV and Firestick?", "Yes. The same APK can be sideloaded on Android TV boxes, smart TVs running Android TV and Amazon Fire TV / Firestick devices."],
-  ["Can I use MovieFlux on iPhone or PC?", "On iPhone, iPad and PC you can use MovieFlux directly in your browser at movieflux.lovable.app — it works like an app and syncs your watchlist when you sign in."],
+  ["Can I install the MovieFlux APK on iPhone or PC?", "An APK is an Android installation file, not an iPhone or Windows installer. You can browse movie details, ratings and your device's watchlist on the MovieFlux website; this download is for Android and Fire TV devices."],
 ];
 
 export const Route = createFileRoute("/download")({
@@ -27,7 +29,7 @@ export const Route = createFileRoute("/download")({
       {
         name: "keywords",
         content:
-          "MovieFlux APK, MovieFlux app download, MovieFlux download, best app to watch movies online, free movie app, MovieBox alternative, MovieBox APK alternative, best movie apps 2026, watch movies online free app, movie streaming app android, Android TV movie APK, Firestick movie app",
+          "MovieFlux APK, MoviesFlux APK, MovieFlux app download, movie APK download, free movie apps, Android movie app, Firestick movie app, offline movie downloads, MovieBox alternative",
       },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },
@@ -45,8 +47,11 @@ export const Route = createFileRoute("/download")({
           "@context": "https://schema.org",
           "@type": "MobileApplication",
           name: "MovieFlux",
+          alternateName: "MoviesFlux",
+          fileSize: "66.58 MB",
           operatingSystem: "Android 6.0+, Android TV",
           applicationCategory: "EntertainmentApplication",
+          featureList: "HD movie, TV series and anime streaming; movie details and ratings; downloads for offline watching",
           url: PAGE_URL,
           description: DESC,
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
@@ -91,6 +96,10 @@ function DownloadPage() {
             TV series and anime in HD, download titles to watch offline, browse full movie details
             and ratings — all free.
           </p>
+          <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
+            Looking for MoviesFlux APK? The release file is <strong>MoviesFlux.apk</strong>.
+            Download it below for Android or Firestick; the app size is 66.58 MB.
+          </p>
 
           <div className="mt-8 grid gap-8 md:grid-cols-[auto_1fr] md:items-center">
             <div className="mx-auto rounded-2xl bg-surface p-4 ring-1 ring-border">
@@ -131,7 +140,7 @@ function DownloadPage() {
 
         <article className="mt-10 space-y-8 text-sm leading-relaxed text-foreground/80 sm:text-base">
           <section>
-            <h2 className="mb-3 text-2xl font-bold text-foreground">The best app to watch movies online in 2026</h2>
+            <h2 className="mb-3 text-2xl font-bold text-foreground">A free movie app for HD streaming and offline watching</h2>
             <p>
               Looking for the best free movie app? MovieFlux brings together everything you need in
               one place: daily trending movies, the most watched TV series and anime, upcoming
@@ -147,7 +156,7 @@ function DownloadPage() {
               Many viewers search for a MovieBox alternative that is lighter, quicker and less
               cluttered. MovieFlux focuses on speed and discovery: instant search suggestions, every
               season and episode listed for TV shows, smooth HD streaming built right into the app,
-              offline downloads and a watchlist that follows you across devices.
+              offline movie downloads, movie details and ratings.
             </p>
             <div className="mt-4 overflow-x-auto">
               <table className="w-full min-w-[480px] border-collapse text-left text-sm">
@@ -192,6 +201,24 @@ function DownloadPage() {
             <p className="mt-3">
               On Android TV or Firestick, install the free <em>Downloader</em> app, enter
               movieflux.lovable.app/download and install the APK the same way.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="mb-3 text-2xl font-bold text-foreground">Movie APK download: Android, Firestick and offline viewing</h2>
+            <p>
+              Use the Download APK button to get the Android file from the linked GitHub release,
+              rather than an unrelated movie APK mirror. Install it on your Android phone, tablet,
+              Android TV or Firestick, then open MovieFlux to browse movies, TV series and anime.
+              Streaming needs an internet connection; offline watching uses a title you have already
+              downloaded inside the app. Available titles and download options can vary.
+            </p>
+            <p className="mt-3">
+              If the file will not install, check that the download has finished, that you have free
+              storage, and that installation is allowed for the browser or Downloader app you used.
+              Only allow unknown-app installation for a source you trust, and turn that permission
+              off again afterwards. Updating the app and downloading a movie are separate actions:
+              this page supplies the app installer, while movie downloads happen inside MovieFlux.
             </p>
           </section>
 

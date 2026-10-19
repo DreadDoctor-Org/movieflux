@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -7,9 +8,7 @@ import { getPostById, isAdmin, savePost } from "@/lib/blog.functions";
 import { useUser } from "@/lib/use-user";
 
 export const Route = createFileRoute("/blog/admin/$id")({
-  head: () => ({
-    meta: [{ title: "Edit article | MovieFlux" }, { name: "robots", content: "noindex, nofollow" }],
-  }),
+  head: () => pageHead("Edit Article \u2014 MovieFlux", "Restricted MovieFlux article editor for administrators.", "/blog/admin", false),
   component: BlogEditor,
 });
 

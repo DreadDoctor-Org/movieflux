@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 
-const BASE = "https://api.themoviedb.org/3";
+import { fetchCatalog } from "./catalog.server";
 
 // Short-lived in-process cache: popular list/detail responses are requested by
 // every visitor, so this removes most upstream round-trips and cuts TTFB.
@@ -19,31 +19,6 @@ function writeMemo(key: string, data: unknown) {
   memo.set(key, { at: Date.now(), data });
 }
 
-async function tmdbFetch(path: string, params: Record<string, string> = {}) {
-  const key = process.env.TMDB_API_KEY;
-  if (!key) throw new Error("TMDB API key not configured");
-
-  const url = new URL(BASE + path);
-  for (const [k, v] of Object.entries(params)) {
-    if (v != null && v !== "") url.searchParams.set(k, v);
-  }
-
-  const headers: Record<string, string> = { accept: "application/json" };
-  // v4 read access tokens are JWTs (start with "eyJ"); v3 keys use api_key query.
-  if (key.startsWith("eyJ")) {
-    headers.Authorization = `Bearer ${key}`;
-  } else {
-    url.searchParams.set("api_key", key);
-  }
-
-  const res = await fetch(url.toString(), { headers });
-  if (!res.ok) {
-    const body = await res.text();
-    throw new Error(`TMDB ${res.status}: ${body.slice(0, 200)}`);
-  }
-  return res.json();
-}
-
 const ALLOWED = /^\/(trending|movie|tv|discover|search|genre|person)\b/;
 
 export const tmdbRequest = createServerFn({ method: "GET" })
@@ -57,7 +32,7 @@ export const tmdbRequest = createServerFn({ method: "GET" })
     const key = data.path + "?" + new URLSearchParams(data.params).toString();
     const cached = readMemo(key);
     if (cached !== undefined) return cached;
-    const fresh = await tmdbFetch(data.path, data.params);
+    const fresh = await fetchCatalog(data.path, data.params);
     writeMemo(key, fresh);
     return fresh;
   });

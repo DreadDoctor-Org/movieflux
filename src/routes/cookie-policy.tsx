@@ -1,25 +1,9 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { LegalPage } from "@/components/LegalPage";
 
 export const Route = createFileRoute("/cookie-policy")({
-  head: () => ({
-    meta: [
-      { title: "Cookie Policy — MovieFlux" },
-      {
-        name: "description",
-        content:
-          "Which cookies MovieFlux uses for sign-in, preferences, analytics and advertising, and how you can control or remove them.",
-      },
-      { property: "og:title", content: "Cookie Policy — MovieFlux" },
-      {
-        property: "og:description",
-        content:
-          "The cookies MovieFlux uses for sign-in, preferences, analytics and advertising, and how to control them.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () => pageHead("Cookie Policy \u2014 MovieFlux", "Learn about cookies, local storage, advertising and analytics on MovieFlux and your choices.", "/cookie-policy", true),
   component: () => (
     <LegalPage title="Cookie Policy">
       <p>

@@ -1,12 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
+import { pageHead } from "@/lib/seo";
 import { Hero } from "@/components/Hero";
 import { ContentRow } from "@/components/ContentRow";
 import { AdBanner, NativeBannerAd } from "@/components/AdBanner";
 import { InfiniteMovies } from "@/components/InfiniteMovies";
 import {
   trendingQuery,
+  backdrop,
   listQuery,
   type TmdbItem,
 } from "@/lib/tmdb";
@@ -25,16 +27,15 @@ const topRated = () =>
   listQuery("top-rated", "/movie/top_rated", { page: "1" });
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "MovieFlux — Movies, TV Series & HD App Download" },
-      { name: "description", content: "Explore trending movies, TV series, trailers and ratings on MovieFlux, and download the app for HD streaming and offline viewing." },
-      { property: "og:title", content: "MovieFlux — Movies, TV Series & HD App Download" },
-      { property: "og:description", content: "Discover movies and series, explore trailers and ratings, and get the MovieFlux app for HD streaming and offline viewing." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: ({ loaderData }) => {
+    const head = pageHead("MovieFlux — Movies, TV Series & Android APK Download", "Explore movie and TV trailers, cast, ratings and streaming guides. Download MovieFlux APK for HD movies, anime and offline watching on Android.", "/");
+    const image = backdrop((loaderData?.[0]?.results as TmdbItem[] | undefined)?.find((item) => item.backdrop_path)?.backdrop_path, "w1280");
+    return {
+      ...head,
+      meta: [...head.meta, ...(image ? [{ property: "og:image", content: image }, { name: "twitter:image", content: image }] : [])],
+      links: [...head.links, ...(image ? [{ rel: "preload", as: "image", href: image, fetchPriority: "high" as const }] : []),
+    };
+  },
   loader: ({ context }) =>
     Promise.all([
       context.queryClient.ensureQueryData(trendingQuery()),

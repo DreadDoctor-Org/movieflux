@@ -1,25 +1,9 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { LegalPage } from "@/components/LegalPage";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About MovieFlux — Who We Are" },
-      {
-        name: "description",
-        content:
-          "Learn about MovieFlux, a dark-themed discovery platform for trending movies, TV series and animation with trailers, ratings and cast details.",
-      },
-      { property: "og:title", content: "About MovieFlux — Who We Are" },
-      {
-        property: "og:description",
-        content:
-          "MovieFlux helps you discover trending movies, series and animation with trailers, ratings and cast details.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () => pageHead("About MovieFlux \u2014 Movie Discovery & Android App", "Learn about MovieFlux: movie and TV discovery, trailers, cast and ratings, plus the Android app for HD streaming and offline watching.", "/about", true),
   component: () => (
     <LegalPage title="About MovieFlux">
       <p>
