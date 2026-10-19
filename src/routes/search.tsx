@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -12,7 +13,7 @@ import {
 } from "@/lib/tmdb";
 
 export const Route = createFileRoute("/search")({
-  head: () => ({ meta: [{ title: "Search — MovieFlux" }] }),
+  head: () => pageHead("Search Movies & TV Series | MovieFlux", "Find movies and TV series by title, then filter by genre and release year to explore ratings, cast and trailers.", "/search", false),
   validateSearch: (s: Record<string, unknown>) => ({
     q: typeof s.q === "string" ? s.q : "",
   }),

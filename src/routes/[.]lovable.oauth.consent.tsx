@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useState } from "react";
 import { Film, Loader2 } from "lucide-react";
@@ -39,7 +40,7 @@ export const Route = createFileRoute("/.lovable/oauth/consent")({
     return data;
   },
   component: Consent,
-  head: () => ({ meta: [{ title: "Authorize access — MovieFlux" }, { name: "robots", content: "noindex" }] }),
+  head: () => pageHead("Authorize Access \u2014 MovieFlux", "Review a request to connect an application to your MovieFlux account.", "/.lovable/oauth/consent", false),
   errorComponent: ({ error }) => (
     <main className="flex min-h-[60vh] items-center justify-center px-4 text-center">
       <p className="text-muted-foreground">

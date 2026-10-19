@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { z } from "zod";
@@ -7,16 +8,7 @@ import { useUser } from "@/lib/use-user";
 
 export const Route = createFileRoute("/profile")({
   ssr: false,
-  head: () => ({
-    meta: [
-      { title: "My Profile — MovieFlux" },
-      {
-        name: "description",
-        content: "Manage your MovieFlux profile, avatar, username, email and password.",
-      },
-      { name: "robots", content: "noindex" },
-    ],
-  }),
+  head: () => pageHead("My Profile \u2014 MovieFlux", "Manage your MovieFlux account information and profile settings.", "/profile", false),
   component: ProfilePage,
 });
 

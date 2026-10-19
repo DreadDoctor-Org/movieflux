@@ -1,25 +1,9 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { LegalPage } from "@/components/LegalPage";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact MovieFlux — Support & Enquiries" },
-      {
-        name: "description",
-        content:
-          "Get in touch with the MovieFlux team about support questions, corrections, advertising enquiries or copyright notices.",
-      },
-      { property: "og:title", content: "Contact MovieFlux — Support & Enquiries" },
-      {
-        property: "og:description",
-        content:
-          "Reach the MovieFlux team for support, corrections, advertising or copyright notices.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () => pageHead("Contact MovieFlux \u2014 Support & Enquiries", "Contact MovieFlux about app support, corrections, advertising enquiries and copyright concerns.", "/contact", true),
   component: () => (
     <LegalPage title="Contact Us">
       <p>

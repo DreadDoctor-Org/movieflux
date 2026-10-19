@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
@@ -10,12 +11,7 @@ const ADMIN_EMAIL = "ianwafulamukanda@gmail.com";
 
 export const Route = createFileRoute("/admin/login")({
   ssr: false,
-  head: () => ({
-    meta: [
-      { title: "Admin sign in | MovieFlux" },
-      { name: "robots", content: "noindex, nofollow" },
-    ],
-  }),
+  head: () => pageHead("Admin Sign In \u2014 MovieFlux", "Restricted MovieFlux administrator sign-in for article management.", "/admin/login", false),
   component: AdminLogin,
 });
 

@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Star } from "lucide-react";
@@ -13,7 +14,7 @@ import {
 const q = () => listQuery("rankings", "/movie/top_rated", { page: "1" });
 
 export const Route = createFileRoute("/rankings")({
-  head: () => ({ meta: [{ title: "Rankings — MovieFlux" }] }),
+  head: () => pageHead("Top-Rated Movies \u2014 Audience Ratings & Rankings | MovieFlux", "Explore top-rated movies ranked by audience scores. Compare ratings, release years, cast, trailers and where-to-watch guides on MovieFlux.", "/rankings", true),
   loader: ({ context }) => context.queryClient.ensureQueryData(q()),
   component: Rankings,
   errorComponent: ({ error }) => (

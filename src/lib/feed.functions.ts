@@ -2,21 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { fetchCatalog } from "./catalog.server";
 import { crawlSlug } from "./crawl";
 
-const BASE = "https://api.themoviedb.org/3";
 const IMG = "https://image.tmdb.org/t/p";
-
-async function tmdbFetch(path: string, params: Record<string, string> = {}) {
-  const key = process.env.TMDB_API_KEY;
-  if (!key) throw new Error("Catalogue unavailable");
-  const url = new URL(BASE + path);
-  for (const [k, v] of Object.entries(params)) {
-    if (v != null && v !== "") url.searchParams.set(k, v);
-  }
-  const headers: Record<string, string> = { accept: "application/json" };
-  if (key.startsWith("eyJ")) headers.Authorization = `Bearer ${key}`;
-  else url.searchParams.set("api_key", key);
-  return fetchCatalog(path, params);
-}
+const tmdbFetch = fetchCatalog;
 
 export interface FeedItem {
   id: number;
@@ -45,14 +32,6 @@ interface RawItem {
 }
 
 const BASE_URL = "https://movieflux.lovable.app";
-
-const slugify = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "")
-    .slice(0, 80) || "title";
 
 export interface SitemapLink {
   link: string;
