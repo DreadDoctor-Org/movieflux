@@ -72,16 +72,21 @@ export const getPublishedPost = createServerFn({ method: "GET" })
 
 /** Slugs for the sitemap. */
 export async function publishedBlogSlugs(): Promise<string[]> {
-  try {
-    const { data } = await publicClient()
+  const client = publicClient();
+  const slugs: string[] = [];
+  const batchSize = 1000;
+  for (let offset = 0; ; offset += batchSize) {
+    const { data, error } = await client
       .from("blog_posts")
       .select("slug")
       .eq("status", "published")
-      .limit(2000);
-    return (data ?? []).map((r) => r.slug as string);
-  } catch {
-    return [];
+      .order("id")
+      .range(offset, offset + batchSize - 1);
+    if (error) throw new Error("Published article list unavailable");
+    slugs.push(...(data ?? []).map((r) => r.slug as string));
+    if (!data || data.length < batchSize) break;
   }
+  return slugs;
 }
 
 /* --------------------------------- admin --------------------------------- */

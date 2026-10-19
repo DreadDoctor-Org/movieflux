@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 
-const BASE = "https://api.themoviedb.org/3";
+import { fetchCatalog } from "./catalog.server";
 
 // Short-lived in-process cache: popular list/detail responses are requested by
 // every visitor, so this removes most upstream round-trips and cuts TTFB.
@@ -57,7 +57,7 @@ export const tmdbRequest = createServerFn({ method: "GET" })
     const key = data.path + "?" + new URLSearchParams(data.params).toString();
     const cached = readMemo(key);
     if (cached !== undefined) return cached;
-    const fresh = await tmdbFetch(data.path, data.params);
+    const fresh = await fetchCatalog(data.path, data.params);
     writeMemo(key, fresh);
     return fresh;
   });

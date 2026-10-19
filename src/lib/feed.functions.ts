@@ -1,11 +1,13 @@
 import { createServerFn } from "@tanstack/react-start";
+import { fetchCatalog } from "./catalog.server";
+import { crawlSlug } from "./crawl";
 
 const BASE = "https://api.themoviedb.org/3";
 const IMG = "https://image.tmdb.org/t/p";
 
 async function tmdbFetch(path: string, params: Record<string, string> = {}) {
   const key = process.env.TMDB_API_KEY;
-  if (!key) return null;
+  if (!key) throw new Error("Catalogue unavailable");
   const url = new URL(BASE + path);
   for (const [k, v] of Object.entries(params)) {
     if (v != null && v !== "") url.searchParams.set(k, v);
@@ -13,9 +15,7 @@ async function tmdbFetch(path: string, params: Record<string, string> = {}) {
   const headers: Record<string, string> = { accept: "application/json" };
   if (key.startsWith("eyJ")) headers.Authorization = `Bearer ${key}`;
   else url.searchParams.set("api_key", key);
-  const res = await fetch(url.toString(), { headers });
-  if (!res.ok) return null;
-  return res.json();
+  return fetchCatalog(path, params);
 }
 
 export interface FeedItem {
@@ -79,9 +79,9 @@ export async function buildAllLinks(pagesPerType = 20): Promise<SitemapLink[]> {
             .filter((i) => i.poster_path || i.backdrop_path)
             .map((i) => ({
               type,
-              link: `${BASE_URL}/${type}/${slugify(i.title || i.name || "title")}-${i.id}`,
+              link: `${BASE_URL}/${type}/${crawlSlug(i.title || i.name || "title")}`,
             }));
-        }).catch(() => [] as SitemapLink[]),
+        }),
       );
     }
   }
@@ -118,7 +118,7 @@ export async function buildEpisodeLinks(
         sort_by: "popularity.desc",
         include_adult: "false",
         page: String(p + 1),
-      }).then((d) => (d?.results ?? []) as RawItem[]).catch(() => []),
+      }).then((d) => (d?.results ?? []) as RawItem[]),
     ),
   );
 
@@ -136,8 +136,8 @@ export async function buildEpisodeLinks(
 
   const perSeries = await Promise.all(
     chosen.map(async (s) => {
-      const base = `${BASE_URL}/tv/${slugify(s.name || s.title || "title")}-${s.id}`;
-      const detail = await tmdbFetch(`/tv/${s.id}`).catch(() => null);
+      const base = `${BASE_URL}/tv/${crawlSlug(s.name || s.title || "title")}`;
+      const detail = await tmdbFetch(`/tv/${s.id}`);
       const seasons: { season_number: number; episode_count: number }[] =
         detail?.seasons ?? [];
       const links: SitemapLink[] = [{ type: "tv", link: base }];
@@ -211,7 +211,7 @@ export async function buildFeed(limitTrailers = 24): Promise<FeedItem[]> {
   const items = await Promise.all(
     raw.map(async (i, idx) => {
       const type = typeOf(i);
-      const key = idx < limitTrailers ? await trailerKeyFor(type, i.id) : null;
+      const key = idx < limitTrailers ? await trailerKeyFor(type, i.id).catch(() => null) : null;
       const image = i.backdrop_path
         ? `${IMG}/w1280${i.backdrop_path}`
         : i.poster_path
@@ -223,7 +223,7 @@ export async function buildFeed(limitTrailers = 24): Promise<FeedItem[]> {
         title: i.title || i.name || "Untitled",
         overview: i.overview ?? "",
         year: (i.release_date || i.first_air_date || "").slice(0, 4),
-        link: `${BASE_URL}/${type}/${slugify(i.title || i.name || "title")}-${i.id}`,
+        link: `${BASE_URL}/${type}/${crawlSlug(i.title || i.name || "title")}`,
         poster: i.poster_path ? `${IMG}/w342${i.poster_path}` : image,
         image,
         trailerUrl: key ? `https://www.youtube.com/watch?v=${key}` : null,
