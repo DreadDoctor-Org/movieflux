@@ -29,11 +29,12 @@ const topRated = () =>
 export const Route = createFileRoute("/")({
   head: ({ loaderData }) => {
     const head = pageHead("MovieFlux — Movies, TV Series & Android APK Download", "Explore movie and TV trailers, cast, ratings and streaming guides. Download MovieFlux APK for HD movies, anime and offline watching on Android.", "/");
-    const image = backdrop((loaderData?.[0]?.results as TmdbItem[] | undefined)?.find((item) => item.backdrop_path)?.backdrop_path, "w1280");
+    const loaded = loaderData as unknown as { results?: TmdbItem[] }[] | undefined;
+    const image = backdrop(loaded?.[0]?.results?.find((item) => item.backdrop_path)?.backdrop_path, "w1280");
     return {
       ...head,
       meta: [...head.meta, ...(image ? [{ property: "og:image", content: image }, { name: "twitter:image", content: image }] : [])],
-      links: [...head.links, ...(image ? [{ rel: "preload", as: "image", href: image, fetchPriority: "high" as const }] : []),
+      links: [...head.links, ...(image ? [{ rel: "preload", as: "image", href: image, fetchPriority: "high" as const }] : [])],
     };
   },
   loader: ({ context }) =>

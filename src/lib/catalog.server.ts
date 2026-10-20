@@ -1,6 +1,19 @@
 const memo = new Map<string, { expires: number; data: unknown }>();
 const pending = new Map<string, Promise<unknown>>();
 const TTL = 10 * 60 * 1000;
+let active = 0;
+const waiting: (() => void)[] = [];
+
+async function acquireSlot() {
+  if (active >= 6) await new Promise<void>((resolve) => waiting.push(resolve));
+  else active++;
+}
+
+function releaseSlot() {
+  const next = waiting.shift();
+  if (next) next();
+  else active--;
+}
 
 /** Public catalogue data only; never put session-dependent results here. */
 export async function fetchCatalog(path: string, params: Record<string, string> = {}) {
@@ -20,7 +33,16 @@ export async function fetchCatalog(path: string, params: Record<string, string> 
     const headers: Record<string, string> = { accept: "application/json" };
     if (key.startsWith("eyJ")) headers.Authorization = `Bearer ${key}`;
     else url.searchParams.set("api_key", key);
-    const response = await fetch(url, { headers, signal: AbortSignal.timeout(12000) });
+    await acquireSlot();
+    let response: Response;
+    try {
+      response = await fetch(url, { headers, signal: AbortSignal.timeout(12000) });
+      if (response.status === 429) {
+        const delay = Math.min(30, Math.max(1, Number(response.headers.get("Retry-After")) || 2));
+        await new Promise((resolve) => setTimeout(resolve, delay * 1000));
+        response = await fetch(url, { headers, signal: AbortSignal.timeout(12000) });
+      }
+    } finally { releaseSlot(); }
     if (!response.ok) throw new Error(`Catalogue request failed (${response.status})`);
     const data = await response.json();
     if (memo.size >= 500) {
