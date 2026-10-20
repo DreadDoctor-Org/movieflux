@@ -3,6 +3,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { getPublishedPost } from "@/lib/blog.functions";
 import { AdBanner } from "@/components/AdBanner";
+import { pageHead } from "@/lib/seo";
 
 
 const BASE = "https://movieflux.lovable.app";
@@ -13,11 +14,9 @@ export const Route = createFileRoute("/blog/$slug")({
     if (!post) throw notFound();
     return post;
   },
-  head: ({ loaderData }) => {
+  head: ({ loaderData, params }) => {
     if (!loaderData) {
-      return {
-        meta: [{ title: "Article unavailable | MovieFlux" }, { name: "robots", content: "noindex" }],
-      };
+      return pageHead("Article unavailable | MovieFlux", "This MovieFlux article is not available.", `/blog/${params.slug}`, false);
     }
     const url = `${BASE}/blog/${loaderData.slug}`;
     const description = loaderData.excerpt ?? loaderData.title;
@@ -30,7 +29,7 @@ export const Route = createFileRoute("/blog/$slug")({
         { property: "og:description", content: description },
         { property: "og:type", content: "article" },
         { property: "og:url", content: url },
-        ...(loaderData.cover_image
+        ...(loaderData.cover_image?.startsWith("https://")
           ? [
               { property: "og:image", content: loaderData.cover_image },
               { name: "twitter:image", content: loaderData.cover_image },

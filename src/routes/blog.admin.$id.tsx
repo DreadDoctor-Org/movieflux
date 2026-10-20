@@ -8,7 +8,7 @@ import { getPostById, isAdmin, savePost } from "@/lib/blog.functions";
 import { useUser } from "@/lib/use-user";
 
 export const Route = createFileRoute("/blog/admin/$id")({
-  head: () => pageHead("Edit Article \u2014 MovieFlux", "Restricted MovieFlux article editor for administrators.", "/blog/admin", false),
+  head: ({ params }) => pageHead("Edit Article — MovieFlux", "Restricted MovieFlux article editor for administrators.", `/blog/admin/${params.id}`, false),
   component: BlogEditor,
 });
 

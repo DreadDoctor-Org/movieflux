@@ -54,8 +54,12 @@ export function Hero({ items }: { items: TmdbItem[] }) {
           exit={{ x: "-100%", opacity: 0.4 }}
           transition={{ duration: 0.9, ease: [0.4, 0, 0.2, 1] }}
           src={backdrop(item.backdrop_path, "w1280") ?? ""}
+          srcSet={`${backdrop(item.backdrop_path, "w780")} 780w, ${backdrop(item.backdrop_path, "w1280")} 1280w`}
+          sizes="100vw"
+          width={1280}
+          height={720}
           alt={itemTitle(item)}
-          fetchPriority="high"
+          fetchPriority={index === 0 ? "high" : "auto"}
           decoding="async"
           className="absolute inset-0 h-full w-full object-cover object-top"
         />
