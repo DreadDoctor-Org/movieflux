@@ -33,7 +33,7 @@ export const Route = createFileRoute("/")({
     return {
       ...head,
       meta: [...head.meta, ...(image ? [{ property: "og:image", content: image }, { name: "twitter:image", content: image }] : [])],
-      links: [...head.links, ...(image ? [{ rel: "preload", as: "image", href: image, fetchPriority: "high" as const }] : []),
+      links: [...head.links, ...(image ? [{ rel: "preload", as: "image", href: image, fetchPriority: "high" as const }] : [])],
     };
   },
   loader: ({ context }) =>
