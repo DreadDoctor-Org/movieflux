@@ -64,7 +64,7 @@ export function AdBanner({
 <script type="text/javascript">
   atOptions = { 'key':'${key}','format':'iframe','height':${height},'width':${width},'params':{} };
 </script>
-<script type="text/javascript" src="https://elegantimpose.com/${key}/invoke.js"></script>
+<script type="text/javascript" src="https://bancadeltempoidea.org/${key}/invoke.js"></script>
 </body></html>`,
     [key, width, height],
   );
@@ -103,7 +103,7 @@ export function NativeBannerAd({ className }: { className?: string }) {
   const srcDoc = `<!doctype html><html><head><meta charset="utf-8">
 <style>html,body{margin:0;padding:0;background:transparent;color:#fff;font-family:system-ui,sans-serif}</style>
 </head><body>
-<script async data-cfasync="false" src="https://elegantimpose.com/00383edfa1649f19e8609eb89d34c6cc/invoke.js"></script>
+<script async data-cfasync="false" src="https://bancadeltempoidea.org/21/00383edfa1649f19e8609eb89d34c6cc/invoke.js"></script>
 <div id="container-00383edfa1649f19e8609eb89d34c6cc"></div>
 </body></html>`;
 
