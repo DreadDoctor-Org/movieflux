@@ -1,15 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { useEffect } from "react";
 import { pageHead } from "@/lib/seo";
 import { Hero } from "@/components/Hero";
 import { ContentRow } from "@/components/ContentRow";
+import { Top10Row } from "@/components/Top10Row";
+import { GenreSpotlight } from "@/components/GenreSpotlight";
+import { QuickTools } from "@/components/QuickTools";
+import { PersonalRows } from "@/components/PersonalRows";
 import { AdBanner, NativeBannerAd } from "@/components/AdBanner";
 import { InfiniteMovies } from "@/components/InfiniteMovies";
 import {
   trendingQuery,
   backdrop,
   listQuery,
+  itemSlug,
+  itemTitle,
+  itemType,
   type TmdbItem,
 } from "@/lib/tmdb";
 
@@ -18,6 +24,8 @@ const popularMovies = () =>
 const popularTv = () => listQuery("popular-tv", "/tv/popular", { page: "1" });
 const latestMovies = () =>
   listQuery("latest-movies", "/movie/now_playing", { page: "1" });
+const upcomingMovies = () =>
+  listQuery("upcoming-movies", "/movie/upcoming", { page: "1" });
 const animation = () =>
   listQuery("animation", "/discover/movie", {
     with_genres: "16",
@@ -31,10 +39,27 @@ export const Route = createFileRoute("/")({
     const head = pageHead("MovieFlux — Movies, TV Series & Android APK Download", "Explore movie and TV trailers, cast, ratings and streaming guides. Download MovieFlux APK for HD movies, anime and offline watching on Android.", "/");
     const loaded = loaderData as unknown as { results?: TmdbItem[] }[] | undefined;
     const image = backdrop(loaded?.[0]?.results?.find((item) => item.backdrop_path)?.backdrop_path, "w1280");
+    const trendingList = (loaded?.[0]?.results as TmdbItem[] | undefined)?.slice(0, 10) ?? [];
     return {
       ...head,
       meta: [...head.meta, ...(image ? [{ property: "og:image", content: image }, { name: "twitter:image", content: image }] : [])],
       links: [...head.links, ...(image ? [{ rel: "preload", as: "image", href: image, fetchPriority: "high" as const }] : [])],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: "Trending on MovieFlux this week",
+            itemListElement: trendingList.map((item, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              url: `https://movieflux.lovable.app/${itemType(item)}/${itemSlug(item)}`,
+              name: itemTitle(item),
+            })),
+          }),
+        },
+      ],
     };
   },
   loader: ({ context }) =>
@@ -43,6 +68,7 @@ export const Route = createFileRoute("/")({
       context.queryClient.ensureQueryData(popularMovies()),
       context.queryClient.ensureQueryData(popularTv()),
       context.queryClient.ensureQueryData(latestMovies()),
+      context.queryClient.ensureQueryData(upcomingMovies()),
       context.queryClient.ensureQueryData(animation()),
       context.queryClient.ensureQueryData(topRated()),
     ]),
