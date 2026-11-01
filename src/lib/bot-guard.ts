@@ -1,7 +1,8 @@
 /**
  * Edge bot protection. robots.txt is advisory, so abusive scrapers are also
- * blocked at request time, and API-ish paths get a burst rate limit so a
- * single scraper cannot drain upstream movie API quota.
+ * blocked at request time, and every visitor is rate limited per minute with
+ * tiered budgets: cheap page views get a generous allowance, expensive
+ * server-function / feed / sitemap calls get a tight one.
  */
 
 // Verified search / social / ad crawlers — always allowed, never rate limited.
@@ -20,22 +21,23 @@ const PROBE_PATHS =
 const RATE_LIMITED = /^\/(_serverFn|api|sitemap\.xml|feed\.xml|feed)(\/|$|\?)/;
 
 const WINDOW_MS = 60_000;
-const MAX_REQUESTS = 150;
-
+// Per-visitor budgets inside one sliding minute, keyed per tier:
+const API_LIMIT = 60; // server functions, feeds, sitemap — expensive upstream work
+const PAGE_LIMIT = 180; // regular pages — far more than any human browses
 
 const hits = new Map<string, number[]>();
 
-function tooManyRequests(ip: string) {
+function overLimit(key: string, max: number) {
   const now = Date.now();
-  const list = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  const list = (hits.get(key) ?? []).filter((t) => now - t < WINDOW_MS);
   list.push(now);
-  hits.set(ip, list);
+  hits.set(key, list);
   if (hits.size > 5000) {
     for (const [k, v] of hits) {
       if (v.every((t) => now - t >= WINDOW_MS)) hits.delete(k);
     }
   }
-  return list.length > MAX_REQUESTS;
+  return list.length > max;
 }
 
 export function guardRequest(request: Request): Response | null {
@@ -59,7 +61,6 @@ export function guardRequest(request: Request): Response | null {
     if (pathname !== "/sitemap.xml" && pathname !== "/feed.xml") return null;
   }
 
-
   const ua = request.headers.get("user-agent") ?? "";
   const good = GOOD_BOTS.test(ua);
 
@@ -71,17 +72,21 @@ export function guardRequest(request: Request): Response | null {
       });
     }
 
-    if (RATE_LIMITED.test(pathname)) {
-      const ip =
-        request.headers.get("cf-connecting-ip") ??
-        request.headers.get("x-real-ip") ??
-        (request.headers.get("x-forwarded-for") ?? "unknown").split(",")[0].trim();
-      if (tooManyRequests(ip)) {
-        return new Response("Too Many Requests", {
-          status: 429,
-          headers: { "Retry-After": "60", "Cache-Control": "no-store" },
-        });
-      }
+    // Tiered per-minute rate limit, bucketed separately for pages and APIs.
+    const ip =
+      request.headers.get("cf-connecting-ip") ??
+      request.headers.get("x-real-ip") ??
+      (request.headers.get("x-forwarded-for") ?? "unknown").split(",")[0].trim();
+    const api = RATE_LIMITED.test(pathname);
+    if (overLimit(`${api ? "api" : "page"}:${ip}`, api ? API_LIMIT : PAGE_LIMIT)) {
+      return new Response("Too Many Requests", {
+        status: 429,
+        headers: {
+          "Retry-After": "60",
+          "Cache-Control": "no-store",
+          "X-RateLimit-Limit": String(api ? API_LIMIT : PAGE_LIMIT),
+        },
+      });
     }
   }
 
