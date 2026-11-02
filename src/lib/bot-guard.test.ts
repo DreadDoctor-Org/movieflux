@@ -1,4 +1,5 @@
-import { describe, it, expect } from "bun:test";
+import { describe, it } from "node:test";
+import { strict as assert } from "node:assert";
 import { guardRequest } from "./bot-guard";
 
 const BROWSER =
@@ -9,55 +10,52 @@ const req = (path: string, ua = BROWSER, ip = "203.0.113.10") =>
     headers: { "user-agent": ua, "cf-connecting-ip": ip },
   });
 
-describe("bot-guard", () => {
+describe("bot-guard rate limits", () => {
   it("drops exploit probe paths for every client", () => {
     const res = guardRequest(req("/wp-login.php"));
-    expect(res?.status).toBe(404);
+    assert.equal(res?.status, 404);
   });
 
   it("blocks known scraper user agents", () => {
     const res = guardRequest(req("/movies", "curl/8.4.0"));
-    expect(res?.status).toBe(403);
+    assert.equal(res?.status, 403);
   });
 
   it("never rate limits verified search crawlers", () => {
-    let limited = false;
     for (let i = 0; i < 400; i++) {
       const res = guardRequest(
         req("/sitemap.xml", "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)", "198.51.100.7"),
       );
-      if (res?.status === 429) limited = true;
+      assert.equal(res?.status, undefined);
     }
-    expect(limited).toBe(false);
   });
 
   it("allows a normal browsing pace on pages, then returns 429", () => {
-    let saw429 = false;
     for (let i = 0; i < 180; i++) {
-      const res = guardRequest(req("/movies", BROWSER, "192.0.2.11"));
-      expect(res).toBeNull();
+      assert.equal(guardRequest(req("/movies", BROWSER, "192.0.2.11")), null);
     }
+    let saw429 = false;
     for (let i = 0; i < 5; i++) {
       if (guardRequest(req("/movies", BROWSER, "192.0.2.11"))?.status === 429)
         saw429 = true;
     }
-    expect(saw429).toBe(true);
+    assert.ok(saw429);
   });
 
   it("caps server function calls at 60 per minute, independent of page views", () => {
     for (let i = 0; i < 60; i++) {
-      expect(guardRequest(req("/_serverFn/search", BROWSER, "192.0.2.12"))).toBeNull();
+      assert.equal(guardRequest(req("/_serverFn/search", BROWSER, "192.0.2.12")), null);
     }
     // A page hit must not consume the API budget.
-    expect(guardRequest(req("/movies", BROWSER, "192.0.2.12"))).toBeNull();
+    assert.equal(guardRequest(req("/movies", BROWSER, "192.0.2.12")), null);
     const res = guardRequest(req("/_serverFn/search", BROWSER, "192.0.2.12"));
-    expect(res?.status).toBe(429);
-    expect(res?.headers.get("Retry-After")).toBe("60");
+    assert.equal(res?.status, 429);
+    assert.equal(res?.headers.get("Retry-After"), "60");
   });
 
   it("never rate limits static assets", () => {
     for (let i = 0; i < 400; i++) {
-      expect(guardRequest(req("/logo.png", BROWSER, "192.0.2.13"))).toBeNull();
+      assert.equal(guardRequest(req("/logo.png", BROWSER, "192.0.2.13")), null);
     }
   });
 });
