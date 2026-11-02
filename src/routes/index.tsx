@@ -81,29 +81,21 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  useEffect(() => {
-    // Homepage-only loader; do not attach advertising scripts to the shared shell.
-    const script = document.createElement("script");
-    Object.assign(script, { settings: {} });
-    script.src = "https://windy-imagination.com/c/Dj9_6.bo2M5SlLSSW/Qv9ZNCzHUby_M/jOU/1qM_yG0F3KNvTLI/yFN/TfUo3F";
-    script.async = true;
-    script.referrerPolicy = "no-referrer-when-downgrade";
-    document.body.appendChild(script);
-    return () => script.remove();
-  }, []);
-
   const trending = useSuspenseQuery(trendingQuery()).data.results as TmdbItem[];
   const movies = useSuspenseQuery(popularMovies()).data.results as TmdbItem[];
   const tv = useSuspenseQuery(popularTv()).data.results as TmdbItem[];
   const latest = useSuspenseQuery(latestMovies()).data.results as TmdbItem[];
+  const upcoming = useSuspenseQuery(upcomingMovies()).data.results as TmdbItem[];
   const anim = useSuspenseQuery(animation()).data.results as TmdbItem[];
   const top = useSuspenseQuery(topRated()).data.results as TmdbItem[];
 
   return (
     <div className="flex flex-col gap-8 pb-8">
       <Hero items={trending} />
+      <QuickTools pool={trending} />
       <AdBanner format="468x60" className="px-4" />
       <ContentRow title="Trending Now" items={trending} moreTo="/movies" />
+      <Top10Row items={trending} />
       <ContentRow title="Latest Movies" items={latest} moreTo="/movies" />
 
 
