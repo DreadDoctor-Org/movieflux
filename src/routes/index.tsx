@@ -104,6 +104,8 @@ function Index() {
 
       <ContentRow title="Popular Movies" items={movies} moreTo="/movies" />
       <ContentRow title="TV Series" items={tv} moreTo="/tv" />
+      <ContentRow title="Coming Soon" items={upcoming} moreTo="/upcoming" />
+
 
       <div className="flex flex-col items-center gap-6 px-4 sm:px-6 md:flex-row md:items-start md:justify-center">
         <AdBanner format="300x250" />
@@ -117,6 +119,9 @@ function Index() {
 
       <ContentRow title="Animation" items={anim} moreTo="/animation" />
       <ContentRow title="Most Watched" items={top} moreTo="/most-watched" />
+
+      <GenreSpotlight />
+      <PersonalRows />
 
       {/* Infinite scroll: auto-loads more titles with interleaved ads */}
       <InfiniteMovies />
