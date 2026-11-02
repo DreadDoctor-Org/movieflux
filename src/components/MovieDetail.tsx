@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSuspenseQuery, useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -30,6 +30,7 @@ import {
 } from "@/lib/tmdb";
 import { WATCH_FALLBACK, MONETIZE_URL } from "@/lib/nav";
 import { useI18n } from "@/lib/i18n";
+import { recordRecent } from "@/lib/recent";
 
 
 export function MovieDetail({
@@ -58,6 +59,17 @@ export function MovieDetail({
   const similar = (
     (data.similar?.results ?? data.recommendations?.results ?? []) as TmdbItem[]
   ).filter((i) => i.poster_path);
+
+  // Track this title in the per-device "Recently viewed" history (client-side only).
+  useEffect(() => {
+    if (!title) return;
+    recordRecent({
+      id: Number(data.id),
+      type,
+      title,
+      poster_path: data.poster_path ?? null,
+    });
+  }, [data.id, title, type]);
   const trailerVid = (data.videos?.results ?? []).find(
     (v: { site: string; type: string; key: string }) =>
       v.site === "YouTube" && v.type === "Trailer",

@@ -15,6 +15,7 @@ import { Layout } from "../components/Layout";
 import { Toaster } from "../components/ui/sonner";
 
 import { LanguageProvider } from "../lib/i18n";
+import { Popunder } from "../components/Popunder";
 
 function NotFoundComponent() {
   return (
@@ -131,6 +132,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           alternateName: "MoviesFlux",
           url: "https://movieflux.lovable.app/",
           description: "Movie and TV discovery, trailers, ratings, streaming guides and the MovieFlux Android APK download.",
+          potentialAction: {
+            "@type": "SearchAction",
+            target: {
+              "@type": "EntryPoint",
+              urlTemplate: "https://movieflux.lovable.app/search?q={search_term_string}",
+            },
+            "query-input": "required name=search_term_string",
+          },
         }),
       },
       {
@@ -170,6 +179,7 @@ function RootComponent() {
         <Layout>
           <Outlet />
         </Layout>
+        <Popunder />
         <Toaster />
       </LanguageProvider>
     </QueryClientProvider>
