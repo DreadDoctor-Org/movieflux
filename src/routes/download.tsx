@@ -55,7 +55,7 @@ export const Route = createFileRoute("/download")({
           url: PAGE_URL,
           description: DESC,
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-          ...(APK_URL ? { downloadUrl: "https://movieflux.lovable.app/get-apk" } : {}),
+          ...(APK_URL ? { downloadUrl: APK_URL } : {}),
         }),
       },
       {
@@ -76,7 +76,7 @@ export const Route = createFileRoute("/download")({
 
 const QR =
   "https://api.qrserver.com/v1/create-qr-code/?size=200x200&bgcolor=23272f&color=ffffff&data=" +
-  encodeURIComponent("https://movieflux.lovable.app/get-apk");
+  encodeURIComponent(APK_URL);
 
 function DownloadPage() {
   const ready = Boolean(APK_URL);
@@ -123,8 +123,8 @@ function DownloadPage() {
                 <PlatformCard icon={<Tv className="h-6 w-6 text-cyan-accent" />} title="Android TV / Firestick" sub="TV APK" />
               </div>
               {ready ? (
-                <a href="/get-apk" download className="mt-2 flex items-center justify-center gap-2 rounded-full gradient-accent px-6 py-3.5 text-sm font-bold text-background transition-transform hover:scale-[1.02]">
-                  <Download className="h-5 w-5" /> Download APK
+                <a href={APK_URL} target="_blank" rel="noopener noreferrer" className="mt-2 flex items-center justify-center gap-2 rounded-full gradient-accent px-6 py-3.5 text-sm font-bold text-background transition-transform hover:scale-[1.02]">
+                          <Download className="h-5 w-5" /> Download APK
                 </a>
               ) : (
                 <span className="mt-2 flex items-center justify-center gap-2 rounded-full bg-surface px-6 py-3.5 text-sm font-bold text-muted-foreground ring-1 ring-border">
