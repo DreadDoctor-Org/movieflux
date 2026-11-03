@@ -77,7 +77,7 @@ function GetMovieFluxCard() {
           <span className="block text-xs opacity-80">{t("For mobile & devices")}</span>
         </span>
         <QrCode className="ml-auto h-5 w-5 shrink-0" />
-      </a>
+      </Link>
       <Link
         to="/download"
         className="mt-2 flex items-center gap-3 rounded-xl border border-border bg-background/60 p-3 transition-colors hover:bg-surface"
@@ -87,7 +87,7 @@ function GetMovieFluxCard() {
           <span className="block text-sm font-semibold leading-tight">{t("TV APK")}</span>
           <span className="block text-xs text-muted-foreground">{t("Android TV")}</span>
         </span>
-      </a>
+      </Link>
 
       {/* QR popover on hover with fade/scale animation */}
       <AnimatePresence>
