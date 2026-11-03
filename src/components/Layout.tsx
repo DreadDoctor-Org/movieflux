@@ -49,7 +49,7 @@ const FOOTER_LINKS = [
 ] as const;
 
 const QR_SRC = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&data=${encodeURIComponent(
-  DOWNLOAD_URL,
+  "https://movieflux.lovable.app/get-apk",
 )}`;
 
 function GetMovieFluxCard() {
@@ -64,10 +64,8 @@ function GetMovieFluxCard() {
       <p className="mb-2 text-xs font-semibold text-muted-foreground">
         {t("Get MovieFlux")}
       </p>
-      <a
-        href={DOWNLOAD_URL}
-        target="_blank"
-        rel="noopener noreferrer"
+      <Link
+        to="/download"
         onFocus={() => setOpen(true)}
         className="flex items-center gap-3 rounded-xl gradient-accent p-3 text-background transition-transform hover:scale-[1.02]"
       >
