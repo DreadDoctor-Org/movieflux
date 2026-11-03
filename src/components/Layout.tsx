@@ -30,7 +30,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useUser } from "@/lib/use-user";
-import { NAV_LINKS, DOWNLOAD_URL } from "@/lib/nav";
+import { NAV_LINKS } from "@/lib/nav";
 import { GENRE_CATEGORIES } from "@/lib/genres";
 
 import { useI18n, LANGUAGE_OPTIONS } from "@/lib/i18n";
