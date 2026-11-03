@@ -48,14 +48,14 @@ export const Route = createFileRoute("/download")({
           "@type": "MobileApplication",
           name: "MovieFlux",
           alternateName: "MoviesFlux",
-          fileSize: "66.58 MB",
-          operatingSystem: "Android 6.0+, Android TV",
+          fileSize: "17.13 MB",
+          operatingSystem: "Android 6.0+, Android TV, Vision+, FireStick",
           applicationCategory: "EntertainmentApplication",
           featureList: "HD movie, TV series and anime streaming; movie details and ratings; downloads for offline watching",
           url: PAGE_URL,
           description: DESC,
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-          ...(APK_URL ? { downloadUrl: APK_URL } : {}),
+          ...(APK_URL ? { downloadUrl: "https://movieflux.lovable.app/get-apk" } : {}),
         }),
       },
       {
@@ -76,7 +76,7 @@ export const Route = createFileRoute("/download")({
 
 const QR =
   "https://api.qrserver.com/v1/create-qr-code/?size=200x200&bgcolor=23272f&color=ffffff&data=" +
-  encodeURIComponent(APK_URL);
+  encodeURIComponent("https://movieflux.lovable.app/get-apk");
 
 function DownloadPage() {
   const ready = Boolean(APK_URL);
@@ -92,7 +92,7 @@ function DownloadPage() {
             Download <span className="text-gradient">MovieFlux</span> APK — Free Movie App
           </h1>
           <p className="mt-3 max-w-2xl text-muted-foreground">
-            Get the latest MovieFlux app for Android phones, tablets and Android TV. Stream movies,
+            Get the latest MovieFlux app for Android phones, tablets FireStick TV and Android TV. Stream movies,
             TV series and anime in HD, download titles to watch offline, browse full movie details
             and ratings — all free.
           </p>
@@ -123,8 +123,8 @@ function DownloadPage() {
                 <PlatformCard icon={<Tv className="h-6 w-6 text-cyan-accent" />} title="Android TV / Firestick" sub="TV APK" />
               </div>
               {ready ? (
-                <a href={APK_URL} target="_blank" rel="noopener noreferrer" className="mt-2 flex items-center justify-center gap-2 rounded-full gradient-accent px-6 py-3.5 text-sm font-bold text-background transition-transform hover:scale-[1.02]">
-                          <Download className="h-5 w-5" /> Download APK
+                <a href="/get-apk" download className="mt-2 flex items-center justify-center gap-2 rounded-full gradient-accent px-6 py-3.5 text-sm font-bold text-background transition-transform hover:scale-[1.02]">
+                  <Download className="h-5 w-5" /> Download APK
                 </a>
               ) : (
                 <span className="mt-2 flex items-center justify-center gap-2 rounded-full bg-surface px-6 py-3.5 text-sm font-bold text-muted-foreground ring-1 ring-border">
