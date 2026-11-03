@@ -11,7 +11,7 @@ const DESC =
   "Download MovieFlux APK (MoviesFlux) for Android and Firestick. Stream movies, TV series and anime in HD, download for offline watching. APK size: 66.58 MB.";
 
 const FAQ = [
-  ["Is MoviesFlux APK the same as MovieFlux APK?", "This page is the MovieFlux download page. The Android release file is named MoviesFlux.apk and is hosted in the MoviesFlux-Releases repository linked by the Download APK button."],
+  ["Is MoviesFlux APK the same as MovieFlux APK?", "This page is the MovieFlux download page. The Android release file is named MoviesFlux.apk and is served directly from this page by the Download APK button."],
   ["How large is the MovieFlux APK?", "The app download size is 66.58 MB. Use a stable connection and leave additional storage space for installation and any movies you save for offline watching."],
   ["Is the MovieFlux app free to download?", "Yes. The MovieFlux APK is completely free to download and install on Android phones, tablets and Android TV. No credit card or subscription is required."],
   ["How do I install the MovieFlux APK on Android?", "Tap Download APK, open the downloaded file, allow installation from your browser when Android asks (Settings → Install unknown apps), then tap Install and open MovieFlux."],
@@ -207,7 +207,7 @@ function DownloadPage() {
           <section>
             <h2 className="mb-3 text-2xl font-bold text-foreground">Movie APK download: Android, Firestick and offline viewing</h2>
             <p>
-              Use the Download APK button to get the Android file from the linked GitHub release,
+              Use the Download APK button to get the Android file directly from this page,
               rather than an unrelated movie APK mirror. Install it on your Android phone, tablet,
               Android TV or Firestick, then open MovieFlux to browse movies, TV series and anime.
               Streaming needs an internet connection; offline watching uses a title you have already
