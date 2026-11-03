@@ -11,7 +11,7 @@ const DESC =
   "Download MovieFlux APK (MoviesFlux) for Android and Firestick. Stream movies, TV series and anime in HD, download for offline watching. APK size: 66.58 MB.";
 
 const FAQ = [
-  ["Is MoviesFlux APK the same as MovieFlux APK?", "This page is the MovieFlux download page. The Android release file is named MoviesFlux.apk and is hosted in the MoviesFlux-Releases repository linked by the Download APK button."],
+  ["Is MoviesFlux APK the same as MovieFlux APK?", "This page is the MovieFlux download page. The Android release file is named MoviesFlux.apk and is served directly from this page by the Download APK button."],
   ["How large is the MovieFlux APK?", "The app download size is 66.58 MB. Use a stable connection and leave additional storage space for installation and any movies you save for offline watching."],
   ["Is the MovieFlux app free to download?", "Yes. The MovieFlux APK is completely free to download and install on Android phones, tablets and Android TV. No credit card or subscription is required."],
   ["How do I install the MovieFlux APK on Android?", "Tap Download APK, open the downloaded file, allow installation from your browser when Android asks (Settings → Install unknown apps), then tap Install and open MovieFlux."],
@@ -55,7 +55,7 @@ export const Route = createFileRoute("/download")({
           url: PAGE_URL,
           description: DESC,
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-          ...(APK_URL ? { downloadUrl: APK_URL } : {}),
+          ...(APK_URL ? { downloadUrl: "https://movieflux.lovable.app/get-apk" } : {}),
         }),
       },
       {
@@ -76,7 +76,7 @@ export const Route = createFileRoute("/download")({
 
 const QR =
   "https://api.qrserver.com/v1/create-qr-code/?size=200x200&bgcolor=23272f&color=ffffff&data=" +
-  encodeURIComponent(APK_URL || PAGE_URL);
+  encodeURIComponent("https://movieflux.lovable.app/get-apk");
 
 function DownloadPage() {
   const ready = Boolean(APK_URL);
@@ -123,7 +123,7 @@ function DownloadPage() {
                 <PlatformCard icon={<Tv className="h-6 w-6 text-cyan-accent" />} title="Android TV / Firestick" sub="TV APK" />
               </div>
               {ready ? (
-                <a href={APK_URL} download className="mt-2 flex items-center justify-center gap-2 rounded-full gradient-accent px-6 py-3.5 text-sm font-bold text-background transition-transform hover:scale-[1.02]">
+                <a href="/get-apk" download className="mt-2 flex items-center justify-center gap-2 rounded-full gradient-accent px-6 py-3.5 text-sm font-bold text-background transition-transform hover:scale-[1.02]">
                   <Download className="h-5 w-5" /> Download APK
                 </a>
               ) : (
@@ -207,7 +207,7 @@ function DownloadPage() {
           <section>
             <h2 className="mb-3 text-2xl font-bold text-foreground">Movie APK download: Android, Firestick and offline viewing</h2>
             <p>
-              Use the Download APK button to get the Android file from the linked GitHub release,
+              Use the Download APK button to get the Android file directly from this page,
               rather than an unrelated movie APK mirror. Install it on your Android phone, tablet,
               Android TV or Firestick, then open MovieFlux to browse movies, TV series and anime.
               Streaming needs an internet connection; offline watching uses a title you have already

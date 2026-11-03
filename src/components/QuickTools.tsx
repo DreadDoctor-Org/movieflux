@@ -7,7 +7,6 @@ import {
   Bookmark,
   Download,
 } from "lucide-react";
-import { DOWNLOAD_URL } from "@/lib/nav";
 import { useI18n } from "@/lib/i18n";
 import { itemSlug, itemType, type TmdbItem } from "@/lib/tmdb";
 
@@ -58,10 +57,10 @@ export function QuickTools({ pool }: { pool: TmdbItem[] }) {
         <Bookmark className="h-4 w-4 text-cyan-accent" />
         {t("My Watchlist")}
       </Link>
-      <a href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer" className={chip}>
+      <Link to="/download" className={chip}>
         <Download className="h-4 w-4 text-cyan-accent" />
         {t("Get the App")}
-      </a>
+      </Link>
     </section>
   );
 }

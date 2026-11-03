@@ -19,6 +19,7 @@ import { Route as DmcaRouteImport } from './routes/dmca'
 import { Route as DownloadRouteImport } from './routes/download'
 import { Route as FeedRouteImport } from './routes/feed'
 import { Route as FeedDotxmlRouteImport } from './routes/feed[.]xml'
+import { Route as GetApkRouteImport } from './routes/get-apk'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as MostWatchedRouteImport } from './routes/most-watched'
 import { Route as MoviesRouteImport } from './routes/movies'
@@ -95,6 +96,11 @@ const FeedRoute = FeedRouteImport.update({
 const FeedDotxmlRoute = FeedDotxmlRouteImport.update({
   id: '/feed.xml',
   path: '/feed.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GetApkRoute = GetApkRouteImport.update({
+  id: '/get-apk',
+  path: '/get-apk',
   getParentRoute: () => rootRouteImport,
 } as any)
 const McpRoute = McpRouteImport.update({
@@ -247,6 +253,7 @@ export interface FileRoutesByFullPath {
   '/download': typeof DownloadRoute
   '/feed': typeof FeedRoute
   '/feed.xml': typeof FeedDotxmlRoute
+  '/get-apk': typeof GetApkRoute
   '/mcp': typeof McpRoute
   '/most-watched': typeof MostWatchedRoute
   '/movies': typeof MoviesRoute
@@ -286,6 +293,7 @@ export interface FileRoutesByTo {
   '/download': typeof DownloadRoute
   '/feed': typeof FeedRoute
   '/feed.xml': typeof FeedDotxmlRoute
+  '/get-apk': typeof GetApkRoute
   '/mcp': typeof McpRoute
   '/most-watched': typeof MostWatchedRoute
   '/movies': typeof MoviesRoute
@@ -325,6 +333,7 @@ export interface FileRoutesById {
   '/download': typeof DownloadRoute
   '/feed': typeof FeedRoute
   '/feed.xml': typeof FeedDotxmlRoute
+  '/get-apk': typeof GetApkRoute
   '/mcp': typeof McpRoute
   '/most-watched': typeof MostWatchedRoute
   '/movies': typeof MoviesRoute
@@ -366,6 +375,7 @@ export interface FileRouteTypes {
     | '/download'
     | '/feed'
     | '/feed.xml'
+    | '/get-apk'
     | '/mcp'
     | '/most-watched'
     | '/movies'
@@ -405,6 +415,7 @@ export interface FileRouteTypes {
     | '/download'
     | '/feed'
     | '/feed.xml'
+    | '/get-apk'
     | '/mcp'
     | '/most-watched'
     | '/movies'
@@ -443,6 +454,7 @@ export interface FileRouteTypes {
     | '/download'
     | '/feed'
     | '/feed.xml'
+    | '/get-apk'
     | '/mcp'
     | '/most-watched'
     | '/movies'
@@ -483,6 +495,7 @@ export interface RootRouteChildren {
   DownloadRoute: typeof DownloadRoute
   FeedRoute: typeof FeedRoute
   FeedDotxmlRoute: typeof FeedDotxmlRoute
+  GetApkRoute: typeof GetApkRoute
   McpRoute: typeof McpRoute
   MostWatchedRoute: typeof MostWatchedRoute
   MoviesRoute: typeof MoviesRoute
@@ -580,6 +593,13 @@ declare module '@tanstack/react-router' {
       path: '/feed.xml'
       fullPath: '/feed.xml'
       preLoaderRoute: typeof FeedDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/get-apk': {
+      id: '/get-apk'
+      path: '/get-apk'
+      fullPath: '/get-apk'
+      preLoaderRoute: typeof GetApkRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mcp': {
@@ -797,6 +817,7 @@ const rootRouteChildren: RootRouteChildren = {
   DownloadRoute: DownloadRoute,
   FeedRoute: FeedRoute,
   FeedDotxmlRoute: FeedDotxmlRoute,
+  GetApkRoute: GetApkRoute,
   McpRoute: McpRoute,
   MostWatchedRoute: MostWatchedRoute,
   MoviesRoute: MoviesRoute,

@@ -30,7 +30,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useUser } from "@/lib/use-user";
-import { NAV_LINKS, DOWNLOAD_URL } from "@/lib/nav";
+import { NAV_LINKS } from "@/lib/nav";
 import { GENRE_CATEGORIES } from "@/lib/genres";
 
 import { useI18n, LANGUAGE_OPTIONS } from "@/lib/i18n";
@@ -49,7 +49,7 @@ const FOOTER_LINKS = [
 ] as const;
 
 const QR_SRC = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&data=${encodeURIComponent(
-  DOWNLOAD_URL,
+  "https://movieflux.lovable.app/get-apk",
 )}`;
 
 function GetMovieFluxCard() {
@@ -64,10 +64,8 @@ function GetMovieFluxCard() {
       <p className="mb-2 text-xs font-semibold text-muted-foreground">
         {t("Get MovieFlux")}
       </p>
-      <a
-        href={DOWNLOAD_URL}
-        target="_blank"
-        rel="noopener noreferrer"
+      <Link
+        to="/download"
         onFocus={() => setOpen(true)}
         className="flex items-center gap-3 rounded-xl gradient-accent p-3 text-background transition-transform hover:scale-[1.02]"
       >
@@ -79,11 +77,9 @@ function GetMovieFluxCard() {
           <span className="block text-xs opacity-80">{t("For mobile & devices")}</span>
         </span>
         <QrCode className="ml-auto h-5 w-5 shrink-0" />
-      </a>
-      <a
-        href={DOWNLOAD_URL}
-        target="_blank"
-        rel="noopener noreferrer"
+      </Link>
+      <Link
+        to="/download"
         className="mt-2 flex items-center gap-3 rounded-xl border border-border bg-background/60 p-3 transition-colors hover:bg-surface"
       >
         <Tv className="h-5 w-5 shrink-0 text-cyan-accent" />
@@ -91,7 +87,7 @@ function GetMovieFluxCard() {
           <span className="block text-sm font-semibold leading-tight">{t("TV APK")}</span>
           <span className="block text-xs text-muted-foreground">{t("Android TV")}</span>
         </span>
-      </a>
+      </Link>
 
       {/* QR popover on hover with fade/scale animation */}
       <AnimatePresence>
