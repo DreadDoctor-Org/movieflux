@@ -78,10 +78,8 @@ function GetMovieFluxCard() {
         </span>
         <QrCode className="ml-auto h-5 w-5 shrink-0" />
       </a>
-      <a
-        href={DOWNLOAD_URL}
-        target="_blank"
-        rel="noopener noreferrer"
+      <Link
+        to="/download"
         className="mt-2 flex items-center gap-3 rounded-xl border border-border bg-background/60 p-3 transition-colors hover:bg-surface"
       >
         <Tv className="h-5 w-5 shrink-0 text-cyan-accent" />
