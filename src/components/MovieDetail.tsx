@@ -402,6 +402,121 @@ function TabButton({
   );
 }
 
+function QuickFacts({
+  type,
+  data,
+  omdb,
+}: {
+  type: "movie" | "tv";
+  data: Record<string, any>;
+  omdb:
+    | { imdb?: string; rottenTomatoes?: string; metacritic?: string }
+    | undefined;
+}) {
+  const { t } = useI18n();
+  const rows: [string, string][] = [];
+  const date = data.release_date || data.first_air_date;
+  if (date)
+    rows.push([type === "tv" ? "First aired" : "Released", String(date)]);
+  if (data.status) rows.push(["Status", data.status]);
+  if (type === "tv") {
+    if (data.number_of_seasons)
+      rows.push(["Seasons", String(data.number_of_seasons)]);
+    if (data.number_of_episodes)
+      rows.push(["Episodes", String(data.number_of_episodes)]);
+  } else if (data.runtime) {
+    rows.push(["Runtime", formatRuntime(data.runtime)]);
+  }
+  if (data.original_language)
+    rows.push(["Original language", data.original_language.toUpperCase()]);
+  if (type === "movie" && data.budget)
+    rows.push(["Budget", `$${data.budget.toLocaleString()}`]);
+  if (type === "movie" && data.revenue)
+    rows.push(["Revenue", `$${data.revenue.toLocaleString()}`]);
+  const studios = (data.production_companies ?? [])
+    .map((c: { name: string }) => c.name)
+    .slice(0, 3);
+  if (studios.length) rows.push(["Studios", studios.join(", ")]);
+  const genreNames: string[] = (data.genres ?? []).map(
+    (g: { name: string }) => g.name,
+  );
+
+  return (
+    <div className="rounded-2xl bg-card p-5 ring-1 ring-border">
+      <h2 className="heading-accent mb-4 text-base font-bold">
+        {t("Quick facts")}
+      </h2>
+
+      {(data.vote_average || omdb?.imdb || omdb?.rottenTomatoes || omdb?.metacritic) ? (
+        <div className="mb-4 rounded-xl bg-surface/60 p-3 text-center">
+          <p className="text-3xl font-black text-green-accent">
+            {data.vote_average ? data.vote_average.toFixed(1) : "—"}
+            <span className="text-sm font-semibold text-muted-foreground">/10</span>
+          </p>
+          <p className="text-xs text-muted-foreground">
+            {data.vote_count
+              ? `${data.vote_count.toLocaleString()} audience votes`
+              : "Audience score"}
+          </p>
+          <div className="mt-2 flex flex-wrap justify-center gap-2 text-[11px] font-semibold">
+            {omdb?.imdb ? (
+              <span className="rounded bg-[#f5c518] px-1.5 py-0.5 text-black">
+                IMDb {omdb.imdb}
+              </span>
+            ) : null}
+            {omdb?.rottenTomatoes ? (
+              <span className="rounded bg-surface px-1.5 py-0.5">
+                🍅 {omdb.rottenTomatoes}
+              </span>
+            ) : null}
+            {omdb?.metacritic ? (
+              <span className="rounded bg-surface px-1.5 py-0.5">
+                MC {omdb.metacritic}
+              </span>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+
+      {rows.length > 0 && (
+        <dl className="mb-4 flex flex-col divide-y divide-border text-sm">
+          {rows.map(([k, v]) => (
+            <div key={k} className="flex gap-3 py-2">
+              <dt className="w-32 shrink-0 text-muted-foreground">{k}</dt>
+              <dd className="min-w-0 flex-1 font-medium">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      {genreNames.length > 0 && (
+        <div className="mb-5 flex flex-wrap gap-2">
+          {genreNames.map((g) => (
+            <span
+              key={g}
+              className="rounded-full border border-border bg-surface px-3 py-1 text-xs"
+            >
+              {g}
+            </span>
+          ))}
+        </div>
+      )}
+
+      <Link
+        to="/download"
+        className="flex w-full items-center justify-center gap-2 rounded-full gradient-accent px-4 py-2.5 text-sm font-bold text-background transition-transform hover:scale-105"
+      >
+        <Play className="h-4 w-4 fill-background" />
+        {t("Watch Online")}
+      </Link>
+      <p className="mt-2 text-center text-[11px] text-muted-foreground">
+        Stream and download{" "}
+        {type === "tv" ? "full series" : "full movies"} in the MovieFlux app
+      </p>
+    </div>
+  );
+}
+
 interface SeasonInfo {
   id: number;
   name: string;
