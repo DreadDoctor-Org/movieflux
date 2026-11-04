@@ -353,7 +353,7 @@ export function MovieDetail({
         )}
 
         {similar.length > 0 && (
-          <div className="mt-10 -mx-4 sm:-mx-6">
+          <div className="mt-10 -mx-4 sm:-mx-8 lg:mx-0">
             <ContentRow title="More Like This" items={similar} />
           </div>
         )}
@@ -361,9 +361,17 @@ export function MovieDetail({
         <TitleEditorial type={type} data={data} omdb={omdb} />
 
         <RatingsComments type={type} tmdbId={data.id} />
+          </div>
+
+          {/* Sticky quick-facts sidebar (desktop) */}
+          <aside className="hidden self-start lg:block">
+            <div className="sticky top-24">
+              <QuickFacts type={type} data={data} omdb={omdb} />
+            </div>
+          </aside>
+        </div>
       </div>
     </div>
-
   );
 }
 
