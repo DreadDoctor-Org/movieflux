@@ -273,9 +273,11 @@ export function MovieDetail({
           </div>
         </div>
 
-
-        {/* Tabs */}
-        <div className="mt-8 flex gap-6 border-b border-border">
+        <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+          {/* Main column */}
+          <div className="min-w-0">
+            {/* Tabs */}
+            <div className="mt-8 flex gap-6 border-b border-border">
           <TabButton active={tab === "about"} onClick={() => setTab("about")}>
             {type === "tv" ? t("Top Cast") : t("Cast")}
           </TabButton>
