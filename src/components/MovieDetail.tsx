@@ -111,7 +111,7 @@ export function MovieDetail({
     <div className="pb-10">
       {/* Backdrop banner — autoplays the muted trailer in the background
           when one is available, otherwise shows the backdrop image */}
-      <div className="relative h-[40vh] min-h-[260px] w-full overflow-hidden bg-surface sm:h-[52vh]">
+      <div className="relative h-[44vh] min-h-[300px] w-full overflow-hidden bg-surface sm:h-[56vh]">
         <img
           src={backdrop(data.backdrop_path, "w1280") ?? ""}
           alt={title}
@@ -128,22 +128,31 @@ export function MovieDetail({
             />
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-background/10" />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(120% 95% at 50% 15%, transparent 50%, var(--background) 100%)",
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-background/5" />
       </div>
 
-
-      <div className="relative -mt-28 px-4 sm:px-6">
-        <div className="flex flex-col gap-6 sm:flex-row">
+      <div className="relative mx-auto -mt-36 w-full max-w-6xl px-4 sm:px-8">
+        <div className="flex flex-col gap-6 sm:flex-row sm:gap-10">
           <motion.img
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             src={poster(data.poster_path, "w342") ?? ""}
             alt={title}
-            className="mx-auto w-40 shrink-0 rounded-xl object-cover shadow-2xl ring-1 ring-border sm:mx-0 sm:w-52"
+            className="mx-auto w-44 shrink-0 rounded-2xl object-cover shadow-premium ring-1 ring-border sm:mx-0 sm:w-60"
           />
 
           <div className="flex flex-1 flex-col gap-3">
-            <h1 className="text-2xl font-extrabold sm:text-4xl">{title}</h1>
+            <h1 className="text-3xl font-black leading-tight tracking-tight sm:text-5xl">{title}</h1>
+            {data.tagline ? (
+              <p className="text-sm italic text-cyan-accent sm:text-base">“{data.tagline}”</p>
+            ) : null}
             <p className="text-sm font-medium text-muted-foreground">
               Where to watch &amp; stream {title} online — trailer, cast, ratings and streaming guide
             </p>
