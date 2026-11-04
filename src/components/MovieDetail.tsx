@@ -111,7 +111,7 @@ export function MovieDetail({
     <div className="pb-10">
       {/* Backdrop banner — autoplays the muted trailer in the background
           when one is available, otherwise shows the backdrop image */}
-      <div className="relative h-[40vh] min-h-[260px] w-full overflow-hidden bg-surface sm:h-[52vh]">
+      <div className="relative h-[44vh] min-h-[300px] w-full overflow-hidden bg-surface sm:h-[56vh]">
         <img
           src={backdrop(data.backdrop_path, "w1280") ?? ""}
           alt={title}
@@ -128,22 +128,31 @@ export function MovieDetail({
             />
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-background/10" />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(120% 95% at 50% 15%, transparent 50%, var(--background) 100%)",
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-background/5" />
       </div>
 
-
-      <div className="relative -mt-28 px-4 sm:px-6">
-        <div className="flex flex-col gap-6 sm:flex-row">
+      <div className="relative mx-auto -mt-36 w-full max-w-6xl px-4 sm:px-8">
+        <div className="flex flex-col gap-6 sm:flex-row sm:gap-10">
           <motion.img
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             src={poster(data.poster_path, "w342") ?? ""}
             alt={title}
-            className="mx-auto w-40 shrink-0 rounded-xl object-cover shadow-2xl ring-1 ring-border sm:mx-0 sm:w-52"
+            className="mx-auto w-44 shrink-0 rounded-2xl object-cover shadow-premium ring-1 ring-border sm:mx-0 sm:w-60"
           />
 
           <div className="flex flex-1 flex-col gap-3">
-            <h1 className="text-2xl font-extrabold sm:text-4xl">{title}</h1>
+            <h1 className="text-3xl font-black leading-tight tracking-tight sm:text-5xl">{title}</h1>
+            {data.tagline ? (
+              <p className="text-sm italic text-cyan-accent sm:text-base">“{data.tagline}”</p>
+            ) : null}
             <p className="text-sm font-medium text-muted-foreground">
               Where to watch &amp; stream {title} online — trailer, cast, ratings and streaming guide
             </p>
@@ -264,9 +273,11 @@ export function MovieDetail({
           </div>
         </div>
 
-
-        {/* Tabs */}
-        <div className="mt-8 flex gap-6 border-b border-border">
+        <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+          {/* Main column */}
+          <div className="min-w-0">
+            {/* Tabs */}
+            <div className="mt-8 flex gap-6 border-b border-border">
           <TabButton active={tab === "about"} onClick={() => setTab("about")}>
             {type === "tv" ? t("Top Cast") : t("Cast")}
           </TabButton>
@@ -282,7 +293,7 @@ export function MovieDetail({
 
         {tab === "about" ? (
           <div className="mt-5">
-            <h2 className="mb-3 text-lg font-bold">{t("Top Cast")}</h2>
+            <h2 className="heading-accent mb-3 text-lg font-bold">{t("Top Cast")}</h2>
             <div className="row-scroll flex gap-4 overflow-x-auto pb-2">
               {cast.map(
                 (c: {
@@ -323,7 +334,7 @@ export function MovieDetail({
           </div>
         ) : (
           <div className="mt-5">
-            <h2 className="mb-3 text-lg font-bold">{t("Seasons")}</h2>
+            <h2 className="heading-accent mb-3 text-lg font-bold">{t("Seasons")}</h2>
             <div className="flex flex-col gap-3">
               {(data.seasons ?? []).map(
                 (s: {
@@ -342,7 +353,7 @@ export function MovieDetail({
         )}
 
         {similar.length > 0 && (
-          <div className="mt-10 -mx-4 sm:-mx-6">
+          <div className="mt-10 -mx-4 sm:-mx-8 lg:mx-0">
             <ContentRow title="More Like This" items={similar} />
           </div>
         )}
@@ -350,9 +361,17 @@ export function MovieDetail({
         <TitleEditorial type={type} data={data} omdb={omdb} />
 
         <RatingsComments type={type} tmdbId={data.id} />
+          </div>
+
+          {/* Sticky quick-facts sidebar (desktop) */}
+          <aside className="hidden self-start lg:block">
+            <div className="sticky top-24">
+              <QuickFacts type={type} data={data} omdb={omdb} />
+            </div>
+          </aside>
+        </div>
       </div>
     </div>
-
   );
 }
 
@@ -380,6 +399,121 @@ function TabButton({
         />
       )}
     </button>
+  );
+}
+
+function QuickFacts({
+  type,
+  data,
+  omdb,
+}: {
+  type: "movie" | "tv";
+  data: Record<string, any>;
+  omdb:
+    | { imdb?: string; rottenTomatoes?: string; metacritic?: string }
+    | undefined;
+}) {
+  const { t } = useI18n();
+  const rows: [string, string][] = [];
+  const date = data.release_date || data.first_air_date;
+  if (date)
+    rows.push([type === "tv" ? "First aired" : "Released", String(date)]);
+  if (data.status) rows.push(["Status", data.status]);
+  if (type === "tv") {
+    if (data.number_of_seasons)
+      rows.push(["Seasons", String(data.number_of_seasons)]);
+    if (data.number_of_episodes)
+      rows.push(["Episodes", String(data.number_of_episodes)]);
+  } else if (data.runtime) {
+    rows.push(["Runtime", formatRuntime(data.runtime)]);
+  }
+  if (data.original_language)
+    rows.push(["Original language", data.original_language.toUpperCase()]);
+  if (type === "movie" && data.budget)
+    rows.push(["Budget", `$${data.budget.toLocaleString()}`]);
+  if (type === "movie" && data.revenue)
+    rows.push(["Revenue", `$${data.revenue.toLocaleString()}`]);
+  const studios = (data.production_companies ?? [])
+    .map((c: { name: string }) => c.name)
+    .slice(0, 3);
+  if (studios.length) rows.push(["Studios", studios.join(", ")]);
+  const genreNames: string[] = (data.genres ?? []).map(
+    (g: { name: string }) => g.name,
+  );
+
+  return (
+    <div className="rounded-2xl bg-card p-5 ring-1 ring-border">
+      <h2 className="heading-accent mb-4 text-base font-bold">
+        {t("Quick facts")}
+      </h2>
+
+      {(data.vote_average || omdb?.imdb || omdb?.rottenTomatoes || omdb?.metacritic) ? (
+        <div className="mb-4 rounded-xl bg-surface/60 p-3 text-center">
+          <p className="text-3xl font-black text-green-accent">
+            {data.vote_average ? data.vote_average.toFixed(1) : "—"}
+            <span className="text-sm font-semibold text-muted-foreground">/10</span>
+          </p>
+          <p className="text-xs text-muted-foreground">
+            {data.vote_count
+              ? `${data.vote_count.toLocaleString()} audience votes`
+              : "Audience score"}
+          </p>
+          <div className="mt-2 flex flex-wrap justify-center gap-2 text-[11px] font-semibold">
+            {omdb?.imdb ? (
+              <span className="rounded bg-[#f5c518] px-1.5 py-0.5 text-black">
+                IMDb {omdb.imdb}
+              </span>
+            ) : null}
+            {omdb?.rottenTomatoes ? (
+              <span className="rounded bg-surface px-1.5 py-0.5">
+                🍅 {omdb.rottenTomatoes}
+              </span>
+            ) : null}
+            {omdb?.metacritic ? (
+              <span className="rounded bg-surface px-1.5 py-0.5">
+                MC {omdb.metacritic}
+              </span>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+
+      {rows.length > 0 && (
+        <dl className="mb-4 flex flex-col divide-y divide-border text-sm">
+          {rows.map(([k, v]) => (
+            <div key={k} className="flex gap-3 py-2">
+              <dt className="w-32 shrink-0 text-muted-foreground">{k}</dt>
+              <dd className="min-w-0 flex-1 font-medium">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      {genreNames.length > 0 && (
+        <div className="mb-5 flex flex-wrap gap-2">
+          {genreNames.map((g) => (
+            <span
+              key={g}
+              className="rounded-full border border-border bg-surface px-3 py-1 text-xs"
+            >
+              {g}
+            </span>
+          ))}
+        </div>
+      )}
+
+      <Link
+        to="/download"
+        className="flex w-full items-center justify-center gap-2 rounded-full gradient-accent px-4 py-2.5 text-sm font-bold text-background transition-transform hover:scale-105"
+      >
+        <Play className="h-4 w-4 fill-background" />
+        {t("Watch Online")}
+      </Link>
+      <p className="mt-2 text-center text-[11px] text-muted-foreground">
+        Stream and download{" "}
+        {type === "tv" ? "full series" : "full movies"} in the MovieFlux app
+      </p>
+    </div>
   );
 }
 

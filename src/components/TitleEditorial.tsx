@@ -285,8 +285,8 @@ export function TitleEditorial({
   ].filter(Boolean) as [string, string][];
 
   return (
-    <section className="mt-10 max-w-3xl">
-      <h2 className="text-xl font-extrabold sm:text-2xl">
+    <section className="mt-12 rounded-2xl bg-card p-5 ring-1 ring-border sm:p-7">
+      <h2 className="heading-accent text-xl font-extrabold sm:text-2xl">
         {title}
         {year ? ` (${year})` : ""}: full details, ratings and where to watch
       </h2>
@@ -314,7 +314,7 @@ export function TitleEditorial({
       </div>
 
       {/* Story */}
-      <h3 className="mt-8 text-lg font-bold">What {title} is about</h3>
+      <h3 className="heading-accent mt-8 text-lg font-bold">What {title} is about</h3>
       {data.tagline ? (
         <p className="mt-2 text-sm italic text-muted-foreground">“{data.tagline}”</p>
       ) : null}
@@ -336,7 +336,7 @@ export function TitleEditorial({
       </p>
 
       {/* Where to watch */}
-      <h3 className="mt-8 text-lg font-bold">
+      <h3 className="heading-accent mt-8 text-lg font-bold">
         Where to watch {title} — streaming options{region ? ` in ${region}` : ""}
       </h3>
       {groups.length ? (
@@ -403,7 +403,7 @@ export function TitleEditorial({
       )}
 
       {/* Reception */}
-      <h3 className="mt-8 text-lg font-bold">Ratings and reception</h3>
+      <h3 className="heading-accent mt-8 text-lg font-bold">Ratings and reception</h3>
       <p className="mt-2 text-sm leading-relaxed text-foreground/80">
         {rating
           ? `${title} currently averages ${rating}/10 from ${votes.toLocaleString()} viewer ratings.`
@@ -437,7 +437,7 @@ export function TitleEditorial({
       {/* Cast & crew prose */}
       {cast.length ? (
         <>
-          <h3 className="mt-8 text-lg font-bold">Cast and crew of {title}</h3>
+          <h3 className="heading-accent mt-8 text-lg font-bold">Cast and crew of {title}</h3>
           <p className="mt-2 text-sm leading-relaxed text-foreground/80">
             {`${cast
               .map((c) => (c.character ? `${c.name} plays ${c.character}` : c.name))
@@ -453,7 +453,7 @@ export function TitleEditorial({
       {/* Themes */}
       {keywords.length ? (
         <>
-          <h3 className="mt-8 text-lg font-bold">Themes and topics in {title}</h3>
+          <h3 className="heading-accent mt-8 text-lg font-bold">Themes and topics in {title}</h3>
           <p className="mt-2 text-sm leading-relaxed text-foreground/80">
             {`Recurring themes viewers pick out in ${title} include ${keywords.join(", ")}. If those are what you are after, the ${genres[0] ? genres[0].toLowerCase() : kind} category is a good next stop.`}
           </p>
@@ -461,7 +461,7 @@ export function TitleEditorial({
       ) : null}
 
       {/* FAQ */}
-      <h3 className="mt-8 text-lg font-bold">
+      <h3 className="heading-accent mt-8 text-lg font-bold">
         {title} — frequently asked questions
       </h3>
       <dl className="mt-3 divide-y divide-border overflow-hidden rounded-xl ring-1 ring-border">

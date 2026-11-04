@@ -126,8 +126,8 @@ export function RatingsComments({
   };
 
   return (
-    <div className="mt-10 max-w-3xl">
-      <h2 className="mb-3 text-lg font-bold">{t("Ratings & Reviews")}</h2>
+    <div className="mt-10 rounded-2xl bg-card p-5 ring-1 ring-border sm:p-7">
+      <h2 className="heading-accent mb-3 text-lg font-bold">{t("Ratings & Reviews")}</h2>
 
       <div className="rounded-2xl border border-border bg-surface/50 p-4">
         <div className="flex items-center gap-3">
