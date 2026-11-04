@@ -293,7 +293,7 @@ export function MovieDetail({
 
         {tab === "about" ? (
           <div className="mt-5">
-            <h2 className="mb-3 text-lg font-bold">{t("Top Cast")}</h2>
+            <h2 className="heading-accent mb-3 text-lg font-bold">{t("Top Cast")}</h2>
             <div className="row-scroll flex gap-4 overflow-x-auto pb-2">
               {cast.map(
                 (c: {
@@ -334,7 +334,7 @@ export function MovieDetail({
           </div>
         ) : (
           <div className="mt-5">
-            <h2 className="mb-3 text-lg font-bold">{t("Seasons")}</h2>
+            <h2 className="heading-accent mb-3 text-lg font-bold">{t("Seasons")}</h2>
             <div className="flex flex-col gap-3">
               {(data.seasons ?? []).map(
                 (s: {
