@@ -410,7 +410,11 @@ function QuickFacts({
   type: "movie" | "tv";
   data: Record<string, any>;
   omdb:
-    | { imdb?: string; rottenTomatoes?: string; metacritic?: string }
+    | {
+        imdb?: string | null;
+        rottenTomatoes?: string | null;
+        metacritic?: string | null;
+      }
     | undefined;
 }) {
   const { t } = useI18n();
@@ -427,7 +431,7 @@ function QuickFacts({
   } else if (data.runtime) {
     rows.push(["Runtime", formatRuntime(data.runtime)]);
   }
-  if (data.original_language)
+  if (typeof data.original_language === "string" && data.original_language)
     rows.push(["Original language", data.original_language.toUpperCase()]);
   if (type === "movie" && data.budget)
     rows.push(["Budget", `$${data.budget.toLocaleString()}`]);
