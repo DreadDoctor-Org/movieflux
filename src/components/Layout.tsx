@@ -518,6 +518,17 @@ function Footer() {
         <p className="mt-6 text-xs text-muted-foreground">
           © {new Date().getFullYear()} MovieFlux. All rights reserved.
         </p>
+        {/* Honeypot: invisible to humans, followed by naive scrapers, which
+            the bot guard then penalizes by IP and UA fingerprint. */}
+        <a
+          href="/trap/sitemap"
+          rel="nofollow"
+          aria-hidden="true"
+          tabIndex={-1}
+          className="sr-only"
+        >
+          sitemap
+        </a>
       </div>
     </footer>
   );

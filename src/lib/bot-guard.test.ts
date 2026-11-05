@@ -2,60 +2,169 @@ import { describe, it } from "node:test";
 import { strict as assert } from "node:assert";
 import { guardRequest } from "./bot-guard";
 
-const BROWSER =
-  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
+const GOOGLEBOT =
+  "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)";
+const CURL = "curl/8.4.0";
 
-const req = (path: string, ua = BROWSER, ip = "203.0.113.10") =>
-  new Request(`https://movieflux.lovable.app${path}`, {
-    headers: { "user-agent": ua, "cf-connecting-ip": ip },
+// A browser UA plus the headers every real browser sends on navigation.
+const browserReq = (
+  path: string,
+  ip: string,
+  extra: { ua?: string; asn?: number; headers?: Record<string, string> } = {},
+) => {
+  const req = new Request(`https://movieflux.lovable.app${path}`, {
+    headers: {
+      "user-agent":
+        extra.ua ??
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+      "cf-connecting-ip": ip,
+      "accept-language": "en-US,en;q=0.9",
+      "sec-fetch-site": "same-origin",
+      "sec-fetch-mode": "navigate",
+    },
   });
+  if (extra.asn !== undefined) (req as any).cf = { asn: extra.asn };
+  return req;
+};
 
 describe("bot-guard rate limits", () => {
   it("drops exploit probe paths for every client", () => {
-    const res = guardRequest(req("/wp-login.php"));
+    const res = guardRequest(browserReq("/wp-login.php", "203.0.113.10"));
     assert.equal(res?.status, 404);
   });
 
   it("blocks known scraper user agents", () => {
-    const res = guardRequest(req("/movies", "curl/8.4.0"));
+    const res = guardRequest(browserReq("/movies", "203.0.113.11", { ua: CURL }));
     assert.equal(res?.status, 403);
+  });
+
+  it("refuses spoofed browser UAs that lack real browser headers", () => {
+    const req = new Request("https://movieflux.lovable.app/movies", {
+      headers: {
+        "user-agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/126.0.0.0 Safari/537.36",
+        "cf-connecting-ip": "203.0.113.12",
+      },
+    });
+    assert.equal(guardRequest(req)?.status, 403);
   });
 
   it("never rate limits verified search crawlers", () => {
     for (let i = 0; i < 400; i++) {
       const res = guardRequest(
-        req("/sitemap.xml", "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)", "198.51.100.7"),
+        browserReq("/sitemap.xml", "198.51.100.7", { ua: GOOGLEBOT }),
       );
       assert.equal(res?.status, undefined);
     }
   });
 
-  it("allows a normal browsing pace on pages, then returns 429", () => {
-    for (let i = 0; i < 180; i++) {
-      assert.equal(guardRequest(req("/movies", BROWSER, "192.0.2.11")), null);
+  it("stops a page-bursting visitor even inside the per-minute budget", () => {
+    const ip = "192.0.2.11";
+    for (let i = 0; i < 40; i++) {
+      assert.equal(
+        guardRequest(browserReq("/movies", ip, { ua: `BurstUA/${i}` })),
+        null,
+      );
     }
     let saw429 = false;
-    for (let i = 0; i < 5; i++) {
-      if (guardRequest(req("/movies", BROWSER, "192.0.2.11"))?.status === 429)
+    for (let i = 0; i < 20; i++) {
+      if (guardRequest(browserReq("/movies", ip, { ua: `BurstUA/${i}` }))?.status === 429)
         saw429 = true;
     }
     assert.ok(saw429);
   });
 
-  it("caps server function calls at 60 per minute, independent of page views", () => {
-    for (let i = 0; i < 60; i++) {
-      assert.equal(guardRequest(req("/_serverFn/search", BROWSER, "192.0.2.12")), null);
+  it("caps server function calls tighter than page views, with no penalty spill-over", () => {
+    const ip = "192.0.2.12";
+    for (let i = 0; i < 25; i++) {
+      assert.equal(
+        guardRequest(
+          browserReq("/_serverFn/search", ip, { ua: `ApiUA/${i}` }),
+        ),
+        null,
+      );
     }
-    // A page hit must not consume the API budget.
-    assert.equal(guardRequest(req("/movies", BROWSER, "192.0.2.12")), null);
-    const res = guardRequest(req("/_serverFn/search", BROWSER, "192.0.2.12"));
-    assert.equal(res?.status, 429);
-    assert.equal(res?.headers.get("Retry-After"), "60");
+    assert.equal(
+      guardRequest(browserReq("/_serverFn/search", ip, { ua: "ApiUA/26" }))
+        ?.status,
+      429,
+    );
+    // A single violation must not penalize unrelated browsing.
+    assert.equal(
+      guardRequest(browserReq("/movies", ip, { ua: "ApiUA/26" })),
+      null,
+    );
+  });
+
+  it("caps one user-agent string across many rotating IPs", () => {
+    const ua = "Mozilla/5.0 FarmBot Chrome/126.0.0.0 Safari/537.36";
+    for (let i = 0; i < 900; i++) {
+      assert.equal(
+        guardRequest(browserReq("/movies", `10.1.${Math.floor(i / 250) % 2}.${i % 250}`, { ua })),
+        null,
+      );
+    }
+    assert.equal(
+      guardRequest(browserReq("/movies", "10.9.9.9", { ua }))?.status,
+      429,
+    );
+  });
+
+  it("gives datacenter-hosted visitors a tighter budget", () => {
+    const ip = "192.0.2.13";
+    for (let i = 0; i < 40; i++) {
+      assert.equal(
+        guardRequest(
+          browserReq("/movies", ip, { ua: `DcUA/${i}`, asn: 16509 }),
+        ),
+        null,
+      );
+    }
+    let saw429 = false;
+    for (let i = 0; i < 30; i++) {
+      if (
+        guardRequest(browserReq("/movies", ip, { ua: `DcUA/${i}`, asn: 16509 }))
+          ?.status === 429
+      )
+        saw429 = true;
+    }
+    assert.ok(saw429);
+  });
+
+  it("penalizes repeat offenders by IP so UA rotation cannot reset the block", () => {
+    const ip = "192.0.2.14";
+    const ua = (i: number) => `RepeatUA/${i}`;
+    // Trip the burst cap three times -> escalating penalty on the IP.
+    for (let i = 0; i < 60; i++) {
+      guardRequest(browserReq("/movies", ip, { ua: ua(i) }));
+    }
+    // Same IP, brand-new UA: still blocked.
+    assert.equal(
+      guardRequest(browserReq("/movies", ip, { ua: "BrandNewUA/1" }))?.status,
+      429,
+    );
+  });
+
+  it("traps crawlers that follow the hidden honeypot link", () => {
+    const ip = "192.0.2.15";
+    const ua = "Mozilla/5.0 TrapBot Chrome/126.0.0.0 Safari/537.36";
+    assert.equal(
+      guardRequest(browserReq("/trap/sitemap", ip, { ua }))?.status,
+      403,
+    );
+    // The trap penalizes the UA fingerprint, so the next request is blocked too.
+    assert.equal(
+      guardRequest(browserReq("/movies", "192.0.2.16", { ua }))?.status,
+      429,
+    );
   });
 
   it("never rate limits static assets", () => {
     for (let i = 0; i < 400; i++) {
-      assert.equal(guardRequest(req("/logo.png", BROWSER, "192.0.2.13")), null);
+      assert.equal(
+        guardRequest(browserReq("/logo.png", "192.0.2.17", { ua: `AssetUA/${i}` })),
+        null,
+      );
     }
   });
 });

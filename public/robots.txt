@@ -162,6 +162,7 @@ Allow: /
 Disallow: /admin/
 Disallow: /blog/admin
 Disallow: /profile
+Disallow: /trap
 Crawl-delay: 10
 
 Sitemap: https://movieflux.lovable.app/sitemap.xml
