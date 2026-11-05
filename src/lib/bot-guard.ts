@@ -264,8 +264,8 @@ export function guardRequest(request: Request): Response | null {
     const burst = isPage ? PAGE_BURST : API_BURST;
 
     const over =
-      overLimit(`${tier}:${ip}:${uaKey}`, limit) ||
-      overLimit(`${tier}b:${ip}`, burst, BURST_MS);
+      overLimit(`${tier}:${ipKey}:${uaKey}`, limit) ||
+      overLimit(`${tier}b:${ipKey}`, burst, BURST_MS);
     if (over) {
       registerViolation(ipKey, uaKey, now);
       return tooMany();
