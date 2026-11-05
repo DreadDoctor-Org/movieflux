@@ -62,13 +62,13 @@ describe("bot-guard rate limits", () => {
     const ip = "192.0.2.11";
     for (let i = 0; i < 40; i++) {
       assert.equal(
-        guardRequest(browserReq("/movies", ip, { ua: `BurstUA/${i}` })),
+        guardRequest(browserReq("/movies", ip, { ua: `TrafficA/${i}` })),
         null,
       );
     }
     let saw429 = false;
     for (let i = 0; i < 20; i++) {
-      if (guardRequest(browserReq("/movies", ip, { ua: `BurstUA/${i}` }))?.status === 429)
+      if (guardRequest(browserReq("/movies", ip, { ua: `TrafficA/${i}` }))?.status === 429)
         saw429 = true;
     }
     assert.ok(saw429);
@@ -79,19 +79,19 @@ describe("bot-guard rate limits", () => {
     for (let i = 0; i < 25; i++) {
       assert.equal(
         guardRequest(
-          browserReq("/_serverFn/search", ip, { ua: `ApiUA/${i}` }),
+          browserReq("/_serverFn/search", ip, { ua: `TrafficB/${i}` }),
         ),
         null,
       );
     }
     assert.equal(
-      guardRequest(browserReq("/_serverFn/search", ip, { ua: "ApiUA/26" }))
+      guardRequest(browserReq("/_serverFn/search", ip, { ua: "TrafficB/26" }))
         ?.status,
       429,
     );
     // A single violation must not penalize unrelated browsing.
     assert.equal(
-      guardRequest(browserReq("/movies", ip, { ua: "ApiUA/26" })),
+      guardRequest(browserReq("/movies", ip, { ua: "TrafficB/26" })),
       null,
     );
   });
@@ -115,7 +115,7 @@ describe("bot-guard rate limits", () => {
     for (let i = 0; i < 40; i++) {
       assert.equal(
         guardRequest(
-          browserReq("/movies", ip, { ua: `DcUA/${i}`, asn: 16509 }),
+          browserReq("/movies", ip, { ua: `TrafficC/${i}`, asn: 16509 }),
         ),
         null,
       );
@@ -123,7 +123,7 @@ describe("bot-guard rate limits", () => {
     let saw429 = false;
     for (let i = 0; i < 30; i++) {
       if (
-        guardRequest(browserReq("/movies", ip, { ua: `DcUA/${i}`, asn: 16509 }))
+        guardRequest(browserReq("/movies", ip, { ua: `TrafficC/${i}`, asn: 16509 }))
           ?.status === 429
       )
         saw429 = true;
@@ -133,14 +133,14 @@ describe("bot-guard rate limits", () => {
 
   it("penalizes repeat offenders by IP so UA rotation cannot reset the block", () => {
     const ip = "192.0.2.14";
-    const ua = (i: number) => `RepeatUA/${i}`;
+    const ua = (i: number) => `TrafficD/${i}`;
     // Trip the burst cap three times -> escalating penalty on the IP.
     for (let i = 0; i < 60; i++) {
       guardRequest(browserReq("/movies", ip, { ua: ua(i) }));
     }
     // Same IP, brand-new UA: still blocked.
     assert.equal(
-      guardRequest(browserReq("/movies", ip, { ua: "BrandNewUA/1" }))?.status,
+      guardRequest(browserReq("/movies", ip, { ua: "TrafficE/1" }))?.status,
       429,
     );
   });
@@ -162,7 +162,7 @@ describe("bot-guard rate limits", () => {
   it("never rate limits static assets", () => {
     for (let i = 0; i < 400; i++) {
       assert.equal(
-        guardRequest(browserReq("/logo.png", "192.0.2.17", { ua: `AssetUA/${i}` })),
+        guardRequest(browserReq("/logo.png", "192.0.2.17", { ua: `TrafficF/${i}` })),
         null,
       );
     }
