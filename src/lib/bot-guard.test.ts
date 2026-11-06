@@ -110,6 +110,19 @@ describe("bot-guard rate limits", () => {
     );
   });
 
+  it("applies the page-minute budget across changing user-agent strings per IP", () => {
+    const ip = "192.0.2.18";
+    let result: Response | null = null;
+    for (let i = 0; i < 181; i++) {
+      result = guardRequest(
+        browserReq("/movies", ip, { ua: `RotatingBrowserAgent/${i}` }),
+        1_800_000_000_000 + i * 250,
+      );
+      if (i < 180) assert.equal(result, null);
+    }
+    assert.equal(result?.status, 429);
+  });
+
   it("gives datacenter-hosted visitors a tighter budget", () => {
     const ip = "192.0.2.13";
     for (let i = 0; i < 40; i++) {
