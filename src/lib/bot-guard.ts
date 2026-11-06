@@ -54,6 +54,10 @@ const MAX_PENALTY_MS = 30 * 60_000;
 // Per-visitor budgets inside one sliding minute (keyed per IP + UA fingerprint):
 const PAGE_LIMIT = 180; // regular pages — far more than any human browses
 const API_LIMIT = 60; // server functions, feeds, sitemap — expensive upstream work
+// Aggregate the per-IP budget across changing user-agent strings so rotating
+// headers cannot reset the ordinary visitor budget.
+const IP_PAGE_LIMIT = 180;
+const IP_API_LIMIT = 60;
 // Instant burst caps inside a 10-second sliding window:
 const PAGE_BURST = 50;
 const API_BURST = 25;
@@ -82,8 +86,12 @@ function fingerprint(ua: string): string {
   return h.toString(36);
 }
 
-function overLimit(key: string, max: number, windowMs = WINDOW_MS) {
-  const now = Date.now();
+function overLimit(
+  key: string,
+  max: number,
+  windowMs = WINDOW_MS,
+  now = Date.now(),
+) {
   const list = (hits.get(key) ?? []).filter((t) => now - t < windowMs);
   list.push(now);
   hits.set(key, list);
@@ -194,7 +202,7 @@ interface CfRequest extends Request {
   cf?: { asn?: number };
 }
 
-export function guardRequest(request: Request): Response | null {
+export function guardRequest(request: Request, now = Date.now()): Response | null {
   let pathname = "/";
   try {
     pathname = new URL(request.url).pathname;
@@ -248,7 +256,7 @@ export function guardRequest(request: Request): Response | null {
     const dc = HOSTING_ASNS.has(asn);
 
     // Global budget per UA string, independent of how many IPs rotate behind it.
-    if (overLimit(`uag:${uaKey}`, UA_FARM_LIMIT)) {
+      if (overLimit(`uag:${uaKey}`, UA_FARM_LIMIT, WINDOW_MS, now)) {
       registerViolation(ipKey, uaKey, now);
       return tooMany();
     }
@@ -263,9 +271,17 @@ export function guardRequest(request: Request): Response | null {
         : API_LIMIT;
     const burst = isPage ? PAGE_BURST : API_BURST;
 
+    const ipLimit = isPage
+      ? dc
+        ? DC_PAGE_LIMIT
+        : IP_PAGE_LIMIT
+      : dc
+        ? DC_API_LIMIT
+        : IP_API_LIMIT;
     const over =
-      overLimit(`${tier}:${ipKey}:${uaKey}`, limit) ||
-      overLimit(`${tier}b:${ipKey}`, burst, BURST_MS);
+      overLimit(`${tier}:${ipKey}:${uaKey}`, limit, WINDOW_MS, now) ||
+      overLimit(`${tier}ip:${ipKey}`, ipLimit, WINDOW_MS, now) ||
+      overLimit(`${tier}b:${ipKey}`, burst, BURST_MS, now);
     if (over) {
       registerViolation(ipKey, uaKey, now);
       return tooMany();

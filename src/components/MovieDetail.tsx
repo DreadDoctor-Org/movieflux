@@ -138,7 +138,9 @@ export function MovieDetail({
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-background/5" />
       </div>
 
-      <div className="relative mx-auto -mt-36 w-full max-w-6xl px-4 sm:px-8">
+      <div className="relative mx-auto -mt-36 w-full max-w-7xl px-4 sm:px-8">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-10">
+          <div className="min-w-0">
         <div className="flex flex-col gap-6 sm:flex-row sm:gap-10">
           <motion.img
             initial={{ opacity: 0, y: 20 }}
@@ -273,9 +275,11 @@ export function MovieDetail({
           </div>
         </div>
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
-          {/* Main column */}
-          <div className="min-w-0">
+        <div className="mt-8 lg:hidden">
+          <QuickFacts type={type} data={data} omdb={omdb} />
+        </div>
+
+        <div className="mt-10 min-w-0">
             {/* Tabs */}
             <div className="mt-8 flex gap-6 border-b border-border">
           <TabButton active={tab === "about"} onClick={() => setTab("about")}>
@@ -363,7 +367,6 @@ export function MovieDetail({
         <RatingsComments type={type} tmdbId={data.id} />
           </div>
 
-          {/* Sticky quick-facts sidebar (desktop) */}
           <aside className="hidden self-start lg:block">
             <div className="sticky top-24">
               <QuickFacts type={type} data={data} omdb={omdb} />
@@ -562,7 +565,7 @@ function SeasonRow({
         className="flex w-full items-center gap-4 p-3 text-left transition-colors hover:bg-surface"
       >
         <img
-          src={poster(season.poster_path, "w185") ?? ""}
+                        src={poster(season.poster_path, "w185") ?? ""}
           alt={season.name}
           className="h-20 w-14 shrink-0 rounded-lg object-cover"
         />
