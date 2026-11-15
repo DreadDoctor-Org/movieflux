@@ -4,7 +4,7 @@ import { Smartphone, Tv, Download, Check, ShieldCheck, Zap, Globe, Star } from "
 import { AdBanner } from "@/components/AdBanner";
 
 // Official release link; preserve the same APK destination for all devices.
-export const APK_URL = "https://github.com/DreadDoctor-Org/MoviesFlux-Releases/releases/latest/download/MoviesFlux.apk";
+export const APK_URL = "https://github.com/DreadDoctor-Org/MoviesFlux-Releases/releases/latest/download/TrelMovies.apk";
 const PAGE_URL = "https://movieflux.lovable.app/download";
 const TITLE = "MovieFlux APK Download (MoviesFlux) — Android & Firestick";
 const DESC =
