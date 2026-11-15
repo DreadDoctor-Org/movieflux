@@ -32,7 +32,6 @@ import { WATCH_FALLBACK, MONETIZE_URL } from "@/lib/nav";
 import { useI18n } from "@/lib/i18n";
 import { recordRecent } from "@/lib/recent";
 
-
 export function MovieDetail({
   type,
   id,
@@ -48,8 +47,7 @@ export function MovieDetail({
 
   const title = data.title || data.name;
   const year = (data.release_date || data.first_air_date || "").slice(0, 4);
-  const runtime =
-    data.runtime || (data.episode_run_time?.[0] ?? null);
+  const runtime = data.runtime || (data.episode_run_time?.[0] ?? null);
   const runtimeLabel = formatRuntime(runtime);
   const genres: { id: number; name: string }[] = data.genres ?? [];
   const cast = (data.credits?.cast ?? []).slice(0, 15);
@@ -60,7 +58,6 @@ export function MovieDetail({
     (data.similar?.results ?? data.recommendations?.results ?? []) as TmdbItem[]
   ).filter((i) => i.poster_path);
 
-  // Track this title in the per-device "Recently viewed" history (client-side only).
   useEffect(() => {
     if (!title) return;
     recordRecent({
@@ -69,18 +66,19 @@ export function MovieDetail({
       title,
       poster_path: data.poster_path ?? null,
     });
-  }, [data.id, title, type]);
+  }, [data.id, data.poster_path, title, type]);
+
   const trailerVid = (data.videos?.results ?? []).find(
     (v: { site: string; type: string; key: string }) =>
-      v.site === "YouTube" && v.type === "Trailer",
+      v.site === "YouTube" && v.type === "Trailer"
   );
 
   const openTrailer = () => {
     if (trailerVid) setTrailer(trailerVid.key);
     else window.open(WATCH_FALLBACK, "_blank");
   };
+
   const watchOnline = () => {
-    // Directs every Watch Online action to the official app download page.
     window.location.href = "https://movieflux.lovable.app/download";
   };
 
@@ -104,13 +102,8 @@ export function MovieDetail({
     }
   };
 
-
-
-
   return (
     <div className="pb-10">
-      {/* Backdrop banner — autoplays the muted trailer in the background
-          when one is available, otherwise shows the backdrop image */}
       <div className="relative h-[44vh] min-h-[300px] w-full overflow-hidden bg-surface sm:h-[56vh]">
         <img
           src={backdrop(data.backdrop_path, "w1280") ?? ""}
@@ -141,230 +134,239 @@ export function MovieDetail({
       <div className="relative mx-auto -mt-36 w-full max-w-7xl px-4 sm:px-8">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-10">
           <div className="min-w-0">
-        <div className="flex flex-col gap-6 sm:flex-row sm:gap-10">
-          <motion.img
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            src={poster(data.poster_path, "w342") ?? ""}
-            alt={title}
-            className="mx-auto w-44 shrink-0 rounded-2xl object-cover shadow-premium ring-1 ring-border sm:mx-0 sm:w-60"
-          />
+            <div className="flex flex-col gap-6 sm:flex-row sm:gap-10">
+              <motion.img
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                src={poster(data.poster_path, "w342") ?? ""}
+                alt={title}
+                className="mx-auto w-44 shrink-0 rounded-2xl object-cover shadow-premium ring-1 ring-border sm:mx-0 sm:w-60"
+              />
 
-          <div className="flex flex-1 flex-col gap-3">
-            <h1 className="text-3xl font-black leading-tight tracking-tight sm:text-5xl">{title}</h1>
-            {data.tagline ? (
-              <p className="text-sm italic text-cyan-accent sm:text-base">“{data.tagline}”</p>
-            ) : null}
-            <p className="text-sm font-medium text-muted-foreground">
-              Where to watch &amp; stream {title} online — trailer, cast, ratings and streaming guide
-            </p>
+              <div className="flex flex-1 flex-col gap-3">
+                <h1 className="text-3xl font-black leading-tight tracking-tight sm:text-5xl">
+                  {title}
+                </h1>
+                {data.tagline ? (
+                  <p className="text-sm italic text-cyan-accent sm:text-base">
+                    “{data.tagline}”
+                  </p>
+                ) : null}
+                <p className="text-sm font-medium text-muted-foreground">
+                  Where to watch &amp; stream {title} online — trailer, cast,
+                  ratings and streaming guide
+                </p>
 
-            <div className="flex flex-wrap items-center gap-3 text-sm text-foreground/80">
-              {data.vote_average ? (
-                <span className="flex items-center gap-1 font-semibold text-foreground">
-                  <Star className="h-4 w-4 fill-green-accent text-green-accent" />
-                  {data.vote_average.toFixed(1)}
-                  <span className="text-muted-foreground">/10</span>
-                </span>
-              ) : null}
-              {year && (
-                <span className="flex items-center gap-1">
-                  <Calendar className="h-4 w-4" /> {year}
-                </span>
-              )}
-              {runtimeLabel ? (
-                <span className="flex items-center gap-1">
-                  <Clock className="h-4 w-4" /> {runtimeLabel}
-                </span>
-              ) : null}
-              {omdb?.rottenTomatoes ? (
-                <span className="flex items-center gap-1 font-semibold text-foreground">
-                  🍅 {omdb.rottenTomatoes}
-                </span>
-              ) : null}
-              {omdb?.imdb ? (
-                <span className="rounded bg-[#f5c518] px-1.5 py-0.5 text-xs font-bold text-black">
-                  IMDb {omdb.imdb}
-                </span>
-              ) : null}
-              {omdb?.metacritic ? (
-                <span className="flex items-center gap-1 text-muted-foreground">
-                  Metacritic {omdb.metacritic}
-                </span>
-              ) : null}
-            </div>
+                <div className="flex flex-wrap items-center gap-3 text-sm text-foreground/80">
+                  {data.vote_average ? (
+                    <span className="flex items-center gap-1 font-semibold text-foreground">
+                      <Star className="h-4 w-4 fill-green-accent text-green-accent" />
+                      {data.vote_average.toFixed(1)}
+                      <span className="text-muted-foreground">/10</span>
+                    </span>
+                  ) : null}
+                  {year && (
+                    <span className="flex items-center gap-1">
+                      <Calendar className="h-4 w-4" /> {year}
+                    </span>
+                  )}
+                  {runtimeLabel ? (
+                    <span className="flex items-center gap-1">
+                      <Clock className="h-4 w-4" /> {runtimeLabel}
+                    </span>
+                  ) : null}
+                  {omdb?.rottenTomatoes ? (
+                    <span className="flex items-center gap-1 font-semibold text-foreground">
+                      🍅 {omdb.rottenTomatoes}
+                    </span>
+                  ) : null}
+                  {omdb?.imdb ? (
+                    <span className="rounded bg-[#f5c518] px-1.5 py-0.5 text-xs font-bold text-black">
+                      IMDb {omdb.imdb}
+                    </span>
+                  ) : null}
+                  {omdb?.metacritic ? (
+                    <span className="flex items-center gap-1 text-muted-foreground">
+                      Metacritic {omdb.metacritic}
+                    </span>
+                  ) : null}
+                </div>
 
-            <div className="flex flex-wrap gap-2">
-              {genres.map((g) => (
-                <span
-                  key={g.id}
-                  className="rounded-full border border-border bg-surface px-3 py-1 text-xs"
-                >
-                  {g.name}
-                </span>
-              ))}
-            </div>
-
-            <p className="max-w-3xl text-sm leading-relaxed text-foreground/80">
-              {data.overview}
-            </p>
-
-            <div className="mt-2 flex flex-wrap gap-3">
-              <button
-                onClick={watchOnline}
-                className="flex items-center gap-2 rounded-full gradient-accent px-6 py-3 text-sm font-bold text-background transition-transform hover:scale-105"
-              >
-                <Play className="h-4 w-4 fill-background" />
-                {t("Watch Online")}
-              </button>
-              <button
-                onClick={openTrailer}
-                className="flex items-center gap-2 rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold transition-colors hover:bg-accent"
-              >
-                <Play className="h-4 w-4" />
-                {t("Trailer")}
-              </button>
-              <button
-                onClick={share}
-                className="flex items-center gap-2 rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold transition-colors hover:bg-accent"
-              >
-                {copied ? (
-                  <>
-                    <Check className="h-4 w-4 text-green-accent" />
-                    {t("Link copied")}
-                  </>
-                ) : (
-                  <>
-                    <Share2 className="h-4 w-4" />
-                    {t("Share")}
-                  </>
-                )}
-              </button>
-            </div>
-
-            {/* Inline trailer player (fixed in page, no popup overlay) */}
-            <AnimatePresence>
-              {trailer && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={{ opacity: 0, height: 0 }}
-                  className="mt-4 overflow-hidden"
-                >
-                  <div className="relative w-full max-w-3xl">
-                    <button
-                      onClick={() => setTrailer(null)}
-                      aria-label="Close trailer"
-                      className="absolute right-2 top-2 z-30 grid h-8 w-8 place-items-center rounded-full bg-background/80 ring-1 ring-border transition-colors hover:bg-surface"
+                <div className="flex flex-wrap gap-2">
+                  {genres.map((g) => (
+                    <span
+                      key={g.id}
+                      className="rounded-full border border-border bg-surface px-3 py-1 text-xs"
                     >
-                      <X className="h-4 w-4" />
-                    </button>
-                    <PrerollTrailer
-                      key={trailer}
-                      youtubeKey={trailer}
-                      title={title}
-                    />
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                      {g.name}
+                    </span>
+                  ))}
+                </div>
 
-            {/* Banner ad: sits directly below the movie info, and directly
-                below the trailer player whenever a trailer is playing */}
-            <AdBanner format="728x90" className="mt-5 max-w-3xl" />
-          </div>
-        </div>
+                <p className="max-w-3xl text-sm leading-relaxed text-foreground/80">
+                  {data.overview}
+                </p>
 
-        <div className="mt-8 lg:hidden">
-          <QuickFacts type={type} data={data} omdb={omdb} />
-        </div>
-
-        <div className="mt-10 min-w-0">
-            {/* Tabs */}
-            <div className="mt-8 flex gap-6 border-b border-border">
-          <TabButton active={tab === "about"} onClick={() => setTab("about")}>
-            {type === "tv" ? t("Top Cast") : t("Cast")}
-          </TabButton>
-          {type === "tv" && (
-            <TabButton
-              active={tab === "episodes"}
-              onClick={() => setTab("episodes")}
-            >
-              {t("Episodes")}
-            </TabButton>
-          )}
-        </div>
-
-        {tab === "about" ? (
-          <div className="mt-5">
-            <h2 className="heading-accent mb-3 text-lg font-bold">{t("Top Cast")}</h2>
-            <div className="row-scroll flex gap-4 overflow-x-auto pb-2">
-              {cast.map(
-                (c: {
-                  id: number;
-                  name: string;
-                  character: string;
-                  profile_path: string | null;
-                }) => (
-                  <Link
-                    key={c.id}
-                    to="/person/$slug"
-                    params={{ slug: personSlug(c.name, c.id) }}
-                    className="w-24 shrink-0 text-center transition-opacity hover:opacity-80"
+                <div className="mt-2 flex flex-wrap gap-3">
+                  <button
+                    onClick={watchOnline}
+                    className="flex items-center gap-2 rounded-full gradient-accent px-6 py-3 text-sm font-bold text-background transition-transform hover:scale-105"
                   >
-                    <img
-                      src={
-                        profile(c.profile_path) ??
-                        "https://image.tmdb.org/t/p/w185"
-                      }
-                      alt={c.name}
-                      className="mx-auto h-24 w-24 rounded-full object-cover ring-1 ring-border"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).style.visibility =
-                          "hidden";
-                      }}
-                    />
-                    <p className="mt-2 truncate text-xs font-semibold">
-                      {c.name}
-                    </p>
-                    <p className="truncate text-[11px] text-muted-foreground">
-                      {c.character}
-                    </p>
-                  </Link>
-                ),
+                    <Play className="h-4 w-4 fill-background" />
+                    {t("Watch Online")}
+                  </button>
+                  <button
+                    onClick={openTrailer}
+                    className="flex items-center gap-2 rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold transition-colors hover:bg-accent"
+                  >
+                    <Play className="h-4 w-4" />
+                    {t("Trailer")}
+                  </button>
+                  <button
+                    onClick={share}
+                    className="flex items-center gap-2 rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold transition-colors hover:bg-accent"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-4 w-4 text-green-accent" />
+                        {t("Link copied")}
+                      </>
+                    ) : (
+                      <>
+                        <Share2 className="h-4 w-4" />
+                        {t("Share")}
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                <AnimatePresence>
+                  {trailer && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      className="mt-4 overflow-hidden"
+                    >
+                      <div className="relative w-full max-w-3xl">
+                        <button
+                          onClick={() => setTrailer(null)}
+                          aria-label="Close trailer"
+                          className="absolute right-2 top-2 z-30 grid h-8 w-8 place-items-center rounded-full bg-background/80 ring-1 ring-border transition-colors hover:bg-surface"
+                        >
+                          <X className="h-4 w-4" />
+                        </button>
+                        <PrerollTrailer
+                          key={trailer}
+                          youtubeKey={trailer}
+                          title={title}
+                        />
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                <AdBanner format="728x90" className="mt-5 max-w-3xl" />
+              </div>
+            </div>
+
+            <div className="mt-8 lg:hidden">
+              <QuickFacts type={type} data={data} omdb={omdb} />
+            </div>
+
+            <div className="mt-10 min-w-0">
+              <div className="mt-8 flex gap-6 border-b border-border">
+                <TabButton
+                  active={tab === "about"}
+                  onClick={() => setTab("about")}
+                >
+                  {type === "tv" ? t("Top Cast") : t("Cast")}
+                </TabButton>
+                {type === "tv" && (
+                  <TabButton
+                    active={tab === "episodes"}
+                    onClick={() => setTab("episodes")}
+                  >
+                    {t("Episodes")}
+                  </TabButton>
+                )}
+              </div>
+
+              {tab === "about" ? (
+                <div className="mt-5">
+                  <h2 className="heading-accent mb-3 text-lg font-bold">
+                    {t("Top Cast")}
+                  </h2>
+                  <div className="row-scroll flex gap-4 overflow-x-auto pb-2">
+                    {cast.map(
+                      (c: {
+                        id: number;
+                        name: string;
+                        character: string;
+                        profile_path: string | null;
+                      }) => (
+                        <Link
+                          key={c.id}
+                          to="/person/$slug"
+                          params={{ slug: personSlug(c.name, c.id) }}
+                          className="w-24 shrink-0 text-center transition-opacity hover:opacity-80"
+                        >
+                          <img
+                            src={
+                              profile(c.profile_path) ??
+                              "https://image.tmdb.org/t/p/w185"
+                            }
+                            alt={c.name}
+                            className="mx-auto h-24 w-24 rounded-full object-cover ring-1 ring-border"
+                            onError={(e) => {
+                              (
+                                e.target as HTMLImageElement
+                              ).style.visibility = "hidden";
+                            }}
+                          />
+                          <p className="mt-2 truncate text-xs font-semibold">
+                            {c.name}
+                          </p>
+                          <p className="truncate text-[11px] text-muted-foreground">
+                            {c.character}
+                          </p>
+                        </Link>
+                      )
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <div className="mt-5">
+                  <h2 className="heading-accent mb-3 text-lg font-bold">
+                    {t("Seasons")}
+                  </h2>
+                  <div className="flex flex-col gap-3">
+                    {(data.seasons ?? []).map(
+                      (s: {
+                        id: number;
+                        name: string;
+                        season_number: number;
+                        episode_count: number;
+                        air_date: string | null;
+                        poster_path: string | null;
+                      }) => (
+                        <SeasonRow key={s.id} tvId={id} season={s} />
+                      )
+                    )}
+                  </div>
+                </div>
               )}
 
-            </div>
-          </div>
-        ) : (
-          <div className="mt-5">
-            <h2 className="heading-accent mb-3 text-lg font-bold">{t("Seasons")}</h2>
-            <div className="flex flex-col gap-3">
-              {(data.seasons ?? []).map(
-                (s: {
-                  id: number;
-                  name: string;
-                  season_number: number;
-                  episode_count: number;
-                  air_date: string | null;
-                  poster_path: string | null;
-                }) => (
-                  <SeasonRow key={s.id} tvId={id} season={s} />
-                ),
+              {similar.length > 0 && (
+                <div className="mt-10 -mx-4 sm:-mx-8 lg:mx-0">
+                  <ContentRow title="More Like This" items={similar} />
+                </div>
               )}
+
+              <TitleEditorial type={type} data={data} omdb={omdb} />
+
+              <RatingsComments type={type} tmdbId={data.id} />
             </div>
-          </div>
-        )}
-
-        {similar.length > 0 && (
-          <div className="mt-10 -mx-4 sm:-mx-8 lg:mx-0">
-            <ContentRow title="More Like This" items={similar} />
-          </div>
-        )}
-
-        <TitleEditorial type={type} data={data} omdb={omdb} />
-
-        <RatingsComments type={type} tmdbId={data.id} />
           </div>
 
           <aside className="hidden self-start lg:block">
@@ -391,7 +393,9 @@ function TabButton({
     <button
       onClick={onClick}
       className={`relative pb-3 text-sm font-semibold transition-colors ${
-        active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+        active
+          ? "text-foreground"
+          : "text-muted-foreground hover:text-foreground"
       }`}
     >
       {children}
@@ -445,7 +449,7 @@ function QuickFacts({
     .slice(0, 3);
   if (studios.length) rows.push(["Studios", studios.join(", ")]);
   const genreNames: string[] = (data.genres ?? []).map(
-    (g: { name: string }) => g.name,
+    (g: { name: string }) => g.name
   );
 
   return (
@@ -454,11 +458,16 @@ function QuickFacts({
         {t("Quick facts")}
       </h2>
 
-      {(data.vote_average || omdb?.imdb || omdb?.rottenTomatoes || omdb?.metacritic) ? (
+      {data.vote_average ||
+      omdb?.imdb ||
+      omdb?.rottenTomatoes ||
+      omdb?.metacritic ? (
         <div className="mb-4 rounded-xl bg-surface/60 p-3 text-center">
           <p className="text-3xl font-black text-green-accent">
             {data.vote_average ? data.vote_average.toFixed(1) : "—"}
-            <span className="text-sm font-semibold text-muted-foreground">/10</span>
+            <span className="text-sm font-semibold text-muted-foreground">
+              /10
+            </span>
           </p>
           <p className="text-xs text-muted-foreground">
             {data.vote_count
@@ -565,7 +574,7 @@ function SeasonRow({
         className="flex w-full items-center gap-4 p-3 text-left transition-colors hover:bg-surface"
       >
         <img
-                        src={poster(season.poster_path, "w185") ?? ""}
+          src={poster(season.poster_path, "w185") ?? ""}
           alt={season.name}
           className="h-20 w-14 shrink-0 rounded-lg object-cover"
         />
@@ -593,7 +602,9 @@ function SeasonRow({
           >
             <div className="flex flex-col divide-y divide-border">
               {isLoading && (
-                <p className="p-4 text-sm text-muted-foreground">Loading episodes…</p>
+                <p className="p-4 text-sm text-muted-foreground">
+                  Loading episodes…
+                </p>
               )}
               {episodes.map((ep) => {
                 const epShareUrl =
@@ -639,7 +650,9 @@ function SeasonRow({
                       </p>
                       <div className="mt-1 flex items-center gap-3 text-[11px] text-muted-foreground">
                         {ep.air_date && <span>{ep.air_date}</span>}
-                        {ep.runtime ? <span>{formatRuntime(ep.runtime)}</span> : null}
+                        {ep.runtime ? (
+                          <span>{formatRuntime(ep.runtime)}</span>
+                        ) : null}
                         <a
                           href={MONETIZE_URL}
                           target="_blank"
@@ -654,7 +667,8 @@ function SeasonRow({
                         >
                           {copiedEp === ep.id ? (
                             <>
-                              <Check className="h-3 w-3 text-green-accent" /> Copied
+                              <Check className="h-3 w-3 text-green-accent" />{" "}
+                              Copied
                             </>
                           ) : (
                             <>
@@ -674,4 +688,3 @@ function SeasonRow({
     </div>
   );
 }
-
