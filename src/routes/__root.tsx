@@ -107,7 +107,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         crossOrigin: "anonymous",
       },
       // Defer ad/trailer connections until needed; retain inexpensive DNS hints.
-      { rel: "dns-prefetch", href: "https://elegantimpose.com" },
+      { rel: "dns-prefetch", href: "https://bancadeltempoidea.org" },
       { rel: "dns-prefetch", href: "https://imasdk.googleapis.com" },
       { rel: "dns-prefetch", href: "https://windy-imagination.com" },
       { rel: "preconnect", href: "https://image.tmdb.org" },
