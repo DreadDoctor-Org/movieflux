@@ -4,10 +4,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 const APK_URL =
-  "https://github.com/DreadDoctor-Org/MoviesFlux-Releases/releases/latest/download/MoviesFlux.apk";
+  "https://github.com/DreadDoctor-Org/MoviesFlux-Releases/releases/latest/download/TrelMovies.apk";
 
 const BASE_HEADERS: Record<string, string> = {
-  "content-disposition": 'attachment; filename="MoviesFlux.apk"',
+  "content-disposition": 'attachment; filename="TrelMovies.apk"',
   "content-type": "application/vnd.android.package-archive",
   "cache-control": "public, max-age=300",
 };
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/get-apk")({
         try {
           const upstream = await fetch(APK_URL, {
             redirect: "follow",
-            headers: { "User-Agent": "MovieFlux-APK-Delivery/1.0" },
+            headers: { "User-Agent": "TrelMovies-APK-Delivery/1.0" },
           });
           if (!upstream.ok || !upstream.body) {
             return new Response("APK temporarily unavailable, please retry", {
