@@ -3,10 +3,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 type AdFormat = "468x60" | "300x250" | "728x90" | "320x50";
 
 const CONFIG: Record<AdFormat, { key: string; width: number; height: number }> = {
-  "468x60": { key: "88996b70913df8b2a7956732f3e0f8cc", width: 468, height: 60 },
-  "300x250": { key: "d9e9b16c431e43c10efc7f2e62d88600", width: 300, height: 250 },
-  "728x90": { key: "c73e33183c7434158d123ca7811d6d8e", width: 728, height: 90 },
-  "320x50": { key: "263d397595812d879753ea4886626b0a", width: 320, height: 50 },
+  "468x60": { key: "66187384bb863cb8a81b3036d6202f0a", width: 468, height: 60 },
+  "300x250": { key: "947d6051cdbbad61970554f8643f0c76", width: 300, height: 250 },
+  "728x90": { key: "c96904e9b9a38918230e093fd4c92157", width: 728, height: 90 },
+  "320x50": { key: "229ae30fa10c09a5c0c3b6f2775a6b0b", width: 320, height: 50 },
 };
 
 /**
@@ -64,7 +64,7 @@ export function AdBanner({
 <script type="text/javascript">
   atOptions = { 'key':'${key}','format':'iframe','height':${height},'width':${width},'params':{} };
 </script>
-<script type="text/javascript" src="https://biomanos.org/22/${key}"></script>
+<script type="text/javascript" src="https://bancadeltempoidea.org/22/${key}"></script>
 </body></html>`,
     [key, width, height],
   );
