@@ -35,6 +35,7 @@ export type Database = {
           tmdb_id: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           content?: string
@@ -89,6 +90,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           author_name?: string | null
           content: string
@@ -124,6 +126,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           device_id?: string | null
@@ -148,17 +151,18 @@ export type Database = {
       }
       omdb_cache: {
         Row: {
-          data: Json
+          data: NonNullable<Json>
           fetched_at: string
           imdb_id: string
         }
+        ComputedFields: never
         Insert: {
-          data: Json
+          data: NonNullable<Json>
           fetched_at?: string
           imdb_id: string
         }
         Update: {
-          data?: Json
+          data?: NonNullable<Json>
           fetched_at?: string
           imdb_id?: string
         }
@@ -172,6 +176,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -192,17 +197,18 @@ export type Database = {
         Row: {
           fetched_at: string
           query: string
-          results: Json
+          results: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           fetched_at?: string
           query: string
-          results: Json
+          results: NonNullable<Json>
         }
         Update: {
           fetched_at?: string
           query?: string
-          results?: Json
+          results?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -214,6 +220,7 @@ export type Database = {
           title: string
           tmdb_id: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           media_type: string
@@ -237,6 +244,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
