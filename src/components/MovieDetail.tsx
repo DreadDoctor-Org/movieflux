@@ -435,7 +435,7 @@ function QuickFacts({
       rows.push(["Seasons", String(data.number_of_seasons)]);
     if (data.number_of_episodes)
       rows.push(["Episodes", String(data.number_of_episodes)]);
-  } else if (data.runtime) {
+  } else if (typeof data.runtime === "number" && data.runtime > 0) {
     rows.push(["Runtime", formatRuntime(data.runtime)]);
   }
   if (typeof data.original_language === "string" && data.original_language)
