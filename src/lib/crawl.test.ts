@@ -1,6 +1,12 @@
 import { describe, test } from "node:test";
 import { strict as assert } from "node:assert";
-import { crawlSlug, escapeXml, RSS_ITEM_LIMIT } from "./crawl";
+import {
+  chunkSitemapEntries,
+  crawlSlug,
+  escapeXml,
+  RSS_ITEM_LIMIT,
+  SITEMAP_CHUNK_SIZE,
+} from "./crawl";
 
 describe("public crawl URLs and RSS", () => {
   test("title URLs match the word-based public card links", () => {
@@ -14,5 +20,12 @@ describe("public crawl URLs and RSS", () => {
   test("RSS retains the requested last-20-items cap", () => {
     assert.equal(RSS_ITEM_LIMIT, 20);
     assert.equal(Array.from({length: 35}, (_, i) => i).slice(0, RSS_ITEM_LIMIT).length, 20);
+  });
+  test("large sitemaps split into files below the 50,000 URL limit", () => {
+    const entries = Array.from({ length: 57_414 }, (_, i) => i);
+    const pages = chunkSitemapEntries(entries);
+    assert.equal(pages.length, 6);
+    assert.equal(Math.max(...pages.map((page) => page.length)), SITEMAP_CHUNK_SIZE);
+    assert.deepEqual(pages.flat(), entries);
   });
 });

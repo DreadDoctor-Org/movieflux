@@ -27,7 +27,6 @@ import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as RankingsRouteImport } from './routes/rankings'
 import { Route as SearchRouteImport } from './routes/search'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TrendingRouteImport } from './routes/trending'
 import { Route as TvRouteImport } from './routes/tv'
@@ -136,11 +135,6 @@ const RankingsRoute = RankingsRouteImport.update({
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -261,7 +255,6 @@ export interface FileRoutesByFullPath {
   '/profile': typeof ProfileRoute
   '/rankings': typeof RankingsRoute
   '/search': typeof SearchRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/trending': typeof TrendingRoute
   '/tv': typeof TvRouteWithChildren
@@ -301,7 +294,6 @@ export interface FileRoutesByTo {
   '/profile': typeof ProfileRoute
   '/rankings': typeof RankingsRoute
   '/search': typeof SearchRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/trending': typeof TrendingRoute
   '/upcoming': typeof UpcomingRoute
@@ -341,7 +333,6 @@ export interface FileRoutesById {
   '/profile': typeof ProfileRoute
   '/rankings': typeof RankingsRoute
   '/search': typeof SearchRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/trending': typeof TrendingRoute
   '/tv': typeof TvRouteWithChildren
@@ -383,7 +374,6 @@ export interface FileRouteTypes {
     | '/profile'
     | '/rankings'
     | '/search'
-    | '/sitemap.xml'
     | '/terms'
     | '/trending'
     | '/tv'
@@ -423,7 +413,6 @@ export interface FileRouteTypes {
     | '/profile'
     | '/rankings'
     | '/search'
-    | '/sitemap.xml'
     | '/terms'
     | '/trending'
     | '/upcoming'
@@ -462,7 +451,6 @@ export interface FileRouteTypes {
     | '/profile'
     | '/rankings'
     | '/search'
-    | '/sitemap.xml'
     | '/terms'
     | '/trending'
     | '/tv'
@@ -503,7 +491,6 @@ export interface RootRouteChildren {
   ProfileRoute: typeof ProfileRoute
   RankingsRoute: typeof RankingsRoute
   SearchRoute: typeof SearchRoute
-  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   TrendingRoute: typeof TrendingRoute
   TvRoute: typeof TvRouteWithChildren
@@ -649,13 +636,6 @@ declare module '@tanstack/react-router' {
       path: '/search'
       fullPath: '/search'
       preLoaderRoute: typeof SearchRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -825,7 +805,6 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileRoute: ProfileRoute,
   RankingsRoute: RankingsRoute,
   SearchRoute: SearchRoute,
-  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   TrendingRoute: TrendingRoute,
   TvRoute: TvRouteWithChildren,

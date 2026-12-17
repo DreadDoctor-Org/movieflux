@@ -10,4 +10,17 @@ export function escapeXml(value: string) {
     .replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 }
 
+export const SITEMAP_CHUNK_SIZE = 10_000;
+
+export function chunkSitemapEntries<T>(entries: T[], chunkSize = SITEMAP_CHUNK_SIZE) {
+  if (!Number.isInteger(chunkSize) || chunkSize < 1) {
+    throw new Error("Sitemap chunk size must be a positive integer");
+  }
+  const pages: T[][] = [];
+  for (let offset = 0; offset < entries.length; offset += chunkSize) {
+    pages.push(entries.slice(offset, offset + chunkSize));
+  }
+  return pages;
+}
+
 export const RSS_ITEM_LIMIT = 20;
